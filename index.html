@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Independent computational research by Harshil Shah. Explore KRAS G12C structural dynamics, published research software and data."><title>Vogro Labs — KRAS in motion</title>
+<style>
+:root{--ink:#101D32;--blue:#2548E2;--rule:#bcc5d2;--serif:Baskerville,"Iowan Old Style",Georgia,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:white;color:var(--ink);font-family:var(--sans);font-size:18px;-webkit-font-smoothing:antialiased}
+main{max-width:1280px;margin:auto;padding:0 5.2% 52px}
+h1,h2,h3,p,figure{margin:0}
+a{color:inherit;text-decoration-thickness:.8px;text-underline-offset:.18em}
+a:hover,button:hover{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+header,footer,.row,nav{display:flex;align-items:baseline;justify-content:space-between;gap:18px}
+header{padding:28px 0 18px;border-bottom:2px solid var(--ink)}
+.logo{font-size:36px;font-weight:700;letter-spacing:-2.1px;line-height:1.1}
+nav{font-size:16px;gap:32px}
+nav a{text-decoration:none}
+.cover{display:grid;grid-template-columns:44fr 56fr;align-items:center;padding:18px 0 28px}
+h1{font-size:clamp(80px,11.45vw,147px);letter-spacing:-.073em;line-height:.856;margin:0 0 38px -.053em;font-weight:700}
+h1 i{font-family:var(--serif);font-weight:400;letter-spacing:-.075em;font-size:1.125em;line-height:.85}
+.intro{font:400 clamp(23px,2.16vw,29px)/1.22 var(--serif);max-width:17em;letter-spacing:-.022em}
+.by{font-size:16px;margin-top:24px;letter-spacing:-.15px}
+.hero{position:relative}
+.hero img{display:block;width:100%;height:auto}
+.hero figcaption{font-size:14px;text-align:right;margin-top:-14px;position:relative}
+.hero figcaption span{color:var(--blue);font-weight:600}
+footer{border-top:1px solid var(--ink);padding-top:20px;font:16px/1.4 var(--sans);flex-wrap:wrap}
+.by a{color:var(--blue);font-weight:500}
+@media(min-width:1280px){main{padding-left:66px;padding-right:66px}}
+@media(max-width:820px){h1{font-size:11vw}.cover{padding:43px 0}.intro{font-size:21px}.by,.hero figcaption,footer{font-size:14px}.hero figcaption{margin-top:6px}}
+@media(max-width:635px){.cover{grid-template-columns:1fr;gap:15px;padding:36px 0 26px}.logo{font-size:26px;letter-spacing:-1.2px}nav{font-size:14px;gap:17px}h1{font-size:22vw;margin-bottom:25px}.intro{max-width:22em;font-size:22px}.by{margin-top:18px}footer{gap:10px}.hero figcaption{font-size:13px;text-align:left}.hero img{max-width:400px;margin:auto}header{gap:10px}}
+</style></head>
+<body>
+<main>
+<header><div class="logo">Vogro Labs</div><nav aria-label="Project"><a href="https://github.com/harshilshahxyz/kras-g12c-dynamics">Code</a><a href="https://doi.org/10.5281/zenodo.25122331">Archive</a></nav></header>
+<section class="cover">
+<div>
+<h1>KRAS in<br><i>motion</i></h1>
+<p class="intro">When two protein structures look alike, how closely do their flexible regions match? We compared 60 snapshots from five simulations of KRAS G12C bound to sotorasib.</p>
+<p class="by"><a href="https://github.com/harshilshahxyz/kras-g12c-dynamics/blob/v1.0.0/docs/replicas/README.md">Read the analysis →</a></p>
+</div>
+<figure class="hero"><img src="kras-6oim.png" width="1100" height="1100" alt="Ribbon model of KRAS G12C highlighting switch I in blue"><figcaption><span>Switch I, residues 25–40</span> &nbsp; / &nbsp; C. Mohr, <a href="https://www.rcsb.org/structure/6OIM">PDB 6OIM</a></figcaption></figure>
+</section>
+<footer><span>Independent research by Harshil Shah</span><a href="https://doi.org/10.5281/zenodo.25122331">doi.org/10.5281/zenodo.25122331</a></footer>
+</main>
+</body>
+</html>
