@@ -4,22 +4,19 @@
   --serif:Baskerville,"Iowan Old Style",Georgia,serif;
 }
 * {box-sizing:border-box}
-body {max-width:1280px;margin:auto;padding:0 min(5.2%,66px);background:#fff;color:var(--ink);font:17px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+main,footer {max-width:1280px;margin:auto;padding-inline:min(5.2%,66px)}
+body {margin:0;background:#fff;color:var(--ink);font:17px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,figure {margin:0}
 a {color:inherit;text-underline-offset:.19em;text-decoration-color:#91a0b4;text-decoration-thickness:1px}
-a:hover,a:focus-visible,nav a[aria-current],.back,.section-head a,.links a,.library-link,.tools a,.publication>a {color:var(--blue)}
+a:hover,a:focus-visible,.back,.section-head a,.links a,.library-link,.tools a,.publication>a {color:var(--blue)}
 :focus-visible {outline:2px solid var(--blue);outline-offset:3px}
-header,footer,.meta,.section-head,.endlinks,.publication,.tools {
+footer,.meta,.section-head,.endlinks,.publication,.tools {
   display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap
 }
-header {padding:28px 0 18px;border-bottom:2px solid var(--ink)}
-.brand img {width:1.12em;height:1.12em}
-.brand {display:flex;align-items:center;gap:.3em;font-weight:700;letter-spacing:-.058em;line-height:1.1;font-size:36px;text-decoration:none}
-.wing {font-size:clamp(13px,1.5vw,16px);letter-spacing:-.015em;margin-top:5px;line-height:1.35}
-header nav {display:flex;gap:32px;font-size:16px}
-header nav a,.back,.endlinks a,.section-head a,.library-link,.tools a {text-decoration:none}
-nav a:hover,.back:hover,.endlinks a:hover,.tools a:hover {text-decoration:underline}
-footer {margin-top:80px;padding:22px 0 48px;border-top:1px solid var(--ink);font-size:15px}
+
+.back,.endlinks a,.section-head a,.library-link,.tools a {text-decoration:none}
+aside nav a:hover,.back:hover,.endlinks a:hover,.tools a:hover {text-decoration:underline}
+footer {margin-top:80px;padding-block:22px 48px;border-top:1px solid var(--ink);font-size:15px}
 .opening {display:grid;grid-template-columns:56fr 44fr;align-items:center;padding:28px 0}
 h1 {font-size:clamp(46px,6.3vw,88px);line-height:1.01;letter-spacing:-.059em;text-wrap:balance;overflow-wrap:anywhere}
 .opening h1 {font-size:clamp(60px,9.6vw,124px);letter-spacing:-.074em;margin-left:-.045em}
@@ -93,12 +90,9 @@ article tr:last-child td {border-color:var(--ink)}
   .headline {padding:32px 0}
   .headline h1 {margin-top:24px}
   .opening {padding:55px 0}
-  header nav {gap:19px}
 }
 @media(max-width:635px){
-  .brand {font-size:26px}
-  header,footer {gap:10px;font-size:14px}
-  header nav {gap:15px;font-size:14px}
+  footer {gap:10px;font-size:14px}
   .opening {grid-template-columns:1fr;padding:40px 0 20px}
   .opening h1 {font-size:17vw}
   .plate {max-width:320px;margin:auto}
@@ -115,7 +109,7 @@ article tr:last-child td {border-color:var(--ink)}
   .publication {font-size:16px}
   footer {margin-top:50px}
 }
-@media(max-width:398px){header nav a:last-child{display:none}}
+
 .meta {display:flex;justify-content:flex-start;gap:6px 16px;align-items:baseline}
 .meta a {display:inline-block}
 .meta span {display:inline-block}
@@ -170,8 +164,7 @@ article tr:last-child td {border-color:var(--ink)}
 #copy{font:600 15px var(--sans);background:white;border:1px solid #8496ae;padding:13px 16px;cursor:pointer;color:var(--ink)}
 #review{margin-top:22px;border-top:1px solid #a0b4ca}
 #contribute+.index{margin-top:58px}
-header nav{flex-wrap:wrap}
-header nav .join{color:var(--blue);font-weight:600}
+
 @supports(grid-template-rows:subgrid){
  @media(min-width:851px){
   .projects{row-gap:0}
@@ -186,8 +179,7 @@ header nav .join{color:var(--blue);font-weight:600}
  .contribute{padding:32px 5%}
  .lab-lead h1{font-size:clamp(38px,8vw,65px)}
  .lab-intro p{max-width:42ch}
- header nav{gap:10px 17px}
  .project-links{margin:13px 0}
  .lab-head h2{font-size:30px}
 }
-@media(max-width:400px){header nav a:last-child{display:inline}.action{font-size:15px;gap:10px;padding:13px 14px}.contribute h2{font-size:41px}}
+@media(max-width:400px){.action{font-size:15px;gap:10px;padding:13px 14px}.contribute h2{font-size:41px}}

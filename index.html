@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Ribbon model of KRAS G12C highlighting switch I in blue">
 
 <link rel="canonical" href="https://vogrolabs.com/">
-<script defer src="motion.js"></script>
+<script defer src="motion.js?v=2"></script>
 <script defer src="matches.js"></script>
 <script defer src="study.js"></script>
 <style>
@@ -25,21 +25,14 @@
 *{box-sizing:border-box}
 body{margin:0;background:white;color:var(--ink);font-family:var(--sans);font-size:18px;-webkit-font-smoothing:antialiased}
 main{padding-bottom:52px}
-header,.cover-inner,.strip,article,footer{width:min(1056px,89%);margin-inline:auto}
+.cover-inner,.strip,article,footer{width:min(1056px,89%);margin-inline:auto}
 h1,h2,h3,p,figure{margin:0}
 a{color:inherit;text-decoration-thickness:.8px;text-underline-offset:.18em}
 a:hover,button:hover{color:var(--blue)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-header,footer,nav,.brand,.actions,.readout,.strip a{display:flex;align-items:center}
-header,footer,.readout{justify-content:space-between}
-header{min-height:85px;padding:12px 0;gap:24px}
-.brand{letter-spacing:-1.65px;font-weight:700;font-size:30px;line-height:1.08;gap:10px;text-decoration:none}
-.brand img{width:35px;height:35px}
-.wing{font-size:14px;letter-spacing:-.015em;margin-top:4px}
-nav{gap:clamp(18px,2.2vw,30px);font-size:15px}
-nav a,.strip a,.actions a{text-decoration:none}
-nav a{padding:10px 0}.join{color:var(--blue);font-weight:600}
-.menu{display:none}
+.strip,footer,.actions,.readout,.strip a{display:flex;align-items:center}
+footer,.readout{justify-content:space-between}
+.strip a,.actions a{text-decoration:none}
 .cover{background:#30435e;color:white}
 .cover-inner{display:grid;grid-template-columns:43% 50.85%;column-gap:5.3%;align-items:center;padding:47px 0;}
 .eyebrow,.strip small{font:400 12px/1.4 "SFMono-Regular",Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.062em}
@@ -93,17 +86,8 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
 @media(max-width:870px){
  .cover-inner{grid-template-columns:44% 53%;column-gap:3%}
  .actions a{padding:0 9px;font-size:13px}
- .brand{font-size:26px}.brand img{width:30px;height:30px}.wing{font-size:13px}
- nav{gap:16px;font-size:14px}
 }
-@media(min-width:761px) and (max-width:915px){nav{gap:12px;font-size:14px}header{gap:15px}.brand{font-size:25px}}
 @media(max-width:760px){
- header{padding:13px 0;min-height:72px;flex-wrap:wrap;gap:10px}
- .brand{font-size:24px;gap:8px;letter-spacing:-1.25px}.brand img{width:28px;height:28px}
- nav{width:100%;gap:5px 17px;flex-wrap:wrap}
- .js .menu{display:flex;align-items:center;gap:9px;background:transparent;border:1px solid var(--rule);padding:11px 13px;font:500 14px var(--sans);color:var(--ink);cursor:pointer}
- .menu::after{content:"";width:14px;height:6px;border-block:1.5px solid currentColor}
- .js .menu[aria-expanded=false]+nav{display:none}
  .cover-inner{grid-template-columns:100%;padding:35px 0 32px;gap:28px;max-width:535px}
  .eyebrow{font-size:11px}h1{font-size:clamp(37px,11vw,60px);margin:13px 0}
  .intro{max-width:30em;font-size:clamp(17px,3.6vw,20px)}
@@ -120,25 +104,11 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
 </style>
 <link rel="stylesheet" href="study.css">
 <noscript><style>.preview iframe,.readout{display:none}</style></noscript>
+<link rel="stylesheet" href="/header.css">
 </head>
 <body>
+{% include "publishing/header.html" %}
 <main>
-<header>
-  <div>
-    <a class="brand" href="/"><img src="/favicon.svg?v=blue" alt="" width="35" height="35">VoGro Labs</a>
-    <p class="wing">The scientific wing of <a href="https://vogro.org/">VoGro</a></p>
-  </div>
-  <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
-  <nav id="navigation" aria-label="Project">
-    <a href="/research/">Research</a>
-    <a href="explore.html?simulate=1">Simulate</a>
-    <a href="#results">Results</a>
-    <a href="/simplefold2/">SimpleFold2</a>
-    <a href="#methods-heading">Methods</a>
-    <a href="/research/tables/">Data</a>
-    <a class="join" href="/research/#contribute">Contribute →</a>
-  </nav>
-</header>
 <section class="cover" aria-label="Molecular dynamics">
 <div class="cover-inner">
   <div>

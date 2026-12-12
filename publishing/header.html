@@ -1,0 +1,46 @@
+<header class="site-header">
+  <div>
+    <a class="brand" href="/"><img src="/favicon.svg?v=blue" alt="" width="35" height="35">VoGro Labs</a>
+    <div class="wing">The scientific wing of <a href="https://vogro.org/">VoGro</a></div>
+  </div>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+  <nav id="navigation" aria-label="Site">
+    <a href="/research/">Research</a>
+    <a href="/explore.html?simulate=1">Simulate</a>
+    <a href="/#results">Results</a>
+    <a href="/simplefold2/">SimpleFold2</a>
+    <a href="/#methods-heading">Methods</a>
+    <a href="/research/tables/">Data</a>
+    <a class="join" href="/research/#contribute">Contribute →</a>
+  </nav>
+</header>
+<script>
+(() => {
+  const menu = document.querySelector('.site-header .menu');
+  const nav = document.getElementById('navigation');
+  const close = () => menu.setAttribute('aria-expanded', 'false');
+  menu.hidden = false;
+  menu.addEventListener('click', () => {
+    menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
+  });
+  nav.addEventListener('click', close);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      close();
+      menu.focus();
+    }
+  });
+  window.addEventListener('pageshow', close);
+  function markCurrent() {
+    const links = Array.from(nav.querySelectorAll('a'));
+    links.forEach(link => link.removeAttribute('aria-current'));
+    const section = links.find(link => link.hash && link.pathname === location.pathname && link.hash === location.hash);
+    const page = links.filter(link => !link.hash && location.pathname.startsWith(link.pathname))
+      .sort((a, b) => b.pathname.length - a.pathname.length)[0];
+    if (section) section.setAttribute('aria-current', 'location');
+    else if (page) page.setAttribute('aria-current', page.pathname === location.pathname ? 'page' : 'location');
+  }
+  markCurrent();
+  window.addEventListener('hashchange', markCurrent);
+})();
+</script>

@@ -1,18 +1,3 @@
-const menu = document.querySelector('.menu');
-const navigation = document.getElementById('navigation');
-const closeMenu = () => menu.setAttribute('aria-expanded', 'false');
-document.documentElement.classList.add('js');
-menu.addEventListener('click', () => {
-  menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
-});
-navigation.addEventListener('click', closeMenu);
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-    closeMenu();
-    menu.focus();
-  }
-});
-
 // Use the credited crystal structure if the embedded 3D replay cannot render.
 const replay = document.querySelector('.preview iframe');
 function checkReplay() {

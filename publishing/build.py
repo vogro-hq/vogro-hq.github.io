@@ -31,7 +31,6 @@ HOME_ASSETS = (
     "favicon.svg",
     "favicon.ico",
     "apple-touch-icon.png",
-    "explore.html",
     "study.css",
     "study.js",
     "motion.js",
@@ -234,11 +233,15 @@ def render_report(key, path, routes, sha):
     }
 
 
-def validate(output):
+def validate(output, *, check_header=False):
     pages = {}
     links = []
+    header = ENGINE.get_template("publishing/header.html").render() if check_header else None
     for file in output.rglob("*.html"):
-        doc = BeautifulSoup(file.read_text(), "html.parser")
+        html = file.read_text()
+        if header and (html.count(header) != 1 or 'href="/header.css"' not in html):
+            raise ValueError(f"Missing or inconsistent site header in {file}")
+        doc = BeautifulSoup(html, "html.parser")
         if not doc.h1 or not doc.title:
             raise ValueError(f"Missing title in {file}")
         pages[file] = {tag["id"] for tag in doc.select("[id]")}
@@ -307,6 +310,25 @@ def publish_comparison(output):
     return chart
 
 
+def publish_explorer(output):
+    """Give the web viewer site navigation without changing the standalone download."""
+    viewer = (ROOT / "explore.html").read_text()
+    before, marker, rest = viewer.partition("<main>\n<header>")
+    _, end, after = rest.partition("</header>")
+    if not marker or not end or "<footer><span>" not in after:
+        raise ValueError("Explorer layout changed. Check the site header and local viewer links.")
+    before = before.replace("</head>", '<link rel="stylesheet" href="/header.css">\n</head>')
+    # The viewer opens its methods panel through the local #read link.
+    after = after.replace(
+        "<footer><span>",
+        '<footer><span><a id="read" href="#methods">Viewer methods</a> · '
+        '<a href="/research/replicas/">Study</a> · ',
+        1,
+    )
+    header = ENGINE.get_template("publishing/header.html").render()
+    (output / "explore.html").write_text(before + header + "\n<main>" + after)
+
+
 def build(source, output):
     sha, day, files = read_source(source.resolve())
     if output.exists() and any(output.iterdir()):
@@ -314,7 +336,8 @@ def build(source, output):
     output.mkdir(parents=True, exist_ok=True)
     for file in HOME_ASSETS:
         shutil.copyfile(ROOT / file, output / file)
-    for asset in ("library.css", "tables.js", "contribute.js"):
+    publish_explorer(output)
+    for asset in ("header.css", "library.css", "tables.js", "contribute.js"):
         shutil.copyfile(ROOT / "publishing" / asset, output / asset)
     routes = {}
     tables = []
@@ -407,7 +430,7 @@ def build(source, output):
     for table in tables:
         page("table", table["title"], table["url"], table=table)
     (output / "research/revision.txt").write_text(sha + "\n")
-    validate(output)
+    validate(output, check_header=True)
     print(f"Checked {len(reports)} reports and {len(tables)} tables at {sha}.")
 
 

@@ -25,6 +25,13 @@ class PublicationTest(unittest.TestCase):
         for link in doc.select("a[download]"):
             self.assertTrue((self.tmp / link["href"].lstrip("/")).is_file())
 
+    def test_header_drift_is_caught(self):
+        (self.tmp / "index.html").write_text(
+            '<title>Study</title><header>Old menu</header><h1>Study</h1>'
+        )
+        with self.assertRaisesRegex(ValueError, "inconsistent site header"):
+            validate(self.tmp, check_header=True)
+
     def test_new_report(self):
         md = self.tmp / "paper.md"
         key = "docs/next/README.md"
