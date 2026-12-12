@@ -1,0 +1,119 @@
+article section {
+  border-top:1px solid var(--ink);
+  padding:clamp(56px,7vw,96px) 0;
+}
+article h2 {
+  font-size:clamp(42px,5.35vw,71px);
+  font-weight:700;
+  line-height:.99;
+  letter-spacing:-.06em;
+  text-wrap:balance;
+}
+article h2 i {font:italic 1.13em/.95 var(--serif);letter-spacing:-.055em}
+article p {text-wrap:pretty}
+article a {text-decoration-color:#8896ab}
+.anatomy,.lead,.closing,.sources {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  column-gap:7%;
+}
+.anatomy {align-items:center}
+.anatomy svg {display:block;width:100%;font:500 16px var(--sans);fill:currentColor}
+.anatomy figcaption {font-size:14px;color:#41526a;text-align:center}
+.prose p,.lead p {font:clamp(21px,1.9vw,25px)/1.36 var(--serif);letter-spacing:-.012em}
+.prose p+p {margin-top:1em}
+.prose h2 {margin-bottom:.42em}
+.lead {align-items:end}
+.lead h2 {font-size:clamp(35px,4.1vw,54px)}
+.lead em {font-style:normal;font-size:1.66em;line-height:1.15;letter-spacing:-.065em;color:var(--blue)}
+#interactive {margin:52px 0 18px}
+#interactive figcaption,.key,.key span {display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+#interactive figcaption {font-size:16px;row-gap:12px;margin-bottom:20px}
+.key span {gap:9px}
+#grid {width:100%;border-collapse:collapse;text-align:center;table-layout:fixed;font-size:16px;font-variant-numeric:tabular-nums}
+#grid caption {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#grid th,#grid td {padding:0;border-bottom:1px solid var(--rule)}
+#grid th:first-child {text-align:left;width:7%}
+#grid thead th {font-weight:400;font-size:14px;color:#41526a;padding-bottom:12px;border-color:var(--ink)}
+#grid tbody tr:last-child>* {border-color:var(--ink)}
+#grid button {
+  background:none;display:grid;place-items:center;color:inherit;
+  width:100%;height:clamp(42px,4.5vw,56px);border:0;padding:0;cursor:pointer;
+}
+#grid button:focus-visible {outline-offset:-3px}
+#grid button::before,.key span::before {
+  content:"";box-sizing:border-box;display:block;border-radius:50%;
+  width:clamp(12px,1.5vw,18px);aspect-ratio:1;
+}
+#grid .changed::before,.key .changed::before {background:var(--blue)}
+#grid .same::before,.key .same::before {border:1.5px solid #738198}
+#grid [aria-pressed="true"]::before {outline:2px solid var(--ink);outline-offset:4px}
+#grid button[aria-pressed=false]:hover::before {outline:1px solid #738198;outline-offset:3px}
+.key span::before {width:12px}
+#example {padding:27px 0 25px;border-bottom:1px solid var(--rule)}
+#example dl {display:grid;grid-template-columns:1.35fr repeat(3,1fr);margin:0;gap:15px}
+#example dt {font-size:15px}
+#example dd {margin:7px 0 0;font-size:clamp(22px,3.3vw,43px);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+#example .different {color:var(--blue)}
+#example p {font:clamp(20px,2vw,25px)/1.34 var(--serif);margin-top:20px}
+.figure-note,.sources details p {font-size:16px;line-height:1.55}
+.figure-note {max-width:76ch;color:#41526a;margin-top:18px}
+.closing {align-items:baseline}
+#controls-table {margin-top:40px;width:100%;border-collapse:collapse;font-size:16px;line-height:1.35;font-variant-numeric:tabular-nums}
+#controls-table caption {text-align:left;font-size:16px;font-weight:500;padding-bottom:14px}
+#controls-table th,#controls-table td {text-align:right;padding:9px 0;border-bottom:1px solid var(--rule)}
+#controls-table th:first-child {text-align:left}
+#controls-table thead th {font-size:14px;font-weight:400;border-color:var(--ink);color:#41526a}
+#controls-table tbody td:nth-child(2) {color:var(--blue);font-weight:600}
+#controls-table tbody tr:last-child > * {border-color:var(--ink)}
+.prose strong {font-family:var(--sans);font-size:.85em;letter-spacing:-.025em}
+.sources h2 {font-size:clamp(36px,4vw,52px)}
+.sources details {border-bottom:1px solid var(--rule)}
+.sources summary {
+  list-style:none;display:flex;align-items:baseline;justify-content:space-between;
+  cursor:pointer;font-weight:500;gap:12px;padding:17px 0;font-size:19px;letter-spacing:-.025em
+}
+.sources details:first-child summary {padding-top:5px}
+.sources summary::-webkit-details-marker{display:none}
+.sources summary::after {content:"+";font-size:22px;font-weight:400;color:var(--blue)}
+.sources details[open] summary::after {content:"−"}
+.sources details p {margin-bottom:18px}
+.sources .links {display:flex;flex-wrap:wrap;gap:14px 24px;margin-top:28px;font-size:16px}
+.links a {color:var(--blue);text-decoration:none}
+.links a:hover,nav a:hover {text-decoration:underline}
+@media(max-width:850px) {
+  .anatomy,.lead,.closing,.sources {column-gap:5%}
+  #grid [aria-pressed="true"]::before {outline-offset:3px}
+  .anatomy figcaption {font-size:13px}
+}
+@media(max-width:720px) {
+  .anatomy,.lead,.closing,.sources {grid-template-columns:minmax(0,1fr);row-gap:26px}
+  .anatomy figure {grid-row:2;max-width:490px;justify-self:center;width:100%}
+  .anatomy {row-gap:10px}
+  article h2 {font-size:clamp(41px,10vw,55px)}
+  .lead h2 {font-size:clamp(33px,8.5vw,42px);text-wrap:initial}
+  .lead {row-gap:18px}
+  .lead h2 em {font-size:1.8em}
+  #interactive {margin:32px 0 12px}
+  #interactive figcaption {font-size:14px;line-height:1.4;margin-bottom:20px}
+  #grid th:first-child {width:9%}
+  #controls-table {margin-top:27px}
+  #controls-table caption {font-size:15px}
+  #grid thead th {font-size:12px}
+  #grid th {font-size:14px}
+  #grid button {height:38px}
+  #grid button::before {width:clamp(10px,3vw,14px)}
+  #grid [aria-pressed="true"]::before {outline-offset:2px}
+  #example dl {grid-template-columns:1.15fr 1fr 1fr;gap:15px 4px}
+  #example dl>div:first-child {grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between}
+  #example dl>div:first-child dt {font-size:16px}
+  #example dl>div:first-child dd {margin:0}
+  #example dd {font-size:clamp(19px,5.4vw,29px)}
+  #example dt {font-size:clamp(12px,3.4vw,16px)}
+  #example {padding:18px 0}
+  #example p {min-height:2.7em}
+  .figure-note {font-size:14px}
+  .sources .links {font-size:15px;gap:12px 18px}
+  .sources summary {font-size:17px}
+}
+@media(max-width:409px) {nav a[href="#results"] {display:none}}

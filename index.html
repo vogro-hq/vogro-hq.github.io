@@ -14,6 +14,8 @@
 <meta property="og:image:alt" content="Ribbon model of KRAS G12C highlighting switch I in blue">
 <link rel="canonical" href="https://vogrolabs.com/">
 <script defer src="motion.js"></script>
+<script defer src="matches.js"></script>
+<script defer src="study.js"></script>
 <style>
 :root{--ink:#101D32;--blue:#2548E2;--rule:#bcc5d2;--serif:Baskerville,"Iowan Old Style",Georgia,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}
@@ -58,7 +60,9 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:16px/1.4 var(--sans
 @media(min-width:1280px){main{padding-left:66px;padding-right:66px}}
 @media(max-width:820px){h1{font-size:11vw}.cover{padding:43px 0}.intro{font-size:21px}.by,.hero figcaption,footer{font-size:14px}.hero figcaption,.controls{width:98%}.controls{gap:10px}}
 @media(max-width:635px){.cover{grid-template-columns:1fr;gap:15px;padding:36px 0 26px}.logo{font-size:26px;letter-spacing:-1.2px}nav{font-size:14px;gap:17px}h1{font-size:22vw;margin-bottom:25px}.intro{max-width:22em;font-size:22px}.by{margin-top:18px}footer{gap:10px}.hero{max-width:455px;margin:auto;width:100%}.hero figcaption,.controls{width:100%;font-size:13px}.hero figcaption{column-gap:9px}.hero .note{font-size:12px}header{gap:10px}}
-</style></head>
+</style>
+<link rel="stylesheet" href="study.css">
+</head>
 <body>
 <main>
 <header>
@@ -67,6 +71,7 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:16px/1.4 var(--sans
     <p class="affiliation">The scientific wing of <a href="https://vogro.org/">VoGro</a></p>
   </div>
   <nav aria-label="Project">
+    <a href="#results">Results</a>
     <a href="https://github.com/harshilshahxyz/kras-g12c-dynamics">Code</a>
     <a href="https://doi.org/10.5281/zenodo.25122331">Archive</a>
   </nav>
@@ -75,7 +80,7 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:16px/1.4 var(--sans
 <div>
 <h1>KRAS in<br><i>motion</i></h1>
 <p class="intro">When two protein structures look alike, how closely do their flexible regions match? We compared 60 snapshots from five simulations of KRAS G12C bound to sotorasib.</p>
-<p class="by"><a href="https://github.com/harshilshahxyz/kras-g12c-dynamics/blob/v1.0.0/docs/replicas/README.md">Read the analysis →</a></p>
+<p class="by"><a href="#study">Read the analysis ↓</a></p>
 </div>
 <figure class="hero">
   <video id="kras" controls muted playsinline loop preload="none" width="960" height="960"
@@ -97,6 +102,95 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:16px/1.4 var(--sans
   </figcaption>
 </figure>
 </section>
+<article id="study" aria-label="KRAS G12C research">
+  <section class="anatomy" aria-labelledby="structure-heading">
+    <figure>
+      <svg viewBox="0 28 460 375" role="img" aria-labelledby="binding-title binding-description">
+        <title id="binding-title">Where sotorasib binds to KRAS G12C</title>
+        <desc id="binding-description">Sotorasib appears as a ball-and-stick model beside the dark Switch II ribbon. Switch I is highlighted in blue on the left.</desc>
+        <image href="binding-site.png" width="460" height="460"/>
+        <g stroke="currentColor" stroke-width=".9" fill="none">
+          <path d="M10 173 H94 L149 231"/>
+          <path d="M20 329 H65 L106 277"/>
+          <path d="M433 330 H372 L306 303"/>
+        </g>
+        <text x="10" y="165">Sotorasib</text>
+        <text x="20" y="350" fill="#2548e2">Switch I</text>
+        <text x="433" y="351" text-anchor="end">Switch II</text>
+      </svg>
+      <figcaption>Crystal structure by C. Mohr · <a href="https://www.rcsb.org/structure/6OIM">PDB 6OIM</a></figcaption>
+    </figure>
+    <div class="prose">
+      <h2 id="structure-heading">One protein,<br><i>two switches</i></h2>
+      <p>Some <a href="https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq">non-small cell lung cancers</a> carry a change in KRAS called G12C. At position 12 in the protein, cysteine takes the place of glycine. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8504654/">Sotorasib binds</a> to that cysteine and fits into a pocket beside Switch II.</p>
+      <p>Switch I and Switch II are two flexible stretches of KRAS. If two snapshots look alike overall, will these stretches also look alike?</p>
+    </div>
+  </section>
+  <section id="results" aria-labelledby="result-heading">
+    <div class="lead">
+      <h2 id="result-heading"><em>47 of 60</em><br>snapshots had a different local match</h2>
+      <p>We compared each snapshot with the other 11 from its run. First we found the closest match for the whole protein. Then we looked at each switch separately. In 47 cases, at least one switch picked a different snapshot.</p>
+    </div>
+    <figure hidden id="interactive">
+      <figcaption>
+        <span>Each dot opens a snapshot and its closest matches.</span>
+        <span class="key"><span class="changed">Different match</span><span class="same">Same match</span></span>
+      </figcaption>
+      <table id="grid" aria-label="Five simulation runs, each with twelve snapshots" aria-describedby="keys">
+        <caption id="keys">Columns 1–12 follow simulation time. Use the arrow keys to move between snapshots.</caption>
+      </table>
+      <div id="example" aria-live="polite" aria-atomic="true">
+        <dl>
+          <div><dt>Selected snapshot</dt><dd></dd></div>
+          <div><dt>Whole protein</dt><dd></dd></div>
+          <div><dt>Switch I</dt><dd></dd></div>
+          <div><dt>Switch II</dt><dd></dd></div>
+        </dl>
+        <p></p>
+      </div>
+    </figure>
+    <noscript><p>In run 1 the snapshot at 2.34 μs matched the one at 5.46 μs overall. Its closest matches were 7.79 μs for Switch I and 1.56 μs for Switch II.</p></noscript>
+    <p class="figure-note">The times show when each snapshot was taken, in microseconds (μs). A different match means the ranking changed. These rankings cannot tell us how often the protein moved between states.</p>
+  </section>
+  <section class="closing" aria-labelledby="control-heading">
+    <div>
+      <h2 id="control-heading">What about the<br><i>rest of KRAS?</i></h2>
+      <table id="controls-table" hidden>
+        <caption>Snapshots with a different match, out of 12</caption>
+        <thead><tr><th scope="col">Run</th><th scope="col">Switches</th><th scope="col">Control median</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p>To see whether the switches were unusual, we tested 5,950 pairs of segments elsewhere in KRAS. Each pair matched the lengths of the two switches. In four runs, the number of changes for the switches fell below the median for those control pairs. In run 3, both reached 12.</p>
+      <p><strong>The switches didn’t stand out by this measure.</strong> Even a small difference in shape can change which snapshot ranks first. The control median reached the maximum of 12 in four runs, making it hard to distinguish regions.</p>
+      <p>Our next question is how long a local difference lasts. The samples here are about 0.78 μs apart. Answering that question will take a closer look at consecutive frames.</p>
+    </div>
+  </section>
+  <section class="sources" aria-labelledby="methods-heading">
+    <h2 id="methods-heading">Methods &amp; data</h2>
+    <div>
+      <details>
+        <summary>How we compared shapes</summary>
+        <p>We sampled 12 frames from each of five 10 μs simulations in <a href="https://doi.org/10.5281/zenodo.3711537">Tatu Pantsar’s dataset</a>. For every pair within a run, we aligned 165 alpha carbon positions, one for each residue from 2 to 166.</p>
+        <p>We measured the root-mean-square deviation of the aligned positions for the full set of 165 positions, Switch I (25–40) and Switch II (58–72). The smallest distance in each comparison determined the closest match. One or both switches could disagree with the whole chain, but we counted each snapshot only once.</p>
+      </details>
+      <details>
+        <summary>What the comparison can tell us</summary>
+        <p>The five runs come from <a href="https://doi.org/10.1038/s41598-020-68950-y">one study</a>. We matched control regions by length alone. Their flexibility and exposure can differ from the switches. Changing the sampling times changed the count from 47 to 55 or 50 out of 60.</p>
+        <p>These comparisons describe simulated shapes. They cannot establish how well a treatment works in patients.</p>
+      </details>
+      <details>
+        <summary>How we made the animation</summary>
+        <p>We aligned the 12 snapshots from run 1 and drew the backbone in PyMOL. The ribbon follows the simulated positions at each sampled time. We interpolated the positions between them for smooth playback. The exact route between snapshots is unknown.</p>
+        <p><a href="https://github.com/vogro-hq/vogro-hq.github.io/tree/main/render">Rendering code</a> · <a href="kras-run-1.mp4" download>Download the animation</a></p>
+      </details>
+      <p class="links"><a href="https://github.com/harshilshahxyz/kras-g12c-dynamics/blob/v1.0.0/docs/replicas/README.md">Full analysis ↗</a>
+      <a href="https://github.com/harshilshahxyz/kras-g12c-dynamics/blob/v1.0.0/docs/replicas/replica-matches.csv">Frame data ↗</a>
+      <a href="https://doi.org/10.5281/zenodo.25122331">Cite the release ↗</a></p>
+    </div>
+  </section>
+</article>
 <footer><span>Independent research by Harshil Shah</span><a href="https://doi.org/10.5281/zenodo.25122331">doi.org/10.5281/zenodo.25122331</a></footer>
 </main>
 </body>

@@ -23,3 +23,7 @@ python ../render/encode.py
 ```
 
 The outputs are `kras-run-1.png` and `kras-run-1.mp4`. Only the two rendered files belong at the site root. The cache and intermediate coordinates stay local.
+
+## Interactive comparison
+
+The figure on the study page uses the 60 primary snapshots. The command `python render/matches.py /path/to/kras-g12c-dynamics` converts the two v1.0.0 CSV tables into the small local file `matches.js`. It checks the five totals against the original summary and preserves the three closest matches for each snapshot. Indices refer only to other snapshots within the same run.
