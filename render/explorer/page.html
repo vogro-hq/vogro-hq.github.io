@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KRAS in motion · VoGro Labs</title>
+<style>
+:root{--ink:#101d32;--blue:#2548e2;--line:#c7d0dc;--grey:#506079;--teal:#007d76;--gold:#b45306;--serif:Baskerville,"Iowan Old Style",Georgia,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:white;color:var(--ink);font:16px/1.45 "Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:90%;max-width:1210px;margin:auto}
+p,h1,h2,h3{margin:0}
+a{color:inherit;text-underline-offset:3px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0}
+button:hover,a:hover{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+header,.bar,nav,.flex,.tools,.runbar,.player,footer,.metrics,.controls,.legend{display:flex;align-items:center}
+header,.bar,.runbar,footer,.metrics,.tools{justify-content:space-between}
+header{padding:20px 0 15px;border-bottom:2px solid var(--ink)}
+.logo{font-weight:700;font-size:30px;letter-spacing:-1.9px;text-decoration:none;line-height:1.1}
+nav{gap:26px;font-size:15px}
+nav a{text-decoration:none}
+.bar{margin:29px 0 20px;gap:18px}
+h1{font-size:clamp(48px,5.8vw,80px);letter-spacing:-.071em;line-height:1.06}
+h1 i{font:italic 1.12em/.82 var(--serif);letter-spacing:-.07em}
+.modes{display:flex;gap:25px;border-bottom:1px solid var(--line);align-self:flex-end}
+.modes button{padding:10px 1px;border-bottom:3px solid transparent;margin-bottom:-1px;font-weight:500}
+.modes button[aria-pressed=true]{color:var(--blue);border-color:currentColor}
+.experiment{display:grid;grid-template-columns:56% 40%;justify-content:space-between;align-items:center;margin-bottom:22px}
+.stage{position:relative;min-width:0}
+#viewport{height:clamp(410px,39vw,560px);position:relative;overflow:hidden}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#pins{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;font-weight:600;font-size:14px}
+.tools{font-size:13px;color:var(--grey);padding:7px 0 9px;gap:6px}
+.controls{gap:8px}
+.controls button{height:34px;min-width:34px;border:1px solid var(--line);border-radius:50%;font-size:20px;line-height:1}
+.controls button:last-child{border-radius:30px;padding:0 15px;font-size:13px}
+.panel{padding:8px 0;min-width:0}
+.runbar{margin-bottom:14px}
+h2{font-size:22px;letter-spacing:-.045em}
+#runs{display:flex;gap:6px}
+#runs button{border:1px solid var(--line);width:34px;height:34px;border-radius:50%;font-variant-numeric:tabular-nums;font-size:15px}
+#runs [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#desc{font:22px/1.22 var(--serif);letter-spacing:-.018em;min-height:2.5em;text-wrap:pretty}
+.meta,.note,footer{font-size:13px;color:var(--grey)}
+.meta{margin:9px 0 19px}
+.metrics{margin-top:13px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;font-weight:600}
+#time{font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums;font-size:16px}
+#plot{width:100%;height:112px;display:block;margin:12px 0 0;cursor:crosshair}
+.player{gap:13px;margin:6px 0 15px}
+#play{width:42px;height:42px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:white;flex-shrink:0}
+#play:hover{background:#1634b5}
+#play::before{content:"";border-left:12px solid;border-block:8px solid transparent;margin-left:3px}
+#play.on::before{width:5px;height:15px;border:0;border-inline:4px solid;margin:0}
+#slider{appearance:none;min-width:0;flex:1;margin:0;height:32px;cursor:pointer;background:linear-gradient(to right,var(--blue) var(--t,0%),var(--line) var(--t,0%)) center/100% 3px no-repeat}
+#slider::-webkit-slider-thumb{appearance:none;background:var(--blue);width:14px;height:14px;border-radius:50%}
+#slider::-moz-range-thumb{border:none;border-radius:50%;background:var(--blue);width:14px;height:14px}
+#speed{font-size:14px}
+.legend{width:100%;padding:9px 0;gap:9px;border-top:1px solid #e1e6eb;text-align:left;font-size:15px;font-variant-numeric:tabular-nums}
+.legend b{font-weight:500;flex:1}
+.legend span{color:var(--grey);font-size:13px}
+.legend::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.legend strong{font-size:15px;font-weight:500;text-align:right;min-width:65px}
+.legend em{font-style:normal;color:var(--blue)}
+.note{margin-top:9px}
+footer{border-top:1px solid var(--ink);padding:18px 0 27px;gap:12px;flex-wrap:wrap}
+footer button{color:var(--blue);font-weight:500}
+details{font-size:16px;line-height:1.6;margin-bottom:34px;max-width:810px}
+summary{font-weight:bold;cursor:pointer;padding:8px 0}
+details p{margin:12px 0}
+details h3{margin:22px 0 8px;font-size:19px;letter-spacing:-.02em}
+#error{position:absolute;top:38%;left:15%;width:70%;background:white}
+@media(max-width:940px){
+.experiment{grid-template-columns:52% 46%}#desc{font-size:20px}.modes{gap:16px;font-size:14px}#pins{font-size:12px}
+}
+@media(max-width:760px){
+main{width:91%}header{padding:15px 0 12px}.logo{font-size:24px;letter-spacing:-1.3px}nav{gap:15px;font-size:13px}.bar{display:block;margin:21px 0 4px}h1{font-size:clamp(44px,11vw,62px)}.modes{margin-top:10px;gap:22px;font-size:15px}
+.experiment{display:block}.panel{border-top:1px solid var(--line);padding-top:17px}#viewport{height:clamp(295px,88vw,445px)}.tools{font-size:12px;padding-top:0}.controls{gap:5px}.controls button:last-child{padding:0 10px}.runbar{margin-bottom:9px}.meta{margin-bottom:12px}.note{font-size:13px}.metrics{padding-top:10px}.legend{font-size:14px}.legend span{font-size:12px}
+}
+#simulate,#generate{background:var(--blue);color:white;font-weight:500;font-size:14px;padding:7px 15px;border-radius:30px}
+#simulate:hover,#generate:hover{background:#1430a5}
+#simulate{margin-left:10px}
+#settings{background:#f1f5fb;padding:16px;margin:8px 0 18px;font-size:14px}
+#settings .flex{gap:12px;flex-wrap:wrap;margin:9px 0}
+#settings input,#settings select{width:100px;color:var(--ink);background:white;font:inherit;padding:6px;border:1px solid var(--line);border-radius:4px}
+#settings label{display:grid;gap:3px}
+#generate:disabled{opacity:.6}
+@media(max-width:950px){#simulate{margin-left:4px;padding:7px 10px}#runs{gap:4px}#runs button{width:30px;height:30px}h2{font-size:18px}}
+@media(max-width:370px){#simulate{font-size:12px;padding:6px}#runs button{width:27px;height:27px}h2{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header><a class="logo" href="https://vogrolabs.com/">VoGro Labs</a><nav><a href="#methods" id="read">Methods</a><a href="https://vogrolabs.com/research/replicas/">Study ↗</a></nav></header>
+<div class="bar"><h1>KRAS in <i>motion</i></h1>
+<div class="modes"><button id="model" aria-pressed="true">New simulations</button><button id="archive" aria-pressed="false">Published runs</button></div></div>
+<div class="experiment">
+<section class="stage" aria-label="KRAS G12C bound to sotorasib">
+<div id="viewport"><canvas tabindex="0" aria-label="Rotatable KRAS G12C. Drag or use arrow keys to rotate. Use plus or minus to zoom."></canvas>
+<svg id="pins" aria-hidden="true"></svg><p id="error" hidden>WebGL 2 is unavailable. Open this page in a browser with hardware acceleration to see the molecule. You can still explore the measurements.</p></div>
+<div class="tools"><span>Drag to rotate · Scroll to zoom</span><div class="controls"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset view</button></div></div>
+</section>
+<section class="panel" aria-label="Trajectory controls">
+<div class="runbar"><h2 id="heading"></h2><div class="flex"><div id="runs"></div><button id="simulate" aria-expanded="false">+ Simulate</button></div></div>
+<form id="settings" hidden>
+<b>Generate 100 ps of motion</b>
+<p>Start from the same shape with new random forces. Your browser keeps one custom run until you reload.</p>
+<div class="flex"><label>Temperature<select id="temp"><option value="275">275 K</option><option selected value="300">300 K</option><option value="325">325 K</option></select></label><label>Random seed<input id="seed" required type="number" min="1" max="99999999"></label></div>
+<div class="flex"><button id="generate">Start run</button><button type="button" id="cancel">Cancel</button><span id="progress" role="status"></span></div>
+</form>
+<p id="desc"></p><p class="meta" id="meta"></p>
+<div class="metrics"><span id="measure"></span><output id="time"></output></div>
+<svg id="plot" role="img"></svg>
+<div class="player"><button id="play" aria-label="Play"></button><input id="slider" aria-label="Trajectory frame" type="range" step="1" min="0" value="0"><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+<div id="legend"></div><p class="note" id="note"></p>
+</section>
+</div>
+<footer><span><a href="https://doi.org/10.5281/zenodo.25130736">Cite the simulator ↗</a> · Source structures by <a href="https://doi.org/10.5281/zenodo.3711537">Tatu Pantsar</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><div class="flex" style="gap:18px"><button id="coords">Coordinates ↓</button><button id="download">Measurements ↓</button></div></footer>
+<details id="methods"><summary>How the simulations and comparisons work</summary>
+<h3>New simulations · VoGro Labs</h3>
+<p><a href="https://doi.org/10.5281/zenodo.25130736">Simulation kit and full trajectories on Zenodo</a> · <a href="https://github.com/vogro-hq/vogro-hq.github.io/tree/main/render/explorer">Code and model parameters</a></p>
+<p>We started three OpenMM simulations from snapshot 1 of published Run 1. Each uses a different random seed to model thermal motion around the same bound structure. A network of 2,945 springs connects 165 protein alpha carbons (residues 2–166), two additional Cys12 sites and 41 sotorasib sites. The springs favor their initial lengths. The link to Cys12 stays in place by design.</p>
+<p>Each trajectory spans 1,000 picoseconds of model time at a target temperature of 300 K. We used Langevin dynamics with a 4 fs step and saved coordinates every 0.5 ps. The viewer shows every tenth saved frame. The chart measures root-mean-square displacement (RMSD) in ångströms from the initial structure after aligning all 165 protein sites. The CSV and JSON downloads contain the displayed samples. JSON indices 0–164 follow protein residues 2–166, then come two Cys12 sites and 41 heavy sites of sotorasib.</p>
+<p><b>+ Simulate</b> runs a shorter 100 ps trajectory locally in a web worker. This separate implementation uses the same spring parameters, masses, time step and friction (5 ps⁻¹) with a BAOAB Langevin integrator. It draws Gaussian noise using a seeded xorshift32 generator and saves frames every 0.5 ps. The ★ marks your latest run. The same browser seed and temperature reproduce its motion in this browser. OpenMM and the browser use different random number sequences.</p>
+<p>This coarse-grained model omits water, GDP, ions and most protein atoms. Its clock has no calibrated relation to molecular rates. These runs cannot establish binding strength, drug efficacy or how often KRAS changes state. See the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6274762/">elastic network overview</a>.</p>
+<h3>Published runs · Tatu Pantsar</h3>
+<p>Each of five published all-atom simulations contributes 12 widely spaced snapshots. Playback steps directly between samples. For each snapshot we fit each of the other 11 in that run to it using 165 alpha carbons, then found the smallest RMSD for each region. The three winners can differ. This happened for 47 of 60 snapshots, and never more often per run than the median for 5,950 pairs of similarly sized comparison segments.</p>
+<p>We selected, centered and aligned coordinates from <a href="https://doi.org/10.5281/zenodo.3711537">Pantsar’s v1.0.2 dataset</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The ribbon is a smooth drawing through the protein trace with fixed helix and sheet regions based on <a href="https://www.rcsb.org/structure/6OIM">C. Mohr’s PDB 6OIM</a>. Orange marks sotorasib. See <a href="https://github.com/harshilshahxyz/kras-g12c-dynamics/tree/v1.0.0/docs/replicas">Harshil Shah’s v1.0.0 analysis</a> for the original comparison.</p>
+</details>
+</main>
+<!-- /*THREE*/ -->
+<script>/*APP*/</script>
+</body></html>

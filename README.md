@@ -6,6 +6,12 @@ VoGro Labs is the scientific wing of [VoGro](https://vogro.org/), an app that co
 
 [Read the analysis](https://github.com/harshilshahxyz/kras-g12c-dynamics/blob/v1.0.0/docs/replicas/README.md) · [Browse the research code](https://github.com/harshilshahxyz/kras-g12c-dynamics) · [View the archived release on Zenodo](https://doi.org/10.5281/zenodo.25122331)
 
+## Simulate KRAS in 3D
+
+[Open the explorer](https://vogrolabs.com/explore.html) to generate a local elastic-network simulation, view three precomputed OpenMM runs or explore the 60 published snapshots. The new model holds the drug in place by design and describes small fluctuations. It does not contribute to the published counts. [Methods and rebuild instructions](render/explorer/README.md) identify the fixed inputs and limitations.
+
+[Download the simulation kit and full trajectories on Zenodo](https://doi.org/10.5281/zenodo.25130736) · [Simulator code](render/explorer/)
+
 ## Comparing the snapshots
 
 The [interactive figure](https://vogrolabs.com/#results) shows the nearest match for each of the 60 snapshots. For 47 snapshots, at least one switch selected a different neighbor than the whole protein did. Across all five runs the counts stayed at or below the median for 5,950 other pairs of segments matched by length.

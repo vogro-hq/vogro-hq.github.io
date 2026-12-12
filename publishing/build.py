@@ -3,6 +3,7 @@
 import argparse
 import csv
 import io
+import json
 import posixpath
 import re
 import shutil
@@ -25,6 +26,7 @@ ENGINE = Environment(
 )
 MD = MarkdownIt("commonmark", {"html": False}).enable(["table", "strikethrough"])
 HOME_ASSETS = (
+    "explore.html",
     "study.css",
     "study.js",
     "motion.js",
@@ -306,6 +308,12 @@ def build(source, output):
     reports.extend(pages[k] for k in pages if k not in PAGES and k not in FEATURED)
     reports.extend(pages[k] for k in PAGES if k in pages)
     summary = summarize(source)
+    # Link to fixed 3D frames only while the live table matches the archived run order.
+    archived = json.loads((ROOT / "render/explorer/data.json").read_text())["runs"]
+    summary["frames_match"] = all(
+        a["times"] == b["times"] and a["matches"] == b["matches"]
+        for a, b in zip(archived, summary["runs"])
+    ) and len(archived) == len(summary["runs"])
     write_data(summary, output / "matches.js")
     (output / "index.html").write_text(
         ENGINE.get_template("index.html").render(**summary)

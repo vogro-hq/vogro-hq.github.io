@@ -36,6 +36,9 @@
       label.textContent = format(times[ref]);
       label.classList.toggle('different', i > 1 && ref !== all);
     });
+    const openFrame = document.querySelector('#open-frame');
+    if (openFrame) openFrame.href =
+      'explore.html?run=' + (row+1) + '&snapshot=' + (column+1);
     const result = example.querySelector('p');
     if (all === first && all === second) {
       result.textContent = 'Both switches picked the same match as the whole protein.';

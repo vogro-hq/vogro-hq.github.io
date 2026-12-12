@@ -50,6 +50,7 @@ article a {text-decoration-color:#8896ab}
 #grid [aria-pressed="true"]::before {outline:2px solid var(--ink);outline-offset:4px}
 #grid button[aria-pressed=false]:hover::before {outline:1px solid #738198;outline-offset:3px}
 .key span::before {width:12px}
+#open-frame {display:inline-block;color:var(--blue);margin-top:12px;font-size:16px}
 #example {padding:27px 0 25px;border-bottom:1px solid var(--rule)}
 #example dl {display:grid;grid-template-columns:1.35fr repeat(3,1fr);margin:0;gap:15px}
 #example dt {font-size:15px}

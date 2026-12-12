@@ -1,0 +1,6 @@
+/node_modules/
+/app.min.js
+/models.json
+/springs.json
+/results/
+.venv/
