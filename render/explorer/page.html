@@ -97,15 +97,15 @@ main{width:91%}header{padding:15px 0 12px}.logo{font-size:24px;letter-spacing:-1
 @media(max-width:760px){.modes{justify-content:space-between;font-size:clamp(12px,3.5vw,16px);gap:4px}#key{margin-bottom:7px}}
 /* The front page embeds the same trajectory and controls as the offline viewer. */
 :root:not(.preview) #rotate,:root:not(.preview) #zoom{display:none}
-.preview body{--line:#30405a;--blue:#92aaff;--ink:#fff;--grey:#b5bfd1;background:#101d32}
+.preview body{--line:#52657f;--blue:#a8beff;--ink:#fff;--grey:#ced9e9;background:#30435e}
 .preview main{width:100%}
 .preview header,.preview .bar,.preview footer,.preview details,.preview #key,.preview #plot,.preview .panel>:not(.player),.preview #pins,.preview #speed,.preview #minus,.preview #plus{display:none}
 .preview .experiment{display:block;margin:0}
 .preview .stage{display:flex;flex-direction:column-reverse}
 .preview .tools{padding:0 14px;height:49px;border-bottom:1px solid var(--line);font:12px/1.25 "SFMono-Regular",Menlo,Consolas,monospace;gap:4px}
 .preview .controls{gap:6px}
-.preview .controls button{display:block;font:inherit;min-width:0;height:32px;border-radius:0;padding:0 10px;color:#d2dbea}
-.preview .controls button:hover,.preview .controls button[aria-pressed=true]{background:#223652;color:#fff;border-color:#798cb3}
+.preview .controls button{border-color:#7388a4;display:block;font:inherit;min-width:0;height:32px;border-radius:0;padding:0 10px;color:#e8eef8}
+.preview .controls button:hover,.preview .controls button[aria-pressed=true]{background:#435a79;color:#fff;border-color:#a6b6cc}
 .preview #viewport{height:calc(100dvh - 98px)}
 .preview .panel{padding:0;border:0}
 .preview .player{padding:0 14px 0 6px;margin:0;gap:12px;border-top:1px solid var(--line);height:49px}
@@ -113,10 +113,10 @@ main{width:91%}header{padding:15px 0 12px}.logo{font-size:24px;letter-spacing:-1
 .preview #play:hover{color:var(--blue)}
 .preview #play::before{border-left-width:10px;border-block-width:6px}
 .preview #play.on::before{border-inline-width:3px;height:12px;border-block-width:0}
-.preview #slider{background-size:100% 2px}
+.preview #slider{--line:#7086a3;background-size:100% 2px}
 .preview #slider::-webkit-slider-thumb{width:12px;height:12px}
 .preview #time{font:500 13px/1.3 "SFMono-Regular",Menlo,Consolas,monospace;min-width:4.3em;text-align:right;color:white}
-.preview #error{top:20%;font-size:14px;padding:12px;background:#101d32}
+.preview #error{top:20%;font-size:14px;padding:12px;background:#30435e}
 .preview :focus-visible{outline-offset:-2px}
 @media(max-width:435px){
  .preview .tools{font-size:11px;padding:0 9px}

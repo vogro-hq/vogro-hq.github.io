@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=blue" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg?v=blue" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=blue">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VoGro Labs — KRAS in motion</title>
 <meta name="description" content="VoGro Labs is the scientific wing of VoGro. Replay an all-atom simulation of sotorasib-bound KRAS G12C and compare {{ total }} snapshots from {{ runs|length }} published runs.">
@@ -40,22 +40,22 @@ nav{gap:clamp(18px,2.2vw,30px);font-size:15px}
 nav a,.strip a,.actions a{text-decoration:none}
 nav a{padding:10px 0}
 .menu{display:none}
-.cover{background:var(--ink);color:white}
+.cover{background:#30435e;color:white}
 .cover-inner{display:grid;grid-template-columns:43% 50.85%;column-gap:5.3%;align-items:center;padding:47px 0;}
 .eyebrow,.strip small{font:400 12px/1.4 "SFMono-Regular",Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.062em}
-.eyebrow{color:#abb8ca}
+.eyebrow{color:#c6d1e1}
 h1{font:700 clamp(38px,5.4vw,64px)/1.06 var(--sans);letter-spacing:-.048em;margin:19px 0 17px -.035em}
-.intro{font:400 clamp(17px,1.7vw,20px)/1.45 var(--sans);max-width:22em;letter-spacing:-.012em;color:#d5deeb}
+.intro{font:400 clamp(17px,1.7vw,20px)/1.45 var(--sans);max-width:22em;letter-spacing:-.012em;color:#e6edf7}
 .actions{gap:12px;margin-top:20px;font-size:clamp(14px,1.33vw,16px);font-weight:500}
-.actions a{display:flex;align-items:center;justify-content:center;padding:0 clamp(12px,1.7vw,21px);min-height:48px;border:1px solid #52617a}
+.actions a{display:flex;align-items:center;justify-content:center;padding:0 clamp(12px,1.7vw,21px);min-height:48px;border:1px solid #91a3bf}
 .actions .primary{background:white;color:var(--ink);font-weight:700;border-color:white}
 .actions .primary:hover{background:#e0e8ff;border-color:#e0e8ff}
-.actions a:hover{background:#203251;color:white;border-color:#9db4d6}
-.cover :focus-visible{outline-color:#9bb2ff}
-.preview{container-type:inline-size;min-width:0;border:1px solid #30405a}
+.actions a:hover{background:#425875;color:white;border-color:#9db4d6}
+.cover :focus-visible{outline-color:#bdcbff}
+.preview{container-type:inline-size;min-width:0;border:1px solid #52657f}
 iframe{display:block;width:100%;border:0;height:calc(37vw + 98px);height:calc(83cqw + 98px);min-height:358px}
-.readout{gap:8px;padding:12px 14px;border-top:1px solid #30405a;font-size:13px;line-height:1.3;color:#b2bfd2;letter-spacing:-.01em;flex-wrap:wrap}
-.readout strong,.readout a:hover,.cover a:not(.primary):hover{color:#a4b7ff}
+.readout{gap:8px;padding:12px 14px;border-top:1px solid #52657f;font-size:13px;line-height:1.3;color:#ced9e9;letter-spacing:-.01em;flex-wrap:wrap}
+.readout strong,.readout a:hover,.cover a:not(.primary):hover{color:#bacbff}
 .readout a{text-decoration:none}
 #static-view p,.preview noscript p{color:#d8e1f2;padding:14px;font-size:15px}
 .strip{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule);padding:26px 0}
@@ -124,7 +124,7 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
 <main>
 <header>
   <div>
-    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="35" height="35">VoGro Labs</a>
+    <a class="brand" href="/"><img src="/favicon.svg?v=blue" alt="" width="35" height="35">VoGro Labs</a>
     <p class="wing">The scientific wing of <a href="https://vogro.org/">VoGro</a></p>
   </div>
   <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
