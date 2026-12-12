@@ -22,4 +22,32 @@ The coordinates come from Tatu Pantsar’s [KRAS(G12C)–AMG 510 simulation data
 
 [Rendering method and code](render/) · [Animation (MP4)](kras-run-1.mp4)
 
-GitHub Pages serves the static site from the root of the `main` branch. The homepage also opens locally from `index.html` with no build step.
+## How the research reaches the website
+
+[Research](https://vogrolabs.com/research/) and [Data tables](https://vogrolabs.com/research/tables/) are built from the public `main` branch of [harshilshahxyz/kras-g12c-dynamics](https://github.com/harshilshahxyz/kras-g12c-dynamics). Every report links to the exact revision used. The Zenodo link identifies the frozen v1.0.0 release.
+
+The [publishing workflow](https://github.com/vogro-hq/vogro-hq.github.io/actions/workflows/publish.yml) runs on pushes to this site's `main` branch. At 13 and 43 minutes past the hour it checks the research repository against [the published revision](https://vogrolabs.com/research/revision.txt). It skips unchanged research. A manual run rebuilds the entire site. GitHub [may delay scheduled runs or disable them after 60 days of repository inactivity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+
+| In the research repository | On the site |
+| --- | --- |
+| `README.md` | Project overview and introduction to the research index |
+| `docs/**/*.md` | Automatically listed reports with section links, figures and methods |
+| `docs/**/*.csv`, `data/manifest.csv` | Searchable tables and the original downloads |
+| `docs/replicas/replicas.csv` and `replica-matches.csv` | Homepage counts, control comparisons and interactive results |
+| `data/README.md`, `CITATION.cff`, `LICENSE` | Sources, citation metadata and licensing |
+| Published PNG, JPEG, WebP, GIF, PDF and NPZ files under `docs/` | Figures and supporting downloads |
+
+The build reads committed reports and results. It runs no research code. A change to an analysis script becomes a new result when the regenerated tables, figures and interpretation are committed to the research repository. The homepage video and its poster remain tied to the v1.0.0 snapshots. The build rejects broken publication links and inconsistent frame counts before deployment. No raw trajectories or local caches are uploaded.
+
+## Local build
+
+A clean checkout of the research repository supplies the inputs. With Python 3.11, the following commands build into an empty directory and serve the result locally.
+
+```sh
+python -m pip install -r publishing/requirements.txt
+python -m unittest discover -s publishing
+python -m publishing.build /path/to/kras-g12c-dynamics --out _site
+python -m http.server --directory _site --bind 127.0.0.1
+```
+
+The source `index.html` is a template. GitHub Pages publishes only the output directory.

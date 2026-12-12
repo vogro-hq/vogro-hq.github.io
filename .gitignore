@@ -1,3 +1,6 @@
 /build/
 __pycache__/
 .DS_Store
+/_site/
+/_research/
+/matches.js

@@ -5,6 +5,7 @@
   const example = document.querySelector('#example');
   const summaries = document.querySelector('#controls-table');
   const buttons = [];
+  const columns = runs[0].times.length;
   const format = (value) => value.toFixed(2) + ' μs';
   const changed = ([whole, first, second]) => whole !== first || whole !== second;
   const cell = (tag, content, className = '') => {
@@ -17,8 +18,8 @@
   let current = null;
   function select(index, focus) {
     const item = buttons[index];
-    const row = Math.floor(index / 12);
-    const column = index % 12;
+    const row = Math.floor(index / columns);
+    const column = index % columns;
     const {times, matches} = runs[row];
     const [all, first, second] = matches[column];
     if (current) {
@@ -50,7 +51,7 @@
 
   const header = table.createTHead().insertRow();
   const body = table.createTBody();
-  ['Run', ...Array.from({length:12}, (_, i) => i+1)].forEach((label) => {
+  ['Run', ...Array.from({length:columns}, (_, i) => i+1)].forEach((label) => {
     const th = cell('th', label);
     th.scope = 'col';
     header.appendChild(th);
@@ -72,8 +73,8 @@
       button.setAttribute('aria-pressed','false');
       button.addEventListener('click', () => select(index, false));
       button.addEventListener('keydown', event => {
-        const dest = { ArrowUp:index-12, ArrowDown:index+12, ArrowLeft:index-1,
-          ArrowRight:index+1, Home:index-col, End:index-col+11 }[event.key];
+        const dest = { ArrowUp:index-columns, ArrowDown:index+columns, ArrowLeft:index-1,
+          ArrowRight:index+1, Home:index-col, End:index-col+columns-1 }[event.key];
         if (dest === undefined) return;
         event.preventDefault();
         if (dest >= 0 && dest < buttons.length) select(dest, true);
@@ -84,7 +85,7 @@
     const summary = summaries.tBodies[0].insertRow();
     summary.append(name.cloneNode(true), cell('td', matches.filter(changed).length), cell('td', control));
   });
-  select(2, false);
+  select(Math.min(2, columns-1), false);
   summaries.hidden = false;
   document.querySelector('#interactive').hidden = false;
 })();

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} — VoGro Labs</title>
+<meta name="description" content="{{ title }}. Research, methods and open data from VoGro Labs.">
+<link rel="canonical" href="https://vogrolabs.com{{ url }}">
+<link href="/library.css" rel="stylesheet">
+{% if kind=="table" %}<script defer src="/tables.js"></script>{% endif %}
+</head>
+<body>
+<header>
+  <div><a class="brand" href="/">VoGro Labs</a><div class="wing">The scientific wing of <a href="https://vogro.org/">VoGro</a></div></div>
+  <nav aria-label="Site"><a href="/research/" {% if kind in ("library","paper") %}aria-current="page"{% endif %}>Research</a>
+    <a href="/research/tables/" {% if kind in ("tables","table") %}aria-current="page"{% endif %}>Data</a>
+    <a href="{{ repo }}">Code</a></nav>
+</header>
+<main id="main">
+{% if kind=="library" %}
+  <section class="opening">
+    <div><h1>Research</h1><p class="standfirst">{{ introduction }}</p></div>
+    <a class="plate" href="/research/replicas/"><img width="1100" height="1100" src="/kras-6oim.png" alt="KRAS G12C, with Switch I in blue. Read the five-run comparison."></a>
+  </section>
+  <section class="index" aria-label="Research and methods">
+    <div class="section-head"><h2>Studies &amp; methods</h2><a href="/research/tables/">All data tables →</a></div>
+    {% for article in reports %}
+    <a class="entry" href="{{ article.url }}"><span>{{ "%02d"|format(loop.index) }}</span><strong>{{ article.title }}</strong><i aria-hidden="true">→</i></a>
+    {% endfor %}
+  </section>
+  <div class="publication"><p>The reports reflect the GitHub revision shown below. The <a href="https://doi.org/10.5281/zenodo.25122331">archived release on Zenodo</a> preserves version 1.0.0.</p>
+    <a href="/research/overview/#citation-and-reuse">Citation and reuse →</a></div>
+{% elif kind=="paper" %}
+  <section class="headline">
+    <a class="back" href="/research/">← All research</a>
+    <h1>{{ title }}</h1>
+    <div class="meta"><span>Harshil Shah · VoGro Labs</span><a href="{{ paper.source }}">Source on GitHub ↗</a></div>
+  </section>
+  <div class="layout">
+    <aside>
+      <nav aria-label="Contents">
+        {% if paper.toc %}<h2>In this report</h2>{% for target,label in paper.toc %}<a href="#{{ target }}">{{ label }}</a>{% endfor %}{% endif %}
+        <a class="library-link" href="/research/tables/">Browse the data →</a>
+      </nav>
+    </aside>
+    <article>{{ paper.body }}</article>
+  </div>
+  <div class="endlinks"><a href="/research/">← All research</a><a href="#main">Back to top ↑</a></div>
+{% elif kind=="tables" %}
+  <section class="headline"><a class="back" href="/research/">← All research</a><h1>Data tables</h1>
+    <p class="standfirst">The tables include measurements, comparisons and model output. Each table opens here with its original CSV available to download.</p>
+  </section>
+  {% for group in ['KRAS and simulation sources', 'Adolescent substance use'] %}
+    <section class="index">
+      <h2>{{ group }}</h2>
+      {% for item in tables if ('/adolescent-use/' in item.key) == (group == 'Adolescent substance use') %}
+        <a class="entry dataset" href="{{ item.url }}"><strong>{{ item.title }}</strong><span>{{ item.rows|length }} rows</span><i aria-hidden="true">→</i></a>
+      {% endfor %}
+    </section>
+  {% endfor %}
+  <section class="index"><h2>Supporting files</h2>
+    {% for file,link in downloads %}<a class="entry dataset" href="{{ link }}" download><strong>{{ file.split('/')[-1] }}</strong><span>Download</span><i aria-hidden="true">↓</i></a>{% endfor %}
+  </section>
+{% else %}
+  <section class="headline"><a class="back" href="/research/tables/">← All tables</a>
+    <h1>{{ title }}</h1>
+    <p class="meta"><a href="{{ table.source }}">{{ table.key.split('/')[-1] }}</a><span>{{ table.columns|length }} columns</span><a href="{{ table.download }}" download>Download CSV ↓</a></p>
+  </section>
+  <div class="tools">
+    <label hidden>Filter rows <input id="filter" type="search" placeholder="Search this table" autocomplete="off"></label>
+    <span id="row-count" aria-live="polite">{{ table.rows|length }} rows</span>
+    {% if '/adolescent-use/' in table.key %}<a href="/research/adolescent-use/">Study and sources →</a>
+    {% elif '/replicas/' in table.key %}<a href="/research/replicas/">Study and methods →</a>
+    {% elif table.key=='data/manifest.csv' %}<a href="/research/data/">Sources and reuse →</a>
+    {% else %}<a href="/research/analysis/">Study and methods →</a>{% endif %}
+  </div>
+  <div class="scroll raw" tabindex="0" role="region" aria-label="{{ title }}">
+    <table aria-label="{{ title }}">
+    <thead><tr>{% for field in table.columns %}<th scope="col">{{ field }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for row in table.rows %}<tr>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  <p class="hint">Column names and values follow the published CSV. Wide tables scroll horizontally.</p>
+{% endif %}
+</main>
+<footer><span>Research revision &nbsp;<a href="{{ repo }}/commit/{{ sha }}">{{ sha[:7] }}</a> &nbsp;·&nbsp; {{ day }}</span>
+  <a href="https://doi.org/10.5281/zenodo.25122331">Zenodo archive · v1.0.0 ↗</a></footer>
+</body>
+</html>

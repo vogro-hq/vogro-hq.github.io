@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VoGro Labs — KRAS in motion</title>
-<meta name="description" content="VoGro Labs is the scientific wing of VoGro. Explore Harshil Shah’s comparison of 60 snapshots from five simulations of KRAS G12C bound to sotorasib.">
+<meta name="description" content="VoGro Labs is the scientific wing of VoGro. Explore Harshil Shah’s comparison of {{ total }} snapshots from {{ runs|length }} simulations of KRAS G12C bound to sotorasib.">
 <meta property="og:site_name" content="VoGro Labs">
 <meta property="og:title" content="KRAS in motion — VoGro Labs">
-<meta property="og:description" content="The scientific wing of VoGro. We compared 60 snapshots from five simulations to see how closely the flexible regions of KRAS G12C match.">
+<meta property="og:description" content="The scientific wing of VoGro. We compared {{ total }} snapshots from {{ runs|length }} simulations to see how closely the flexible regions of KRAS G12C match.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vogrolabs.com/">
 <meta property="og:image" content="https://vogrolabs.com/kras-run-1.png">
@@ -33,6 +33,9 @@ header{padding:28px 0 18px;border-bottom:2px solid var(--ink)}
 .affiliation a:hover{text-decoration-color:currentColor}
 nav{font-size:16px;gap:32px}
 nav a{text-decoration:none}
+nav .research-link{color:var(--blue);font-weight:500}
+@media(max-width:460px){nav a:last-child{display:none}}
+@media(max-width:355px){nav a:nth-child(2){display:none}}
 .cover{display:grid;grid-template-columns:44fr 56fr;align-items:center;padding:18px 0 28px}
 h1{font-size:clamp(80px,11.45vw,147px);letter-spacing:-.073em;line-height:.856;margin:0 0 38px -.053em;font-weight:700}
 h1 i{font-family:var(--serif);font-weight:400;letter-spacing:-.075em;font-size:1.125em;line-height:.85}
@@ -71,7 +74,7 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:16px/1.4 var(--sans
     <p class="affiliation">The scientific wing of <a href="https://vogro.org/">VoGro</a></p>
   </div>
   <nav aria-label="Project">
-    <a href="#results">Results</a>
+    <a class="research-link" href="/research/">Research</a>
     <a href="https://github.com/harshilshahxyz/kras-g12c-dynamics">Code</a>
     <a href="https://doi.org/10.5281/zenodo.25122331">Archive</a>
   </nav>
@@ -79,8 +82,8 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:16px/1.4 var(--sans
 <section class="cover">
 <div>
 <h1>KRAS in<br><i>motion</i></h1>
-<p class="intro">When two protein structures look alike, how closely do their flexible regions match? We compared 60 snapshots from five simulations of KRAS G12C bound to sotorasib.</p>
-<p class="by"><a href="#study">Read the analysis ↓</a></p>
+<p class="intro">When two protein structures look alike, how closely do their flexible regions match? We compared {{ total }} snapshots from {{ runs|length }} simulations of KRAS G12C bound to sotorasib.</p>
+<p class="by"><a href="/research/replicas/">Read the full study →</a> &nbsp; &nbsp; <a href="#results">Explore results ↓</a></p>
 </div>
 <figure class="hero">
   <video id="kras" controls muted playsinline loop preload="none" width="960" height="960"
@@ -98,7 +101,7 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:16px/1.4 var(--sans
   <figcaption>
     <strong>Switch I, residues 25–40</strong>
     <span><a href="https://doi.org/10.5281/zenodo.3711537">T. Pantsar</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
-    <p class="note" id="motion-description">Run 1 plays forward and back, with interpolation between 12 snapshots.</p>
+    <p class="note" id="motion-description">Run 1 plays forward and back, interpolated between 12 snapshots from v1.0.0.</p>
   </figcaption>
 </figure>
 </section>
@@ -128,16 +131,16 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:16px/1.4 var(--sans
   </section>
   <section id="results" aria-labelledby="result-heading">
     <div class="lead">
-      <h2 id="result-heading"><em>47 of 60</em><br>snapshots had a different local match</h2>
-      <p>We compared each snapshot with the other 11 from its run. First we found the closest match for the whole protein. Then we looked at each switch separately. In 47 cases, at least one switch picked a different snapshot.</p>
+      <h2 id="result-heading"><em>{{ changed }} of {{ total }}</em><br>snapshots had a different local match</h2>
+      <p>We compared each snapshot with the other {{ n-1 }} from its run. First we found the closest match for the whole protein. Then we looked at each switch separately. In {{ changed }} cases, at least one switch picked a different snapshot.</p>
     </div>
     <figure hidden id="interactive">
       <figcaption>
         <span>Each dot opens a snapshot and its closest matches.</span>
         <span class="key"><span class="changed">Different match</span><span class="same">Same match</span></span>
       </figcaption>
-      <table id="grid" aria-label="Five simulation runs, each with twelve snapshots" aria-describedby="keys">
-        <caption id="keys">Columns 1–12 follow simulation time. Use the arrow keys to move between snapshots.</caption>
+      <table id="grid" aria-label="{{ runs|length }} simulation runs, each with {{ n }} snapshots" aria-describedby="keys">
+        <caption id="keys">Columns 1–{{ n }} follow simulation time. Use the arrow keys to move between snapshots.</caption>
       </table>
       <div id="example" aria-live="polite" aria-atomic="true">
         <dl>
@@ -149,22 +152,23 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:16px/1.4 var(--sans
         <p></p>
       </div>
     </figure>
-    <noscript><p>In run 1 the snapshot at 2.34 μs matched the one at 5.46 μs overall. Its closest matches were 7.79 μs for Switch I and 1.56 μs for Switch II.</p></noscript>
+    <noscript><p><a href="/research/tables/replica-matches/">View the frame-by-frame matches</a></p></noscript>
     <p class="figure-note">The times show when each snapshot was taken, in microseconds (μs). A different match means the ranking changed. These rankings cannot tell us how often the protein moved between states.</p>
   </section>
   <section class="closing" aria-labelledby="control-heading">
     <div>
       <h2 id="control-heading">What about the<br><i>rest of KRAS?</i></h2>
       <table id="controls-table" hidden>
-        <caption>Snapshots with a different match, out of 12</caption>
+        <caption>Snapshots with a different match, out of {{ n }}</caption>
         <thead><tr><th scope="col">Run</th><th scope="col">Switches</th><th scope="col">Control median</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
     <div class="prose">
-      <p>To see whether the switches were unusual, we tested 5,950 pairs of segments elsewhere in KRAS. Each pair matched the lengths of the two switches. In four runs, the number of changes for the switches fell below the median for those control pairs. In run 3, both reached 12.</p>
-      <p><strong>The switches didn’t stand out by this measure.</strong> Even a small difference in shape can change which snapshot ranks first. The control median reached the maximum of 12 in four runs, making it hard to distinguish regions.</p>
-      <p>Our next question is how long a local difference lasts. The samples here are about 0.78 μs apart. Answering that question will take a closer look at consecutive frames.</p>
+      <p>We tested {{ pairs }} pairs of segments elsewhere in KRAS. Each pair matched the lengths of the two switches. The switch count fell below the control median in {{ below }} of {{ runs|length }} runs and tied it in {{ equal }}.</p>
+      {% if below + equal == runs|length %}<p><strong>The switches never exceeded the control median.</strong> Even a small difference in shape can change which snapshot ranks first.</p>{% endif %}
+      <p>How long does a local difference last? Our samples are widely spaced. Answering that question will take a closer look at consecutive frames.</p>
+      <p><a href="/research/replicas/#controls-of-the-same-length">How the controls work →</a></p>
     </div>
   </section>
   <section class="sources" aria-labelledby="methods-heading">
@@ -172,12 +176,12 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:16px/1.4 var(--sans
     <div>
       <details>
         <summary>How we compared shapes</summary>
-        <p>We sampled 12 frames from each of five 10 μs simulations in <a href="https://doi.org/10.5281/zenodo.3711537">Tatu Pantsar’s dataset</a>. For every pair within a run, we aligned 165 alpha carbon positions, one for each residue from 2 to 166.</p>
+        <p>We sampled {{ n }} frames from each of {{ runs|length }} simulations lasting 10 μs in <a href="https://doi.org/10.5281/zenodo.3711537">Tatu Pantsar’s dataset</a>. For every pair within a run, we aligned 165 alpha carbon positions, one for each residue from 2 to 166.</p>
         <p>We measured the root-mean-square deviation of the aligned positions for the full set of 165 positions, Switch I (25–40) and Switch II (58–72). The smallest distance in each comparison determined the closest match. One or both switches could disagree with the whole chain, but we counted each snapshot only once.</p>
       </details>
       <details>
         <summary>What the comparison can tell us</summary>
-        <p>The five runs come from <a href="https://doi.org/10.1038/s41598-020-68950-y">one study</a>. We matched control regions by length alone. Their flexibility and exposure can differ from the switches. Changing the sampling times changed the count from 47 to 55 or 50 out of 60.</p>
+        <p>The runs come from <a href="https://doi.org/10.1038/s41598-020-68950-y">one study</a>. We matched control regions by length alone. Their flexibility and exposure can differ from the switches. Changing the sampling times changed the count from {{ changed }} to {{ early }} or {{ middle }} out of {{ total }}.</p>
         <p>These comparisons describe simulated shapes. They cannot establish how well a treatment works in patients.</p>
       </details>
       <details>
@@ -185,13 +189,13 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:16px/1.4 var(--sans
         <p>We aligned the 12 snapshots from run 1 and drew the backbone in PyMOL. The ribbon follows the simulated positions at each sampled time. We interpolated the positions between them for smooth playback. The exact route between snapshots is unknown.</p>
         <p><a href="https://github.com/vogro-hq/vogro-hq.github.io/tree/main/render">Rendering code</a> · <a href="kras-run-1.mp4" download>Download the animation</a></p>
       </details>
-      <p class="links"><a href="https://github.com/harshilshahxyz/kras-g12c-dynamics/blob/v1.0.0/docs/replicas/README.md">Full analysis ↗</a>
-      <a href="https://github.com/harshilshahxyz/kras-g12c-dynamics/blob/v1.0.0/docs/replicas/replica-matches.csv">Frame data ↗</a>
-      <a href="https://doi.org/10.5281/zenodo.25122331">Cite the release ↗</a></p>
+      <p class="links"><a href="/research/replicas/">Full analysis →</a>
+      <a href="/research/tables/replica-matches/">Frame data →</a>
+      <a href="https://doi.org/10.5281/zenodo.25122331">Cite v1.0.0 ↗</a></p>
     </div>
   </section>
 </article>
-<footer><span>Independent research by Harshil Shah</span><a href="https://doi.org/10.5281/zenodo.25122331">doi.org/10.5281/zenodo.25122331</a></footer>
+<footer><span>Independent research by Harshil Shah</span><a href="/research/">All research</a><a href="/research/data/">Data sources</a><a href="https://doi.org/10.5281/zenodo.25122331">doi.org/10.5281/zenodo.25122331</a></footer>
 </main>
 </body>
 </html>
