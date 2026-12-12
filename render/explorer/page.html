@@ -89,23 +89,29 @@ main{width:91%}header{padding:15px 0 12px}.logo{font-size:24px;letter-spacing:-1
 #generate:disabled{opacity:.6}
 @media(max-width:950px){#simulate{margin-left:4px;padding:7px 10px}#runs{gap:4px}#runs button{width:30px;height:30px}h2{font-size:18px}}
 @media(max-width:370px){#simulate{font-size:12px;padding:6px}#runs button{width:27px;height:27px}h2{font-size:16px}}
+#replay{font-weight:500;color:var(--blue);font-size:15px;padding:6px}
+#key{display:flex;flex-wrap:wrap;justify-content:center;font-size:13px;gap:4px 16px;align-items:center}
+#key label{cursor:pointer}#detail{accent-color:var(--blue);vertical-align:middle}
+@media(max-width:960px){.modes{gap:11px;font-size:14px}.modes button{white-space:nowrap}#key{font-size:12px;gap:4px 10px}}
+@media(max-width:760px){.modes{justify-content:space-between;font-size:clamp(12px,3.5vw,16px);gap:4px}#key{margin-bottom:7px}}
 </style>
 </head>
 <body>
 <main>
 <header><a class="logo" href="https://vogrolabs.com/">VoGro Labs</a><nav><a href="#methods" id="read">Methods</a><a href="https://vogrolabs.com/research/replicas/">Study ↗</a></nav></header>
 <div class="bar"><h1>KRAS in <i>motion</i></h1>
-<div class="modes"><button id="model" aria-pressed="true">New simulations</button><button id="archive" aria-pressed="false">Published runs</button></div></div>
+<div class="modes"><button id="atom" aria-pressed="true">All-atom</button><button id="model" aria-pressed="false">Spring model</button><button id="archive" aria-pressed="false">Published runs</button></div></div>
 <div class="experiment">
 <section class="stage" aria-label="KRAS G12C bound to sotorasib">
 <div id="viewport"><canvas tabindex="0" aria-label="Rotatable KRAS G12C. Drag or use arrow keys to rotate. Use plus or minus to zoom."></canvas>
 <svg id="pins" aria-hidden="true"></svg><p id="error" hidden>WebGL 2 is unavailable. Open this page in a browser with hardware acceleration to see the molecule. You can still explore the measurements.</p></div>
+<div id="key"><span style="color:#7540b7">● GDP</span><span style="color:#267322">● Mg²⁺</span><span style="color:#ac3d48">● Water oxygens</span><label><input type="checkbox" id="detail"> Protein sticks</label></div>
 <div class="tools"><span>Drag to rotate · Scroll to zoom</span><div class="controls"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset view</button></div></div>
 </section>
 <section class="panel" aria-label="Trajectory controls">
-<div class="runbar"><h2 id="heading"></h2><div class="flex"><div id="runs"></div><button id="simulate" aria-expanded="false">+ Simulate</button></div></div>
+<div class="runbar"><h2 id="heading"></h2><div class="flex"><div id="runs"></div><button id="replay">↻ Replay</button><button id="simulate" aria-expanded="false">+ Simulate</button></div></div>
 <form id="settings" hidden>
-<b>Generate 100 ps of motion</b>
+<b>Generate 100 ps of spring-model motion</b>
 <p>Start from the same shape with new random forces. Your browser keeps one custom run until you reload.</p>
 <div class="flex"><label>Temperature<select id="temp"><option value="275">275 K</option><option selected value="300">300 K</option><option value="325">325 K</option></select></label><label>Random seed<input id="seed" required type="number" min="1" max="99999999"></label></div>
 <div class="flex"><button id="generate">Start run</button><button type="button" id="cancel">Cancel</button><span id="progress" role="status"></span></div>
@@ -117,10 +123,14 @@ main{width:91%}header{padding:15px 0 12px}.logo{font-size:24px;letter-spacing:-1
 <div id="legend"></div><p class="note" id="note"></p>
 </section>
 </div>
-<footer><span><a href="https://doi.org/10.5281/zenodo.25130736">Cite the simulator ↗</a> · Source structures by <a href="https://doi.org/10.5281/zenodo.3711537">Tatu Pantsar</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><div class="flex" style="gap:18px"><button id="coords">Coordinates ↓</button><button id="download">Measurements ↓</button></div></footer>
+<footer><span><a href="https://doi.org/10.5281/zenodo.25130736">Spring model DOI ↗</a> · Source structures by <a href="https://doi.org/10.5281/zenodo.3711537">Tatu Pantsar</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><div class="flex" style="gap:18px"><button id="coords">Coordinates ↓</button><button id="download">Measurements ↓</button></div></footer>
 <details id="methods"><summary>How the simulations and comparisons work</summary>
-<h3>New simulations · VoGro Labs</h3>
-<p><a href="https://doi.org/10.5281/zenodo.25130736">Simulation kit and full trajectories on Zenodo</a> · <a href="https://github.com/vogro-hq/vogro-hq.github.io/tree/main/render/explorer">Code and model parameters</a></p>
+<h3>All-atom pilot · VoGro Labs</h3>
+<p>We rebuilt the first published Run 1 snapshot with 166 protein residues, covalently attached sotorasib, GDP, one magnesium ion, 37 potassium ions, 29 chloride ions and 10,255 explicit waters. OpenMM calculated the motion of 33,573 atoms. The viewer preloads 101 frames, one every 0.1 ps. It shows the ribbon, drug, GDP, Mg²⁺ and four nearby water oxygens. Turn on protein sticks to see the other protein heavy atoms. The coordinate download includes these 1,400 displayed sites.</p>
+<p>We used Amber ff14SB, GAFF2 with a custom Cys12 linkage, Meagher GDP parameters and TIP3P water. The model uses a standard charged C-terminus. We minimized the energy and ran 4 ps of setup before saving 10 ps without position restraints at a target of 300 K. The chart compares residues 2–166 with the first saved frame, using a single fit over their alpha carbons.</p>
+<p>This short run shows early relaxation. The covalent link stays in place by design. The trajectory cannot establish binding affinity, efficacy or state-transition rates. The custom parameters need independent validation. <a href="https://github.com/vogro-hq/vogro-hq.github.io/tree/main/render/explorer/atomistic">Setup, checks and limitations ↗</a></p>
+<h3>Spring model · VoGro Labs</h3>
+<p><a href="https://doi.org/10.5281/zenodo.25130736">Spring model and its trajectories on Zenodo</a> · <a href="https://github.com/vogro-hq/vogro-hq.github.io/tree/main/render/explorer">Code and model parameters</a></p>
 <p>We started three OpenMM simulations from snapshot 1 of published Run 1. Each uses a different random seed to model thermal motion around the same bound structure. A network of 2,945 springs connects 165 protein alpha carbons (residues 2–166), two additional Cys12 sites and 41 sotorasib sites. The springs favor their initial lengths. The link to Cys12 stays in place by design.</p>
 <p>Each trajectory spans 1,000 picoseconds of model time at a target temperature of 300 K. We used Langevin dynamics with a 4 fs step and saved coordinates every 0.5 ps. The viewer shows every tenth saved frame. The chart measures root-mean-square displacement (RMSD) in ångströms from the initial structure after aligning all 165 protein sites. The CSV and JSON downloads contain the displayed samples. JSON indices 0–164 follow protein residues 2–166, then come two Cys12 sites and 41 heavy sites of sotorasib.</p>
 <p><b>+ Simulate</b> runs a shorter 100 ps trajectory locally in a web worker. This separate implementation uses the same spring parameters, masses, time step and friction (5 ps⁻¹) with a BAOAB Langevin integrator. It draws Gaussian noise using a seeded xorshift32 generator and saves frames every 0.5 ps. The ★ marks your latest run. The same browser seed and temperature reproduce its motion in this browser. OpenMM and the browser use different random number sequences.</p>

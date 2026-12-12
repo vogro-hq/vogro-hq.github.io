@@ -73,7 +73,7 @@ function ribbon(group){
   };
 }
 
-export function molecule(bonds){
+export function molecule(bonds,pilot){
   const container=$('viewport'),canvas=container.querySelector('canvas');
   if(!canvas.getContext('webgl2',{antialias:true,alpha:true})){
     $('error').hidden=false;
@@ -98,6 +98,21 @@ export function molecule(bonds){
   const add=(geo,mat)=>{const m=new T.Mesh(geo,mat);group.add(m);return m};
   const balls=Array.from({length:43},(_,i)=>add(sphere,i===0?carbon:i===1?sulfur:orange));
   const sticks=bonds.map(([a,b])=>add(stick,b<=166?carbon:orange));
+  // Only the all-atom trajectory has nucleotide, ion, water and side-chain coordinates.
+  const extra=new T.Group();group.add(extra);
+  const violet=metal(0x924dd4),green=metal(0x46b641),red=metal(0xe64b57);
+  const extraMesh=(geo,mat)=>{const m=new T.Mesh(geo,mat);extra.add(m);return m};
+  const sites=Array.from({length:33},(_,i)=>extraMesh(sphere,i<28?violet:i===28?green:red));
+  const nucleotide=pilot.bonds.filter(([a,b])=>a>=208&&b<236);
+  const rods=nucleotide.map(()=>extraMesh(stick,violet));
+  const protein=pilot.bonds.filter(([a,b])=>b>=241);
+  const lines=new T.InstancedMesh(new T.CylinderGeometry(.075,.075,1,6),new T.MeshPhongMaterial({color:0x8799ae}),protein.length);
+  lines.frustumCulled=false;extra.add(lines);
+  function rod(m,a,b){
+    const v=sub(b,a);
+    m.position.copy(a).lerp(b,.5);m.scale.y=v.length();
+    m.quaternion.setFromUnitVectors(new V(0,1,0),v.normalize());
+  }
   let frame=null,W,H;
   function draw(){
     if(!frame||!W)return;
@@ -109,7 +124,8 @@ export function molecule(bonds){
       return '<g fill="'+c+'"><path d="M'+x+' '+y+'H'+mid+'L'+px+' '+py+'" stroke="'+c+'" fill="none" stroke-width="1.2"/><circle cx="'+px+'" cy="'+py+'" r="3.5" stroke="white"/><text x="'+x+'" y="'+(y-7)+'" text-anchor="'+(left?'start':'end')+'">'+name+'</text></g>';
     };
     $('pins').innerHTML=camera.zoom>1.1||camera.position.clone().normalize().dot(orbit.position0.clone().normalize())<.94?'':
-      pin('Switch II','#007d76',63,true,H*.21)+pin('Switch I','#2548e2',31,false,H*.32)+pin('Sotorasib','#af4b00',178,true,H*.83);
+      pin('Switch II','#007d76',63,true,H*.21)+pin('Switch I','#2548e2',31,false,H*.32)+pin('Sotorasib','#af4b00',178,true,H*.83)+
+      (extra.visible?pin('GDP','#7540b7',222,false,H*.77):'');
   }
   function resize(){
     W=container.clientWidth;H=container.clientHeight;
@@ -134,6 +150,17 @@ export function molecule(bonds){
   new ResizeObserver(resize).observe(container);resize();
   return coords=>{
     frame=coords.map(v=>new V(...v));updateRibbon(frame);
+    extra.visible=frame.length===pilot.count;
+    if(extra.visible){
+      sites.forEach((m,i)=>{m.position.copy(frame[208+i]);m.scale.setScalar(i<28?.38:i===28?.82:.4)});
+      nucleotide.forEach(([a,b],i)=>rod(rods[i],frame[a],frame[b]));
+      lines.visible=$('detail').checked;
+      if(lines.visible){
+        const obj=new T.Object3D();
+        protein.forEach(([a,b],i)=>{rod(obj,frame[a],frame[b]);obj.updateMatrix();lines.setMatrixAt(i,obj.matrix)});
+        lines.instanceMatrix.needsUpdate=true;
+      }
+    }
     balls.forEach((m,i)=>{m.position.copy(frame[i+165]);m.scale.setScalar(i===1?.62:.415)});
     bonds.forEach(([a,b],i)=>{
       const m=sticks[i],v=sub(frame[b],frame[a]);

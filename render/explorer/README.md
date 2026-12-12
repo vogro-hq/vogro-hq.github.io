@@ -2,7 +2,9 @@
 
 Open `explore.html` at the site root in a WebGL 2 browser. It contains the models and measurements, so you can use it offline. No trajectory is sent to a server.
 
-## Citation and reuse
+The default view automatically replays the [all-atom pilot](atomistic/README.md) unless reduced motion is enabled. That pilot is newer than the spring-model archive. The instructions below cover the original elastic network and the published samples. To rebuild the current viewer, keep the committed pilot.json beside data.json.
+
+## Spring model citation and reuse
 
 Shah, H. (2026). *KRAS in motion – Interactive elastic-network simulations of sotorasib-bound KRAS G12C* (1.0.0) [Software]. Zenodo. [10.5281/zenodo.25130736](https://doi.org/10.5281/zenodo.25130736)
 
@@ -10,7 +12,7 @@ Harshil Shah’s original simulator code is available under the [MIT License](LI
 
 ## Three ways to explore
 
-- **New simulations** plays three precomputed OpenMM trajectories. Select 1, 2 or 3. Play or scrub through the run and compare the displacement of each switch with the whole protein.
+- **Spring model** plays three precomputed OpenMM trajectories. Select 1, 2 or 3. Play or scrub through the run and compare the displacement of each switch with the whole protein.
 - **+ Simulate** creates a 100 ps trajectory on the device using the same spring network. Pick a temperature and seed, then start. The star returns to that custom run. Save its coordinates and measurements before generating another run or closing the page. To compare different temperatures with the same noise sequence, reuse the same browser seed.
 - **Published runs** shows 12 frames per run from five simulations by Tatu Pantsar. Use a region row to jump to that region's closest match. For example, Run 1 snapshot 3 picks snapshot 7 overall, 10 for Switch I and 2 for Switch II. These are structural similarities and say nothing about the temporal order of a transition.
 

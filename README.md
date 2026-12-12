@@ -8,9 +8,9 @@ VoGro Labs is the scientific wing of [VoGro](https://vogro.org/), an app that co
 
 ## Simulate KRAS in 3D
 
-[Open the explorer](https://vogrolabs.com/explore.html) to generate a local elastic-network simulation, view three precomputed OpenMM runs or explore the 60 published snapshots. The new model holds the drug in place by design and describes small fluctuations. It does not contribute to the published counts. [Methods and rebuild instructions](render/explorer/README.md) identify the fixed inputs and limitations.
+[Open the explorer](https://vogrolabs.com/explore.html) to replay a new [10 ps all-atom pilot](render/explorer/atomistic/), generate a local spring simulation or explore 60 published snapshots. The new model holds the drug in place by design and describes small fluctuations. It does not contribute to the published counts. [Methods and rebuild instructions](render/explorer/README.md) identify the fixed inputs and limitations.
 
-[Download the simulation kit and full trajectories on Zenodo](https://doi.org/10.5281/zenodo.25130736) · [Simulator code](render/explorer/)
+[Download the spring model and its trajectories on Zenodo](https://doi.org/10.5281/zenodo.25130736) · [Simulator code](render/explorer/)
 
 ## Comparing the snapshots
 

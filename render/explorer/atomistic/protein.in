@@ -1,0 +1,15 @@
+source leaprc.protein.ff14SB
+source leaprc.water.tip3p
+pep = loadpdb protein.pdb
+check pep
+charge pep
+saveamberparm pep protein.top protein.rst
+source leaprc.RNA.OL3
+addAtomTypes { { "O3" "O" "sp2" } }
+loadamberprep GDP.prepi
+loadamberparams GDP.frcmod
+g = loadpdb gdp.pdb
+check g
+charge g
+saveamberparm g gdp.top gdp.rst
+quit
