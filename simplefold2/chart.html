@@ -1,0 +1,16 @@
+<div class="sf-chart">
+  <strong>Variation in switch shape</strong>
+  <div class="sf-key"><span>SimpleFold2</span><span>Molecular dynamics</span></div>
+  {% for item in chart %}
+  <div class="sf-pair">
+    <span>{{ 'Both switches' if item.region == 'joint' else 'Switch ' ~ item.region }}</span>
+    <div class="sf-series">
+      {% for field in ['prediction_pair_median','md_panel_median'] %}
+      {% set number = item[field]|float %}
+      <div><i style="width:{{ (100 * number / 6)|round(3) }}%"></i><b><span class="sf-sr">{{ 'SimpleFold2' if loop.first else 'Molecular dynamics' }} </span>{{ '%.2f'|format(number) }} Å</b></div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+  <div class="sf-unit">Median pairwise RMSD in ångströms (Å)</div>
+</div>

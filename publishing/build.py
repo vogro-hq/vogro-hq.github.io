@@ -8,8 +8,10 @@ import posixpath
 import re
 import shutil
 import subprocess
+from statistics import median
 from datetime import date
 from pathlib import Path, PurePosixPath
+from math import dist, isclose
 from urllib.parse import quote, unquote, urlsplit
 
 from bs4 import BeautifulSoup
@@ -258,6 +260,53 @@ def validate(output):
             raise ValueError(f"Broken link from {file} to {target}#{fragment}")
 
 
+def publish_comparison(output):
+    """Publish the frozen, noncommercial SimpleFold2 benchmark separately from the MD archive."""
+    source = ROOT / "simplefold2"
+    dest = output / "simplefold2"
+    dest.mkdir()
+    files = ("diversity.csv", "summary.csv", "all_fit_summary.csv", "geometry.csv", "between_seeds.csv")
+    for file in files:
+        shutil.copyfile(source / file, dest / file)
+
+    def read(name):
+        return list(csv.DictReader((source / name).read_text().splitlines()))
+
+    traces = json.loads((source / "traces.json").read_text())
+    rows, secondary = read("summary.csv"), read("all_fit_summary.csv")
+    labels = ["6OIM"] + [f"SF2 {i}" for i in range(42, 47)]
+    if len(rows) != 66 or [r["query"] for r in rows[60:]] != labels:
+        raise ValueError("Expected 60 MD frames, 6OIM and five prediction seeds")
+    if [r["query"] for r in rows] != [r["query"] for r in secondary]:
+        raise ValueError("Mismatched alignment results")
+    if len(traces["overlays"]) != len(labels) or len(traces["residues"]) != 162:
+        raise ValueError("Unexpected trace count or length")
+    for row, entry in zip(rows[60:], traces["overlays"]):
+        if (entry["query"], entry["match"]) != (row["query"], row["closest_joint"]):
+            raise ValueError("Overlay and closest snapshot disagree")
+        if any(len(entry[k]) != 162 for k in ("md", "model", "dist")):
+            raise ValueError("Incomplete comparison")
+        for a, b, distance in zip(entry["md"], entry["model"], entry["dist"]):
+            if len(a) != 3 or len(b) != 3 or not isclose(dist(a,b), distance, abs_tol=0.00015):
+                raise ValueError("Displayed coordinates disagree with the distance profile")
+        for region, spans in (("I", [(25,40)]), ("II", [(58,72)]), ("joint", [(25,40),(58,72)])):
+            squares = [v*v for n,v in zip(traces["residues"], entry["dist"])
+                       if any(a <= n <= b for a,b in spans)]
+            if abs((sum(squares)/len(squares))**0.5 - float(row[region+"_at_joint"])) > 0.0001:
+                raise ValueError("Switch measurements disagree with trace")
+    chart = [r for r in read("diversity.csv") if r["fit"] == "outside" and r["region"] != "common"]
+    if [r["region"] for r in chart] != ["I", "II", "joint"] or any(int(r["md_panel_count"]) != 12**5 for r in chart):
+        raise ValueError("Unexpected diversity panels")
+    def nearest(group):
+        return median(float(r["nearest_48"]) for r in group)
+    (dest / "index.html").write_text(ENGINE.get_template("simplefold2/page.html").render(
+        chart=chart, rows=rows[60:], traces=traces, nearest=nearest(rows[61:]),
+        md_nearest=nearest(rows[:60]), alt_nearest=nearest(secondary[61:]),
+        alt_md=nearest(secondary[:60])))
+    shutil.copyfile(source / "view.js", dest / "view.js")
+    return chart
+
+
 def build(source, output):
     sha, day, files = read_source(source.resolve())
     if output.exists() and any(output.iterdir()):
@@ -319,7 +368,7 @@ def build(source, output):
     ) and len(archived) == len(summary["runs"])
     write_data(summary, output / "matches.js")
     (output / "index.html").write_text(
-        ENGINE.get_template("index.html").render(**summary)
+        ENGINE.get_template("index.html").render(chart=publish_comparison(output), **summary)
     )
     overview = BeautifulSoup(str(pages["README.md"]["body"]), "html.parser")
     introduction = next(

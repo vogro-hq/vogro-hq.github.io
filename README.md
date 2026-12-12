@@ -12,6 +12,10 @@ VoGro Labs is the scientific wing of [VoGro](https://vogro.org/), an app that co
 
 [Download both models and their full trajectories on Zenodo](https://doi.org/10.5281/zenodo.25131667) · [Simulator code](render/explorer/)
 
+## SimpleFold2 comparison
+
+[Explore the pilot](https://vogrolabs.com/simplefold2/). Five SimpleFold2-850M predictions are compared with 60 MD snapshots from the same KRAS–sotorasib study. The static viewer displays aligned alpha-carbon traces only. The five study CSVs, methods and geometry checks are on that page. The frozen results in `simplefold2/` are separate from both the linked Zenodo releases and the dynamically updated research reports. Publication verifies the traces against the reported switch distances. The site does not run inference or distribute model weights.
+
 ## Comparing the snapshots
 
 The [interactive figure](https://vogrolabs.com/#results) shows the nearest match for each of the 60 snapshots. For 47 snapshots, at least one switch selected a different neighbor than the whole protein did. Across all five runs the counts stayed at or below the median for 5,950 other pairs of segments matched by length.

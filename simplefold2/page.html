@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SimpleFold2 and KRAS dynamics — VoGro Labs</title>
+<meta name="description" content="Compare five SimpleFold2 predictions of sotorasib-bound KRAS G12C with 60 molecular dynamics snapshots. Rotate the switch overlays and download the measurements.">
+<link rel="canonical" href="https://vogrolabs.com/simplefold2/">
+<link rel="icon" href="/favicon.svg?v=blue" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=blue">
+<link rel="stylesheet" href="/study.css">
+<style>
+:root{--ink:#101d32;--blue:#2548e2;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--serif:Baskerville,"Iowan Old Style",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:18px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure{margin:0}
+a{color:var(--blue);text-underline-offset:3px}
+.wrap,header,footer{width:min(1056px,89%);margin:auto}
+header,.brand,nav,.row,footer,.key{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:14px 0;min-height:85px}
+header a{color:inherit}
+.brand{font-size:30px;font-weight:700;letter-spacing:-1.65px;line-height:1.08;gap:10px;text-decoration:none}
+.wing{font-size:14px;margin-top:4px;line-height:1.2;letter-spacing:-.015em}
+nav{gap:24px;font-size:15px}
+nav a{text-decoration:none}
+.hero{background:#30435e;color:white;padding:45px 0}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:6%;align-items:center}
+.hero .sf-kicker{color:#c6d1e1;letter-spacing:.055em}
+h1{font:bold clamp(44px,5vw,64px)/1.03 var(--sans);letter-spacing:-.052em;text-wrap:balance;margin:14px 0 20px}
+.hero p{font-size:clamp(17px,1.7vw,20px);line-height:1.45;color:#e6edf7;letter-spacing:-.012em}
+.hero a{color:inherit}
+.byline{display:flex;flex-wrap:wrap;gap:12px 22px;font-size:16px;margin-top:22px}
+.panel{border:1px solid #617794;min-width:0}
+.panel .row{padding:10px 13px;gap:7px;border-bottom:1px solid #617794}
+select,button{font:14px var(--sans);padding:8px 10px;color:white;background:#30435e;border:1px solid #8fa2bc;border-radius:0;cursor:pointer}
+button:hover,select:hover{background:#435d80}
+canvas{display:block;width:100%;height:clamp(285px,29vw,365px);touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+:focus-visible{outline:3px solid #97bcff;outline-offset:3px}
+.key{justify-content:start;border-top:1px solid #617794;padding:10px 13px;color:#e5edf8;font-size:14px;gap:6px 20px}
+.key span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;background:#92b1ff}
+.key span+span:before{background:#6ce4c7}
+#local{font-size:14px;padding:0 13px 10px}#match{font-size:14px;color:#fff;padding:0 13px 10px}
+#hint{font-size:13px;color:#d2deee;margin-top:7px}
+main section{border-bottom:1px solid #afbdce;padding:56px 0}
+h2{font:bold clamp(34px,3.7vw,50px)/1.06 var(--sans);letter-spacing:-.045em;margin-bottom:18px;text-wrap:balance}
+h2 i{font:italic 1.08em/1 var(--serif)}
+main p{max-width:76ch}
+main p+p{margin-top:15px}
+.copy p{font:clamp(20px,1.85vw,24px)/1.38 var(--serif)}
+.note,figcaption{font:15px/1.5 var(--sans);color:#455671;margin-top:15px}
+.metric{color:var(--blue);font-variant-numeric:tabular-nums}
+.scroll{overflow:auto;margin:25px 0 18px}
+table{width:100%;border-collapse:collapse;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;border-bottom:1px solid #d1dae5;text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:600}
+tbody th{font-weight:500}
+tbody tr[data-active]{background:#edf2ff}
+caption{caption-side:top;text-align:left;font-size:15px;margin-bottom:8px}
+.caution{border-left:3px solid #bd611a;padding-left:18px;margin-top:22px;font-size:17px}
+details{border-top:1px solid #cbd5e2;padding:15px 0}
+summary{font-weight:600;cursor:pointer}
+details p{margin-top:14px;font-size:17px}
+.files{display:flex;flex-wrap:wrap;gap:12px 23px;font-size:16px;margin:10px 0 24px}
+footer{padding:25px 0 42px;font-size:15px}
+@media(max-width:900px){.columns{gap:4%}nav{gap:16px}.panel .row{padding:9px}button,select{padding:7px;font-size:13px}.brand{font-size:26px}}
+@media(max-width:760px){.columns{grid-template-columns:1fr;gap:26px}.hero,main section{padding:34px 0}.brand{font-size:25px}.brand img{width:29px;height:29px}nav{font-size:14px;gap:10px 18px}.hero .sf-kicker{font-size:11px}.wing{font-size:13px}h1{font-size:clamp(38px,10vw,54px)}.wrap,header,footer{width:90%}canvas{height:clamp(250px,68vw,360px)}.key{font-size:13px;gap:6px 14px}th,td{padding:8px}body{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+<div><a class="brand" href="/"><img src="/favicon.svg?v=blue" width="35" height="35" alt="">VoGro Labs</a><div class="wing">The scientific wing of <a href="https://vogro.org/">VoGro</a></div></div>
+<nav aria-label="Research"><a href="/">KRAS in motion</a><a href="#results">Results</a><a href="#methods">Methods</a><a href="#data">Data</a></nav>
+</header>
+<div class="hero"><div class="wrap columns">
+<div>
+<div class="sf-kicker">KRAS G12C · Sotorasib · Pilot study</div>
+<h1>SimpleFold2 and KRAS dynamics</h1>
+<p>Do five predictions capture the range of shapes that Switch I and Switch II take in KRAS G12C? We compared them with 60 snapshots from five molecular dynamics simulations.</p>
+<div class="byline"><a href="#results">Compare the switches ↓</a><a href="#data">Get the data</a></div>
+</div>
+<figure>
+<div class="panel">
+<div class="row">
+<select id="query" aria-label="Choose a structure">
+{% for r in rows[1:] %}<option value="{{ loop.index }}">SimpleFold2 · Seed {{ r.query[4:] }}</option>{% endfor %}
+<option value="0">Crystal · 6OIM</option>
+</select>
+<button id="focus" type="button" aria-pressed="false">Switches</button>
+<button id="reset" type="button">Reset</button>
+</div>
+<canvas id="view" aria-label="Rotatable overlay of two KRAS alpha-carbon traces. Arrow keys rotate the view." aria-describedby="hint" tabindex="0"></canvas>
+<div class="key"><span id="label">Prediction</span><span>Closest MD snapshot</span></div>
+<p id="match" aria-live="polite"></p>
+<p id="local" hidden></p>
+<noscript><p>Enable JavaScript to rotate the structures. All measurements are in the table below.</p></noscript>
+</div>
+<figcaption id="hint">Drag or use the arrow keys to rotate. The thicker lines mark Switch I and Switch II. Select Switches to isolate them.</figcaption>
+</figure>
+</div></div>
+<main class="wrap">
+<section id="results" class="columns">
+<div class="copy">
+<h2>Five predictions, <i>similar shapes</i></h2>
+<p>The predictions clustered tightly. Across both switches, the typical distance between two predictions was <strong class="metric">{{ '%.2f'|format(chart[2].prediction_pair_median|float) }} Å</strong>. For sets of five simulated structures, the corresponding value was <strong>{{ '%.2f'|format(chart[2].md_panel_median|float) }} Å</strong>.</p>
+<p>Even the least variable set of simulated structures had a larger spread ({{ '%.2f'|format(chart[2].md_panel_min|float) }} Å). We would need more predictions to see how much that gap depends on the choice of seeds.</p>
+</div>
+<figure class="sf-figure">{% include 'simplefold2/chart.html' %}
+<figcaption>Each set contains five structures and ten pairs. The teal bars show the median across 248,832 sets, each with one snapshot from each simulation. Lower values mean closer shapes.</figcaption></figure>
+</section>
+<section>
+<h2>How close was the best match?</h2>
+<p>Each prediction had a nearby simulated shape. In a search with 48 candidates per comparison, the median distance to the nearest match was <strong>{{ '%.2f'|format(nearest) }} Å</strong> for predictions and <strong>{{ '%.2f'|format(md_nearest) }} Å</strong> between simulations. Finding a close match says little about how many different shapes a model can produce.</p>
+<div class="scroll" role="region" aria-label="Nearest matches table" tabindex="0">
+<table>
+<caption>The viewer and table use all 60 snapshots. Both switch scores refer to the same closest snapshot.</caption>
+<thead><tr><th scope="col">Structure</th><th scope="col">MD snapshot</th><th scope="col">Time (µs)</th><th scope="col">Switch I (Å)</th><th scope="col">Switch II (Å)</th><th scope="col">Both (Å)</th><th scope="col">S–C bond (Å)</th></tr></thead>
+<tbody>
+{% for r in rows[1:] + rows[:1] %}
+{% set run = r.closest_joint[1] %}{% set frame = r.closest_joint[3:]|int %}
+<tr data-id="{{ r.query }}"><th scope="row">{{ 'Seed ' ~ r.query[4:] if r.query != '6OIM' else 'Crystal 6OIM' }}</th>
+<td><a href="/explore.html?run={{ run }}&amp;snapshot={{ frame }}">Run {{run}} · {{frame}}</a></td>
+{% for k in ['time_us','I_at_joint','II_at_joint','joint_min','sulfur_carbon'] %}<td>{{ '%.2f'|format(r[k]|float) }}</td>{% endfor %}
+</tr>{% endfor %}
+</tbody></table></div>
+<p class="caution"><strong>One bond was unusually short.</strong> We specified the covalent link between Cys12 and sotorasib as an input. Its predicted length in seed 42 was 1.26 Å, compared with 1.81 Å in the crystal. We retained all five unrefined predictions. Leaving out one prediction at a time gave a spread of 0.54–0.63 Å across the remaining predictions.</p>
+</section>
+<section id="methods">
+<h2>Methods and limits</h2>
+<details open><summary>What went into the model?</summary>
+<p>We used <a href="https://github.com/apple-aiml-research/ml-simplefold/tree/68e42288b5b29967f73e1bb71b0d34f06ce602e8">SimpleFold2-850M</a> with the 166-residue KRAS G12C sequence from the simulations, GDP, magnesium and the sotorasib adduct MOV. We specified the Cys12 SG–MOV C25 link. Five random seeds (42–46) produced five structures with 200 sampling steps each. We used single-sequence mode with no template or confidence model. We ran MLX locally in full precision, loading ESMC blocks one at a time.</p>
+<p>The predictions have no time order. This pilot covers one model configuration and one simulation dataset. Training data may overlap the structures in this comparison. These measurements cannot establish which shapes occur in cells, how fast they interconvert, whether oxidation changes binding, or how patients respond to treatment.</p></details>
+<details><summary>How did we measure shape?</summary>
+<p>We aligned each pair by a least-squares rotation and translation of 131 alpha carbons outside the two switches. We used residues 2–166, excluding 105–107 because the crystal lacks those positions. We then measured the root-mean-square deviation (RMSD) of Switch I (25–40), Switch II (58–72) and all 31 switch positions together. We used the same alignment for each measurement.</p>
+<p>The viewer shows the corresponding alpha-carbon traces, with a gap at the missing positions. <a href="https://www.rcsb.org/structure/6OIM">Crystal 6OIM</a> has serine at residues 51 and 118 and leucine at 80. The simulated sequence has cysteine at all three positions.</p></details>
+<details><summary>Why compare sets of five?</summary>
+<p>We matched the number of structures on both sides. With 12 snapshots in each of five simulations, there are 12⁵ ways to select one from each. We calculated the median of the ten pairwise distances in each set, then the median across sets. The sets reuse frames and are statistically dependent. This exploratory analysis followed inspection of the predictions.</p>
+<p>Including both switches in the alignment gave a median of 0.55 Å for predictions and 4.19 Å for the simulation sets. This comparison uses a different fit from the original <a href="/#results">within-run analysis</a>.</p></details>
+<details><summary>Why use 48 candidates for nearest matches?</summary>
+<p>For each simulated snapshot we searched the other four runs, giving 48 candidates. For each prediction we omitted one run at a time and took the median of the five nearest distances. We then compared the medians across the 60 snapshots and the five predictions. Fitting all 162 shared positions gave {{ '%.2f'|format(alt_nearest) }} Å and {{ '%.2f'|format(alt_md) }} Å for predictions and simulations respectively. The viewer shows the best match across all runs so you can inspect it directly.</p></details>
+</section>
+<section id="data">
+<h2>Data and sources</h2>
+<p>Download the measurements as CSV files. Distances are in ångströms and simulation times in microseconds. R1.07 denotes run 1, snapshot 7. The <code>nearest_48</code> column gives the comparison with equal candidate counts.</p>
+<div class="files"><a href="/simplefold2/diversity.csv" download>Shape variation</a><a href="/simplefold2/between_seeds.csv" download>Prediction pairs</a><a href="/simplefold2/summary.csv" download>Nearest matches</a><a href="/simplefold2/all_fit_summary.csv" download>Alternative alignment</a><a href="/simplefold2/geometry.csv" download>Geometry checks</a></div>
+<p class="note">Harshil Shah · VoGro Labs · 12 December 2026 · Noncommercial research. We aligned and reanalyzed samples from <a href="https://doi.org/10.5281/zenodo.3711537">Tatu Pantsar’s simulations</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). This pilot is separate from the <a href="https://doi.org/10.5281/zenodo.25131667">archived simulation kit</a>.</p>
+<p class="note"><a href="https://arxiv.org/abs/2612.08478">SimpleFold2 by Wang, Dilip, Susskind and Bautista</a> · <a href="https://github.com/vogro-hq/ml-simplefold">VoGro’s source fork</a> · <a href="https://github.com/apple-aiml-research/ml-simplefold/blob/main/LICENSE_MODEL">Apple Machine Learning Research Model License Agreement</a></p>
+</section>
+</main>
+<footer><a href="/">← KRAS in motion</a><a href="/research/">All research</a><a href="mailto:harshilshah@vogro.org">harshilshah@vogro.org</a></footer>
+<script type="application/json" id="traces">{{ traces|tojson }}</script>
+<script src="/simplefold2/view.js"></script>
+</body></html>

@@ -6,7 +6,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-from publishing.build import render_report, route, validate
+from publishing.build import publish_comparison, render_report, route, validate
 from render.matches import summarize
 
 
@@ -15,6 +15,15 @@ class PublicationTest(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.tmp = Path(temp.name)
+
+    def test_simplefold2_comparison(self):
+        chart = publish_comparison(self.tmp)
+        self.assertEqual(chart[-1]["region"], "joint")
+        doc = BeautifulSoup((self.tmp / "simplefold2/index.html").read_text(), "html.parser")
+        self.assertEqual(len(doc.select("#query option")), 6)
+        self.assertEqual(len(doc.select("tr[data-id]")), 6)
+        for link in doc.select("a[download]"):
+            self.assertTrue((self.tmp / link["href"].lstrip("/")).is_file())
 
     def test_new_report(self):
         md = self.tmp / "paper.md"

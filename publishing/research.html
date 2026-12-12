@@ -27,11 +27,12 @@
   </section>
   <section class="index" aria-label="Research and methods">
     <div class="section-head"><h2>Studies &amp; methods</h2><a href="/research/tables/">All data tables →</a></div>
+    <a class="entry" href="/simplefold2/"><span>↗</span><strong>SimpleFold2 and KRAS dynamics</strong><i aria-hidden="true">→</i></a>
     {% for article in reports %}
     <a class="entry" href="{{ article.url }}"><span>{{ "%02d"|format(loop.index) }}</span><strong>{{ article.title }}</strong><i aria-hidden="true">→</i></a>
     {% endfor %}
   </section>
-  <div class="publication"><p>The reports reflect the GitHub revision shown below. The <a href="https://doi.org/10.5281/zenodo.25122331">archived release on Zenodo</a> preserves version 1.0.0.</p>
+  <div class="publication"><p>The SimpleFold2 comparison is a separate study. The other reports reflect the GitHub revision shown below. The <a href="https://doi.org/10.5281/zenodo.25122331">archived release on Zenodo</a> preserves version 1.0.0.</p>
     <a href="/research/overview/#citation-and-reuse">Citation and reuse →</a></div>
 {% elif kind=="paper" %}
   <section class="headline">

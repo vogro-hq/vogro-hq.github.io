@@ -96,6 +96,7 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
  .brand{font-size:26px}.brand img{width:30px;height:30px}.wing{font-size:13px}
  nav{gap:16px;font-size:14px}
 }
+@media(min-width:761px) and (max-width:915px){nav{gap:12px;font-size:14px}header{gap:15px}.brand{font-size:25px}}
 @media(max-width:760px){
  header{padding:13px 0;min-height:72px;flex-wrap:wrap;gap:10px}
  .brand{font-size:24px;gap:8px;letter-spacing:-1.25px}.brand img{width:28px;height:28px}
@@ -131,6 +132,7 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
   <nav id="navigation" aria-label="Project">
     <a href="explore.html?simulate=1">Simulate</a>
     <a href="#results">Results</a>
+    <a href="/simplefold2/">SimpleFold2</a>
     <a href="#methods-heading">Methods</a>
     <a href="/research/tables/">Data</a>
     <a href="https://github.com/vogro-hq/vogro-hq.github.io/tree/main/render/explorer">Code</a>
@@ -230,6 +232,18 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
       <p>How long does a local difference last? Our samples are widely spaced. Answering that question will take a closer look at consecutive frames.</p>
       <p><a href="/research/replicas/#controls-of-the-same-length">How the controls work →</a></p>
     </div>
+  </section>
+  <section id="simplefold2" class="closing" aria-labelledby="sf-heading">
+    <div class="prose">
+      <div class="sf-kicker">SimpleFold2 · Exploratory study</div>
+      <h2 id="sf-heading">How much do the <i>predictions vary?</i></h2>
+      <p>We asked SimpleFold2 to predict the shape of KRAS G12C bound to sotorasib five times. The two switches looked much more alike across predictions than across simulations.</p>
+      <a class="sf-link" href="/simplefold2/">Compare the five predictions →</a>
+    </div>
+    <figure class="sf-figure">
+      {% include 'simplefold2/chart.html' %}
+      <figcaption>Each comparison uses five structures. We took one snapshot per simulation and repeated the calculation for every possible set.</figcaption>
+    </figure>
   </section>
   <section class="sources" aria-labelledby="methods-heading">
     <h2 id="methods-heading">Methods &amp; data</h2>
