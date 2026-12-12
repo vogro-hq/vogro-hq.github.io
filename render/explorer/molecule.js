@@ -89,6 +89,10 @@ export function molecule(bonds,pilot){
   camera.position.set(10,-68,78);
   camera.lookAt(0,0,0);
   const orbit=new OrbitControls(camera,canvas);
+  if(document.documentElement.classList.contains('preview')){
+    orbit.enableZoom=false;
+    canvas.style.touchAction='pan-y';
+  }
   orbit.enablePan=false;orbit.minZoom=.65;orbit.maxZoom=3.8;orbit.rotateSpeed=.72;
   orbit.saveState();
   const updateRibbon=ribbon(group);

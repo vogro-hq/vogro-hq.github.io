@@ -6,6 +6,12 @@ import pilot from './pilot.json';
 import models from './models.json';
 
 const $=id=>document.getElementById(id);
+const preview=document.documentElement.classList.contains('preview');
+if(preview){
+  document.querySelector('.player').append($('time'));
+  document.querySelector('.tools span').textContent='Drag to rotate';
+  $('time').setAttribute('aria-live','off');
+}
 const render=molecule(pilot.bonds.filter(([a,b])=>b<208),pilot);
 const colors=['#637995','#2548e2','#00857a'];
 const names=['Whole protein','Switch I','Switch II'];
@@ -22,6 +28,7 @@ function unpack(r){
   return r.frames;
 }
 function plot(){
+  if(preview)return;
   const max=Math.max(published||atomic?1:1.6, Math.ceil(Math.max(...run.rmsd.flat())*(published?1:5))/(published?1:5));
   const W=$('plot').clientWidth-33,x=i=>30+i*W/(frames.length-1),y=v=>92-v/max*81;
   const label=(x,y,s,anchor='start')=>'<text x="'+x+'" y="'+y+'" fill="#506079" font-size="11" text-anchor="'+anchor+'">'+s+'</text>';
@@ -42,6 +49,7 @@ function plot(){
   marker();
 }
 function marker(){
+  if(preview)return;
   $('cursor').setAttribute('transform','translate('+(30+index/ (frames.length-1)*($('plot').clientWidth-33))+',0)');
 }
 function show(i){
@@ -139,7 +147,13 @@ $('download').onclick=()=>{
   a.href=URL.createObjectURL(new Blob([csv.join('\n')+'\n'],{type:'text/csv'}));a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 };
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+let resume=false;
+function visibility(hidden){
+  if(hidden && timer){resume=true;stop()}
+  else if(!hidden && resume){resume=false;if(!reduced())start()}
+}
+document.addEventListener('visibilitychange',()=>visibility(document.hidden));
+if(preview)new IntersectionObserver(([entry])=>visibility(!entry.isIntersecting||document.hidden)).observe($('viewport'));
 let worker;
 function closeSettings(){
   worker?.terminate();worker=null;
@@ -179,7 +193,9 @@ preference.addEventListener('change',()=>{if(reduced())stop()});
 const params=new URLSearchParams(location.search);
 const r=Number(params.get('run')),f=Number(params.get('snapshot'));
 if(Number.isInteger(r)&&r>=1&&r<=5&&Number.isInteger(f)&&f>=1&&f<=12)select(true,r-1,f-1);
+else if(params.has('simulate')){select(false);$('simulate').click()}
 else {
+  if(location.hash==='#methods')$('methods').open=true;
   select(false,0,0,true);
   if(!reduced()){
     if(document.hidden)document.addEventListener('visibilitychange',()=>{if(atomic&&!document.hidden)start()},{once:true});

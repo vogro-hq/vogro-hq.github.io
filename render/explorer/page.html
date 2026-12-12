@@ -94,9 +94,25 @@ main{width:91%}header{padding:15px 0 12px}.logo{font-size:24px;letter-spacing:-1
 #key label{cursor:pointer}#detail{accent-color:var(--blue);vertical-align:middle}
 @media(max-width:960px){.modes{gap:11px;font-size:14px}.modes button{white-space:nowrap}#key{font-size:12px;gap:4px 10px}}
 @media(max-width:760px){.modes{justify-content:space-between;font-size:clamp(12px,3.5vw,16px);gap:4px}#key{margin-bottom:7px}}
+/* The front page embeds the same trajectory and controls as the offline viewer. */
+.preview body{background:transparent}
+.preview main{width:100%}
+.preview header,.preview .bar,.preview footer,.preview details,.preview #key,.preview #plot,.preview .panel>:not(.player){display:none}
+.preview .experiment{display:block;margin:0}
+.preview #viewport{height:calc(100dvh - 94px)}
+.preview .panel{padding:0 6px;border:0}
+.preview .tools{padding:0 6px;font-size:12px}
+.preview .controls button{background:#ffffffad}
+.preview .player{margin:5px 0 0;gap:12px}
+.preview #play{width:38px;height:38px}
+.preview #time{font:500 13px/1.3 ui-monospace,monospace;min-width:5.6em;text-align:right;color:var(--ink)}
+.preview #speed{display:none}
+.preview #pins{font-size:clamp(12px,2.25vw,15px)}
+.preview #error{top:20%;font-size:14px;padding:12px}
 </style>
+<script>if(self!==top && location.hash==='#preview')document.documentElement.className='preview'</script>
 </head>
-<body>
+<body id="preview">
 <main>
 <header><a class="logo" href="https://vogrolabs.com/">VoGro Labs</a><nav><a href="#methods" id="read">Methods</a><a href="https://vogrolabs.com/research/replicas/">Study ↗</a></nav></header>
 <div class="bar"><h1>KRAS in <i>motion</i></h1>
@@ -123,9 +139,10 @@ main{width:91%}header{padding:15px 0 12px}.logo{font-size:24px;letter-spacing:-1
 <div id="legend"></div><p class="note" id="note"></p>
 </section>
 </div>
-<footer><span><a href="https://doi.org/10.5281/zenodo.25130736">Spring model DOI ↗</a> · Source structures by <a href="https://doi.org/10.5281/zenodo.3711537">Tatu Pantsar</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><div class="flex" style="gap:18px"><button id="coords">Coordinates ↓</button><button id="download">Measurements ↓</button></div></footer>
+<footer><span><a href="https://doi.org/10.5281/zenodo.25131667">Simulation kit v1.1.0 ↗</a> · Source structures by <a href="https://doi.org/10.5281/zenodo.3711537">Tatu Pantsar</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><div class="flex" style="gap:18px"><button id="coords">Coordinates ↓</button><button id="download">Measurements ↓</button></div></footer>
 <details id="methods"><summary>How the simulations and comparisons work</summary>
 <h3>All-atom pilot · VoGro Labs</h3>
+<p><a href="https://doi.org/10.5281/zenodo.25131667">Download the full trajectory, model files and code on Zenodo ↗</a></p>
 <p>We rebuilt the first published Run 1 snapshot with 166 protein residues, covalently attached sotorasib, GDP, one magnesium ion, 37 potassium ions, 29 chloride ions and 10,255 explicit waters. OpenMM calculated the motion of 33,573 atoms. The viewer preloads 101 frames, one every 0.1 ps. It shows the ribbon, drug, GDP, Mg²⁺ and four nearby water oxygens. Turn on protein sticks to see the other protein heavy atoms. The coordinate download includes these 1,400 displayed sites.</p>
 <p>We used Amber ff14SB, GAFF2 with a custom Cys12 linkage, Meagher GDP parameters and TIP3P water. The model uses a standard charged C-terminus. We minimized the energy and ran 4 ps of setup before saving 10 ps without position restraints at a target of 300 K. The chart compares residues 2–166 with the first saved frame, using a single fit over their alpha carbons.</p>
 <p>This short run shows early relaxation. The covalent link stays in place by design. The trajectory cannot establish binding affinity, efficacy or state-transition rates. The custom parameters need independent validation. <a href="https://github.com/vogro-hq/vogro-hq.github.io/tree/main/render/explorer/atomistic">Setup, checks and limitations ↗</a></p>

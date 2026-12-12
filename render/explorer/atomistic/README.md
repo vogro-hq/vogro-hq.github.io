@@ -2,7 +2,7 @@
 
 [Open the viewer](https://vogrolabs.com/explore.html) · [Measurements](pilot.csv) · [Displayed coordinates](../pilot.json)
 
-This is an early relaxation test of a rebuilt system. The [spring model release](https://doi.org/10.5281/zenodo.25130736) predates this pilot. Its DOI covers the spring model and the earlier comparison viewer only.
+This is an early relaxation test of a rebuilt system. [Version 1.1.0](https://doi.org/10.5281/zenodo.25131667) includes the complete PDB and DCD files in render/explorer/atomistic/. The [spring model release](https://doi.org/10.5281/zenodo.25130736) predates this pilot. Its DOI covers the spring model and the earlier comparison viewer only.
 
 ## What played
 

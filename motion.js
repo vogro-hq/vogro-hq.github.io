@@ -1,3 +1,16 @@
+// Use the credited crystal structure if the embedded 3D replay cannot render.
+const replay = document.querySelector('.preview iframe');
+function checkReplay() {
+  const warning = replay.contentDocument?.getElementById('error');
+  if (warning && !warning.hidden) {
+    replay.remove();
+    document.querySelector('.readout').hidden = true;
+    document.getElementById('static-view').hidden = false;
+  }
+}
+replay.addEventListener('load', checkReplay);
+checkReplay();
+
 // Aligned frames from the first Full run. Times are in microseconds.
 const sampleTimes = [
   0.78000156, 1.55900312, 2.33800468, 3.11700623, 3.89700779, 4.67600935,
