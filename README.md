@@ -1,4 +1,6 @@
-# Vogro Labs
+# VoGro Labs
+
+VoGro Labs is the scientific wing of [VoGro](https://vogro.org/), an app that connects volunteers.
 
 [**KRAS in motion**](https://vogrolabs.com) introduces our comparison of 60 snapshots from five simulations of KRAS G12C bound to sotorasib.
 

@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Independent computational research by Harshil Shah. Explore KRAS G12C structural dynamics, published research software and data."><title>Vogro Labs — KRAS in motion</title>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoGro Labs — KRAS in motion</title>
+<meta name="description" content="VoGro Labs is the scientific wing of VoGro. Explore Harshil Shah’s comparison of 60 snapshots from five simulations of KRAS G12C bound to sotorasib.">
+<meta property="og:site_name" content="VoGro Labs">
+<meta property="og:title" content="KRAS in motion — VoGro Labs">
+<meta property="og:description" content="The scientific wing of VoGro. We compared 60 snapshots from five simulations to see how closely the flexible regions of KRAS G12C match.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vogrolabs.com/">
+<meta property="og:image" content="https://vogrolabs.com/kras-6oim.png">
+<meta property="og:image:alt" content="Ribbon model of KRAS G12C highlighting switch I in blue">
+<link rel="canonical" href="https://vogrolabs.com/">
 <style>
 :root{--ink:#101D32;--blue:#2548E2;--rule:#bcc5d2;--serif:Baskerville,"Iowan Old Style",Georgia,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}
@@ -13,6 +25,9 @@ a:hover,button:hover{color:var(--blue)}
 header,footer,.row,nav{display:flex;align-items:baseline;justify-content:space-between;gap:18px}
 header{padding:28px 0 18px;border-bottom:2px solid var(--ink)}
 .logo{font-size:36px;font-weight:700;letter-spacing:-2.1px;line-height:1.1}
+.affiliation{font-size:clamp(13px,1.5vw,16px);letter-spacing:-.015em;margin-top:5px;line-height:1.35}
+.affiliation a{text-decoration-color:var(--rule)}
+.affiliation a:hover{text-decoration-color:currentColor}
 nav{font-size:16px;gap:32px}
 nav a{text-decoration:none}
 .cover{display:grid;grid-template-columns:44fr 56fr;align-items:center;padding:18px 0 28px}
@@ -32,7 +47,16 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:16px/1.4 var(--sans
 </style></head>
 <body>
 <main>
-<header><div class="logo">Vogro Labs</div><nav aria-label="Project"><a href="https://github.com/harshilshahxyz/kras-g12c-dynamics">Code</a><a href="https://doi.org/10.5281/zenodo.25122331">Archive</a></nav></header>
+<header>
+  <div>
+    <div class="logo">VoGro Labs</div>
+    <p class="affiliation">The scientific wing of <a href="https://vogro.org/">VoGro</a></p>
+  </div>
+  <nav aria-label="Project">
+    <a href="https://github.com/harshilshahxyz/kras-g12c-dynamics">Code</a>
+    <a href="https://doi.org/10.5281/zenodo.25122331">Archive</a>
+  </nav>
+</header>
 <section class="cover">
 <div>
 <h1>KRAS in<br><i>motion</i></h1>
