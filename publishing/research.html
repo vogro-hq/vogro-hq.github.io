@@ -17,16 +17,13 @@
   <div><a class="brand" href="/"><img src="/favicon.svg?v=blue" width="34" height="34" alt="">VoGro Labs</a><div class="wing">The scientific wing of <a href="https://vogro.org/">VoGro</a></div></div>
   <nav aria-label="Site"><a href="/research/" {% if kind in ("library","paper") %}aria-current="page"{% endif %}>Research</a>
     <a href="/research/tables/" {% if kind in ("tables","table") %}aria-current="page"{% endif %}>Data</a>
-    <a href="{{ repo }}">Code</a></nav>
+    <a href="{{ repo }}">Code</a><a class="join" href="/research/#contribute">Contribute</a></nav>
 </header>
 <main id="main">
 {% if kind=="library" %}
-  <section class="opening">
-    <div><h1>Research</h1><p class="standfirst">{{ introduction }}</p></div>
-    <a class="plate" href="/research/replicas/"><img width="1100" height="1100" src="/kras-6oim.png" alt="KRAS G12C, with Switch I in blue. Read the five-run comparison."></a>
-  </section>
+  {% include "publishing/projects.html" %}
   <section class="index" aria-label="Research and methods">
-    <div class="section-head"><h2>Studies &amp; methods</h2><a href="/research/tables/">All data tables →</a></div>
+    <div class="section-head"><h2>Reports &amp; methods</h2><a href="/research/tables/">All data tables →</a></div>
     <a class="entry" href="/simplefold2/"><span>↗</span><strong>SimpleFold2 and KRAS dynamics</strong><i aria-hidden="true">→</i></a>
     {% for article in reports %}
     <a class="entry" href="{{ article.url }}"><span>{{ "%02d"|format(loop.index) }}</span><strong>{{ article.title }}</strong><i aria-hidden="true">→</i></a>
@@ -49,19 +46,20 @@
     </aside>
     <article>{{ paper.body }}</article>
   </div>
-  <div class="endlinks"><a href="/research/">← All research</a><a href="#main">Back to top ↑</a></div>
+  <div class="endlinks"><a href="/research/">← All research</a><a href="/research/?topic={{ 'survey' if '/adolescent-use/' in url else 'motion' if '/replicas/' in url or '/analysis/' in url else 'new' }}#contribute">Suggest an idea or share an experiment →</a><a href="#main">Back to top ↑</a></div>
 {% elif kind=="tables" %}
   <section class="headline"><a class="back" href="/research/">← All research</a><h1>Data tables</h1>
     <p class="standfirst">The tables include measurements, comparisons and model output. Each table opens here with its original CSV available to download.</p>
   </section>
   {% for group in ['KRAS and simulation sources', 'Adolescent substance use'] %}
-    <section class="index">
+    <section class="index" id="{{ 'survey-data' if group == 'Adolescent substance use' else 'protein-data' }}">
       <h2>{{ group }}</h2>
       {% for item in tables if ('/adolescent-use/' in item.key) == (group == 'Adolescent substance use') %}
         <a class="entry dataset" href="{{ item.url }}"><strong>{{ item.title }}</strong><span>{{ item.rows|length }} rows</span><i aria-hidden="true">→</i></a>
       {% endfor %}
     </section>
   {% endfor %}
+  <section class="index"><h2>AI benchmark</h2><a class="entry dataset" href="/simplefold2/#data"><strong>SimpleFold2 and KRAS dynamics</strong><span>5 files</span><i aria-hidden="true">→</i></a></section>
   <section class="index"><h2>Supporting files</h2>
     {% for file,link in downloads %}<a class="entry dataset" href="{{ link }}" download><strong>{{ file.split('/')[-1] }}</strong><span>Download</span><i aria-hidden="true">↓</i></a>{% endfor %}
   </section>

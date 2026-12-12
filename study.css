@@ -9,7 +9,6 @@ article h2 {
   letter-spacing:-.06em;
   text-wrap:balance;
 }
-article h2 i {font:italic 1.13em/.95 var(--serif);letter-spacing:-.055em}
 article p {text-wrap:pretty}
 article a {text-decoration-color:#8896ab}
 .anatomy,.lead,.closing,.sources {
@@ -142,3 +141,5 @@ article a {text-decoration-color:#8896ab}
  .sf-series b{font-size:14px}
  .sf-unit{font-size:11px}
 }
+nav.strip{gap:0}
+@media(max-width:760px){nav.strip{column-gap:0}}

@@ -44,7 +44,6 @@ canvas:active{cursor:grabbing}
 #hint{font-size:13px;color:#d2deee;margin-top:7px}
 main section{border-bottom:1px solid #afbdce;padding:56px 0}
 h2{font:bold clamp(34px,3.7vw,50px)/1.06 var(--sans);letter-spacing:-.045em;margin-bottom:18px;text-wrap:balance}
-h2 i{font:italic 1.08em/1 var(--serif)}
 main p{max-width:76ch}
 main p+p{margin-top:15px}
 .copy p{font:clamp(20px,1.85vw,24px)/1.38 var(--serif)}
@@ -71,7 +70,7 @@ footer{padding:25px 0 42px;font-size:15px}
 <body>
 <header>
 <div><a class="brand" href="/"><img src="/favicon.svg?v=blue" width="35" height="35" alt="">VoGro Labs</a><div class="wing">The scientific wing of <a href="https://vogro.org/">VoGro</a></div></div>
-<nav aria-label="Research"><a href="/">KRAS in motion</a><a href="#results">Results</a><a href="#methods">Methods</a><a href="#data">Data</a></nav>
+<nav aria-label="Research"><a href="/">KRAS in motion</a><a href="#results">Results</a><a href="#methods">Methods</a><a href="#data">Data</a><a href="/research/?topic=fold#contribute" style="color:var(--blue);font-weight:600">Contribute →</a></nav>
 </header>
 <div class="hero"><div class="wrap columns">
 <div>
@@ -102,7 +101,7 @@ footer{padding:25px 0 42px;font-size:15px}
 <main class="wrap">
 <section id="results" class="columns">
 <div class="copy">
-<h2>Five predictions, <i>similar shapes</i></h2>
+<h2>Five predictions, similar shapes</h2>
 <p>The predictions clustered tightly. Across both switches, the typical distance between two predictions was <strong class="metric">{{ '%.2f'|format(chart[2].prediction_pair_median|float) }} Å</strong>. For sets of five simulated structures, the corresponding value was <strong>{{ '%.2f'|format(chart[2].md_panel_median|float) }} Å</strong>.</p>
 <p>Even the least variable set of simulated structures had a larger spread ({{ '%.2f'|format(chart[2].md_panel_min|float) }} Å). We would need more predictions to see how much that gap depends on the choice of seeds.</p>
 </div>
@@ -126,6 +125,8 @@ footer{padding:25px 0 42px;font-size:15px}
 </tbody></table></div>
 <p class="caution"><strong>One bond was unusually short.</strong> We specified the covalent link between Cys12 and sotorasib as an input. Its predicted length in seed 42 was 1.26 Å, compared with 1.81 Å in the crystal. We retained all five unrefined predictions. Leaving out one prediction at a time gave a spread of 0.54–0.63 Å across the remaining predictions.</p>
 </section>
+<section><h2>What would you change?</h2>
+<p>Would more seeds reveal a wider range of switch shapes? If you have a different comparison in mind or a result to share, <a href="/research/?topic=fold#contribute">send us your idea or experiment</a>.</p></section>
 <section id="methods">
 <h2>Methods and limits</h2>
 <details open><summary>What went into the model?</summary>

@@ -314,7 +314,7 @@ def build(source, output):
     output.mkdir(parents=True, exist_ok=True)
     for file in HOME_ASSETS:
         shutil.copyfile(ROOT / file, output / file)
-    for asset in ("library.css", "tables.js"):
+    for asset in ("library.css", "tables.js", "contribute.js"):
         shutil.copyfile(ROOT / "publishing" / asset, output / asset)
     routes = {}
     tables = []

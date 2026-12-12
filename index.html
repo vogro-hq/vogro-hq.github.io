@@ -38,7 +38,7 @@ header{min-height:85px;padding:12px 0;gap:24px}
 .wing{font-size:14px;letter-spacing:-.015em;margin-top:4px}
 nav{gap:clamp(18px,2.2vw,30px);font-size:15px}
 nav a,.strip a,.actions a{text-decoration:none}
-nav a{padding:10px 0}
+nav a{padding:10px 0}.join{color:var(--blue);font-weight:600}
 .menu{display:none}
 .cover{background:#30435e;color:white}
 .cover-inner{display:grid;grid-template-columns:43% 50.85%;column-gap:5.3%;align-items:center;padding:47px 0;}
@@ -130,19 +130,19 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
   </div>
   <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
   <nav id="navigation" aria-label="Project">
+    <a href="/research/">Research</a>
     <a href="explore.html?simulate=1">Simulate</a>
     <a href="#results">Results</a>
     <a href="/simplefold2/">SimpleFold2</a>
     <a href="#methods-heading">Methods</a>
     <a href="/research/tables/">Data</a>
-    <a href="https://github.com/vogro-hq/vogro-hq.github.io/tree/main/render/explorer">Code</a>
-    <a href="https://doi.org/10.5281/zenodo.25131667">Cite</a>
+    <a class="join" href="/research/#contribute">Contribute →</a>
   </nav>
 </header>
 <section class="cover" aria-label="Molecular dynamics">
 <div class="cover-inner">
   <div>
-    <p class="eyebrow">KRAS G12C · Sotorasib · <a href="https://www.rcsb.org/structure/6OIM" style="text-decoration:none">PDB 6OIM</a></p>
+    <p class="eyebrow">Featured study · KRAS G12C · Sotorasib · <a href="https://www.rcsb.org/structure/6OIM" style="text-decoration:none">PDB 6OIM</a></p>
     <h1>KRAS in motion</h1>
     <p class="intro">When two protein structures look alike, how closely do their flexible regions match? We compared {{ total }} snapshots from {{ "five" if runs|length == 5 else runs|length }} simulations of KRAS G12C bound to sotorasib.</p>
     <div class="actions">
@@ -161,11 +161,11 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
   </figure>
 </div>
 </section>
-<div class="strip" role="group" aria-label="Explore the project">
-  <a href="explore.html#methods"><span><small>33,573 atoms · OpenMM</small>Simulation setup</span><b aria-hidden="true">→</b></a>
-  <a href="#results"><span><small>{{ total }} snapshots · {{ runs|length }} runs</small>Compare structures</span><b aria-hidden="true">↓</b></a>
-  <a href="https://doi.org/10.5281/zenodo.25131667"><span><small>Zenodo · v1.1.0 · 61 MB</small>Get code &amp; data</span><b aria-hidden="true">↗</b></a>
-</div>
+<nav class="strip" aria-label="More from VoGro Labs">
+  <a href="/research/"><span><small>VoGro Labs</small>All research</span><b aria-hidden="true">→</b></a>
+  <a href="/simplefold2/"><span><small>AI benchmark</small>SimpleFold2</span><b aria-hidden="true">→</b></a>
+  <a href="/research/adolescent-use/"><span><small>Public health</small>Smoking and vaping</span><b aria-hidden="true">→</b></a>
+</nav>
 <article id="study" aria-label="KRAS G12C research">
   <section class="anatomy" aria-labelledby="structure-heading">
     <figure>
@@ -185,7 +185,7 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
       <figcaption>Crystal structure by C. Mohr · <a href="https://www.rcsb.org/structure/6OIM">PDB 6OIM</a></figcaption>
     </figure>
     <div class="prose">
-      <h2 id="structure-heading">One protein,<br><i>two switches</i></h2>
+      <h2 id="structure-heading">One protein,<br>two switches</h2>
       <p>Some <a href="https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq">non-small cell lung cancers</a> carry a change in KRAS called G12C. At position 12 in the protein, cysteine takes the place of glycine. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8504654/">Sotorasib binds</a> to that cysteine and fits into a pocket beside Switch II.</p>
       <p>Switch I and Switch II are two flexible stretches of KRAS. If two snapshots look alike overall, will these stretches also look alike?</p>
     </div>
@@ -219,7 +219,7 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
   </section>
   <section class="closing" aria-labelledby="control-heading">
     <div>
-      <h2 id="control-heading">What about the<br><i>rest of KRAS?</i></h2>
+      <h2 id="control-heading">What about the<br>rest of KRAS?</h2>
       <table id="controls-table" hidden>
         <caption>Snapshots with a different match, out of {{ n }}</caption>
         <thead><tr><th scope="col">Run</th><th scope="col">Switches</th><th scope="col">Control median</th></tr></thead>
@@ -236,7 +236,7 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
   <section id="simplefold2" class="closing" aria-labelledby="sf-heading">
     <div class="prose">
       <div class="sf-kicker">SimpleFold2 · Exploratory study</div>
-      <h2 id="sf-heading">How much do the <i>predictions vary?</i></h2>
+      <h2 id="sf-heading">How much do the predictions vary?</h2>
       <p>We asked SimpleFold2 to predict the shape of KRAS G12C bound to sotorasib five times. The two switches looked much more alike across predictions than across simulations.</p>
       <a class="sf-link" href="/simplefold2/">Compare the five predictions →</a>
     </div>
@@ -244,6 +244,13 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
       {% include 'simplefold2/chart.html' %}
       <figcaption>Each comparison uses five structures. We took one snapshot per simulation and repeated the calculation for every possible set.</figcaption>
     </figure>
+  </section>
+  <section class="closing" aria-labelledby="your-question">
+    <h2 id="your-question">What would<br>you test?</h2>
+    <div class="prose">
+      <p>Could we learn more by looking at consecutive frames? Tell us how you’d test that idea, share a result of your own or propose a different question.</p>
+      <a class="sf-link" href="/research/?topic=motion#contribute">Share an idea or experiment →</a>
+    </div>
   </section>
   <section class="sources" aria-labelledby="methods-heading">
     <h2 id="methods-heading">Methods &amp; data</h2>
@@ -287,7 +294,9 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
         <p>We aligned the 12 snapshots from run 1 and drew the backbone in PyMOL. The ribbon follows the simulated positions at each sampled time. We interpolated the positions between them for smooth playback. The exact route between snapshots is unknown.</p>
         <p><a href="https://github.com/vogro-hq/vogro-hq.github.io/tree/main/render">Rendering code</a> · <a href="kras-run-1.mp4" download>Download the animation</a></p>
       </details>
-      <p class="links"><a href="/research/replicas/">Full analysis →</a>
+      <p class="links"><a href="explore.html#methods">Simulation setup →</a>
+      <a href="https://doi.org/10.5281/zenodo.25131667">Simulation kit · 61 MB ↗</a>
+      <a href="/research/replicas/">Full analysis →</a>
       <a href="/research/tables/replica-matches/">Frame data →</a>
       <a href="https://doi.org/10.5281/zenodo.25122331">Cite the study ↗</a></p>
     </div>
