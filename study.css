@@ -117,4 +117,3 @@ article a {text-decoration-color:#8896ab}
   .sources .links {font-size:15px;gap:12px 18px}
   .sources summary {font-size:17px}
 }
-@media(max-width:409px) {nav a[href="#results"] {display:none}}

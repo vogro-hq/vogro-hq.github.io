@@ -9,7 +9,8 @@ const $=id=>document.getElementById(id);
 const preview=document.documentElement.classList.contains('preview');
 if(preview){
   document.querySelector('.player').append($('time'));
-  document.querySelector('.tools span').textContent='Drag to rotate';
+  document.querySelector('.tools span').textContent='Viewer · All-atom pilot';
+  $('reset').textContent='Reset';
   $('time').setAttribute('aria-live','off');
 }
 const render=molecule(pilot.bonds.filter(([a,b])=>b<208),pilot);

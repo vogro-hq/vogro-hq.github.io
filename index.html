@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VoGro Labs — KRAS in motion</title>
 <meta name="description" content="VoGro Labs is the scientific wing of VoGro. Replay an all-atom simulation of sotorasib-bound KRAS G12C and compare {{ total }} snapshots from {{ runs|length }} published runs.">
@@ -21,38 +24,41 @@
 :root{--ink:#101D32;--blue:#2548E2;--rule:#bcc5d2;--serif:Baskerville,"Iowan Old Style",Georgia,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:white;color:var(--ink);font-family:var(--sans);font-size:18px;-webkit-font-smoothing:antialiased}
-main{max-width:1280px;margin:auto;padding:0 5.2% 52px}
+main{padding-bottom:52px}
+header,.cover-inner,.strip,article,footer{width:min(1056px,89%);margin-inline:auto}
 h1,h2,h3,p,figure{margin:0}
 a{color:inherit;text-decoration-thickness:.8px;text-underline-offset:.18em}
 a:hover,button:hover{color:var(--blue)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 header,footer,nav,.brand,.actions,.readout,.strip a{display:flex;align-items:center}
 header,footer,.readout{justify-content:space-between}
-header{padding:23px 0;border-bottom:1px solid var(--rule)}
-.brand{letter-spacing:-1.6px;font-weight:700;font-size:29px;gap:10px}
-.brand svg{width:36px;height:36px;color:var(--blue)}
-nav{gap:clamp(16px,3vw,44px);font-weight:500;font-size:15px}
+header{min-height:85px;padding:12px 0;gap:24px}
+.brand{letter-spacing:-1.65px;font-weight:700;font-size:30px;line-height:1.08;gap:10px;text-decoration:none}
+.brand img{width:35px;height:35px}
+.wing{font-size:14px;letter-spacing:-.015em;margin-top:4px}
+nav{gap:clamp(18px,2.2vw,30px);font-size:15px}
 nav a,.strip a,.actions a{text-decoration:none}
-nav a:last-child{color:var(--blue)}
-.cover{display:grid;grid-template-columns:42% 55%;justify-content:space-between;align-items:center;padding:36px 0 42px}
-.eyebrow,.readout,.strip small{font:500 12px/1.4 "SFMono-Regular",Consolas,monospace;text-transform:uppercase;letter-spacing:.085em}
-.eyebrow{display:flex;gap:11px;align-items:center;color:var(--blue)}
-.eyebrow::before{content:"";height:2px;width:32px;background:currentColor}
-h1{font:700 clamp(70px,10.7vw,139px)/.88 var(--sans);letter-spacing:-.062em;margin:25px 0 32px -.055em}
-h1 i{font:italic 1.13em/.81 var(--serif);letter-spacing:-.062em;color:var(--blue)}
-.intro{font:400 clamp(18px,1.74vw,23px)/1.42 var(--sans);max-width:19em;letter-spacing:-.027em;text-wrap:pretty;color:#364860}
-.actions{flex-wrap:wrap;gap:18px 25px;margin-top:32px;font-size:15px;font-weight:500}
-.actions .primary{background:var(--blue);color:#fff;padding:16px 22px;border-radius:6px;display:flex;gap:18px;align-items:center}
-.actions .primary:hover{background:#1533b4}
-.actions span{font-size:21px;line-height:.8}
-.actions a:last-child{border-bottom:1px solid var(--rule);padding:6px 0}
-.preview{position:relative;min-width:0;isolation:isolate}
-.preview::before{content:"";position:absolute;z-index:-1;inset:0 0 90px;background:radial-gradient(#cbd5e6 .8px,transparent .95px) center/17px 17px,radial-gradient(ellipse,#edf3ff,white 73%);mask-image:radial-gradient(ellipse,black 30%,transparent 76%)}
-.readout{color:#506079;padding:0 6px;letter-spacing:.055em;font-size:11px}
-.readout>span:first-child{display:flex;align-items:center;gap:8px}
-.readout>span:first-child::before{content:"";height:7px;width:7px;background:#00857a;border-radius:50%}
-iframe{display:block;width:100%;border:0;height:clamp(418px,42vw,568px)}
-.strip{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--rule);padding:26px 0}
+nav a{padding:10px 0}
+.menu{display:none}
+.cover{background:var(--ink);color:white}
+.cover-inner{display:grid;grid-template-columns:43% 50.85%;column-gap:5.3%;align-items:center;padding:47px 0;}
+.eyebrow,.strip small{font:400 12px/1.4 "SFMono-Regular",Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.062em}
+.eyebrow{color:#abb8ca}
+h1{font:700 clamp(38px,5.4vw,64px)/1.06 var(--sans);letter-spacing:-.048em;margin:19px 0 17px -.035em}
+.intro{font:400 clamp(17px,1.7vw,20px)/1.45 var(--sans);max-width:22em;letter-spacing:-.012em;color:#d5deeb}
+.actions{gap:12px;margin-top:20px;font-size:clamp(14px,1.33vw,16px);font-weight:500}
+.actions a{display:flex;align-items:center;justify-content:center;padding:0 clamp(12px,1.7vw,21px);min-height:48px;border:1px solid #52617a}
+.actions .primary{background:white;color:var(--ink);font-weight:700;border-color:white}
+.actions .primary:hover{background:#e0e8ff;border-color:#e0e8ff}
+.actions a:hover{background:#203251;color:white;border-color:#9db4d6}
+.cover :focus-visible{outline-color:#9bb2ff}
+.preview{container-type:inline-size;min-width:0;border:1px solid #30405a}
+iframe{display:block;width:100%;border:0;height:calc(37vw + 98px);height:calc(83cqw + 98px);min-height:358px}
+.readout{gap:8px;padding:12px 14px;border-top:1px solid #30405a;font-size:13px;line-height:1.3;color:#b2bfd2;letter-spacing:-.01em;flex-wrap:wrap}
+.readout strong,.readout a:hover,.cover a:not(.primary):hover{color:#a4b7ff}
+.readout a{text-decoration:none}
+#static-view p,.preview noscript p{color:#d8e1f2;padding:14px;font-size:15px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule);padding:26px 0}
 .strip a{justify-content:space-between;gap:6px;padding:0 9%;font-size:clamp(18px,1.8vw,24px);font-weight:500;letter-spacing:-.04em}
 .strip a+a{border-left:1px solid var(--rule)}
 .strip a:first-child{padding-left:0}
@@ -79,26 +85,37 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
 .hero figcaption{font-size:14px;line-height:1.5;display:flex;justify-content:space-between;column-gap:14px;flex-wrap:wrap}
 .hero figcaption strong{color:var(--blue);font-weight:600}
 .hero .note{font-size:13px;color:#41526a;width:100%;margin-top:3px;text-wrap:balance}
-@media(min-width:1280px){main{padding-left:66px;padding-right:66px}}
-@media(max-width:940px){
- .actions{gap:10px 16px;font-size:14px}.actions .primary{padding:14px;gap:10px}
+@media(max-width:1000px){
+ .actions{gap:8px}.actions a{padding:0 12px;font-size:14px}
  .strip a{padding:0 6%}.strip small{font-size:10px}
+ .readout{font-size:12px;padding:10px;gap:5px}
+}
+@media(max-width:870px){
+ .cover-inner{grid-template-columns:44% 53%;column-gap:3%}
+ .actions a{padding:0 9px;font-size:13px}
+ .brand{font-size:26px}.brand img{width:30px;height:30px}.wing{font-size:13px}
+ nav{gap:16px;font-size:14px}
 }
 @media(max-width:760px){
- header{padding:16px 0}.brand{font-size:23px;gap:6px;letter-spacing:-1.2px}.brand svg{width:28px;height:28px}
- nav{gap:16px;font-size:14px}nav .source{display:none}
- .cover{grid-template-columns:100%;padding:30px 0 19px;gap:30px}
- .eyebrow{font-size:10px}h1{font-size:clamp(42px,12.4vw,82px);margin:15px 0 16px;line-height:1.03}
- h1 br{display:none}h1 i{margin-left:.1em}.intro{max-width:30em;font-size:18px}
- .actions{margin-top:19px;gap:10px 19px}.actions .primary{padding:14px 16px}
- .readout{font-size:10px}.preview{max-width:525px;width:100%;margin:auto}
- iframe{height:clamp(340px,97vw,490px)}
+ header{padding:13px 0;min-height:72px;flex-wrap:wrap;gap:10px}
+ .brand{font-size:24px;gap:8px;letter-spacing:-1.25px}.brand img{width:28px;height:28px}
+ nav{width:100%;gap:5px 17px;flex-wrap:wrap}
+ .js .menu{display:flex;align-items:center;gap:9px;background:transparent;border:1px solid var(--rule);padding:11px 13px;font:500 14px var(--sans);color:var(--ink);cursor:pointer}
+ .menu::after{content:"";width:14px;height:6px;border-block:1.5px solid currentColor}
+ .js .menu[aria-expanded=false]+nav{display:none}
+ .cover-inner{grid-template-columns:100%;padding:35px 0 32px;gap:28px;max-width:535px}
+ .eyebrow{font-size:11px}h1{font-size:clamp(37px,11vw,60px);margin:13px 0}
+ .intro{max-width:30em;font-size:clamp(17px,3.6vw,20px)}
+ .actions{margin-top:18px;gap:10px}.actions a{padding:0 13px;font-size:14px;min-height:45px}
  .strip{display:block;border-bottom:0;padding:0}
  .strip a,.strip a+a{padding:17px 0;border:0;border-bottom:1px solid var(--rule);font-size:21px}
  .strip small{margin-bottom:3px}.hero figcaption,.controls,footer{font-size:13px}
+ iframe{min-height:347px}
 }
-@media(max-width:510px){nav .methods{display:none}}
-@media(max-width:370px){.brand{font-size:20px}nav{gap:10px;font-size:13px}.actions{font-size:13px;gap:10px}.actions .primary{padding:13px 10px}.readout{font-size:9px}}
+@media(max-width:375px){
+ .actions{gap:7px}.actions a{padding:0 8px;font-size:13px}
+ .readout{font-size:11px}
+}
 </style>
 <link rel="stylesheet" href="study.css">
 <noscript><style>.preview iframe,.readout{display:none}</style></noscript>
@@ -106,35 +123,41 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
 <body>
 <main>
 <header>
-  <div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linecap="round">
-    <path d="M4 9 17 33Q20 38 23 33L36 9M13 8l7 13 7-13"/>
-  </svg>VoGro Labs</div>
-  <nav aria-label="Project">
-    <a href="/research/">Research</a>
-    <a class="methods" href="#methods-heading">Methods</a>
-    <a class="source" href="https://github.com/vogro-hq/vogro-hq.github.io/tree/main/render/explorer">GitHub ↗</a>
-    <a href="https://doi.org/10.5281/zenodo.25131667">Zenodo ↗</a>
+  <div>
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="35" height="35">VoGro Labs</a>
+    <p class="wing">The scientific wing of <a href="https://vogro.org/">VoGro</a></p>
+  </div>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+  <nav id="navigation" aria-label="Project">
+    <a href="explore.html?simulate=1">Simulate</a>
+    <a href="#results">Results</a>
+    <a href="#methods-heading">Methods</a>
+    <a href="/research/tables/">Data</a>
+    <a href="https://github.com/vogro-hq/vogro-hq.github.io/tree/main/render/explorer">Code</a>
+    <a href="https://doi.org/10.5281/zenodo.25131667">Cite</a>
   </nav>
 </header>
 <section class="cover" aria-label="Molecular dynamics">
+<div class="cover-inner">
   <div>
-    <p class="eyebrow">Molecular dynamics</p>
-    <h1>KRAS in <br><i>motion</i></h1>
-    <p class="intro">Watch KRAS G12C flex around sotorasib over 10 picoseconds. Follow the two switches as the protein moves in water.</p>
+    <p class="eyebrow">KRAS G12C · Sotorasib · <a href="https://www.rcsb.org/structure/6OIM" style="text-decoration:none">PDB 6OIM</a></p>
+    <h1>KRAS in motion</h1>
+    <p class="intro">When two protein structures look alike, how closely do their flexible regions match? We compared {{ total }} snapshots from {{ "five" if runs|length == 5 else runs|length }} simulations of KRAS G12C bound to sotorasib.</p>
     <div class="actions">
-      <a class="primary" href="explore.html">Open 3D viewer <span aria-hidden="true">→</span></a>
-      <a href="explore.html?simulate=1">Run a spring model</a>
+      <a class="primary" href="explore.html">Open the 3D simulator</a>
+      <a href="#results">Explore results</a>
     </div>
   </div>
   <figure class="preview">
-    <figcaption class="readout"><span>All-atom replay</span><span>101 frames · <span style="text-transform:none">10 ps</span></span></figcaption>
-    <iframe title="Interactive replay of KRAS G12C bound to sotorasib" src="explore.html#preview" loading="eager"></iframe>
+    <iframe title="Interactive replay of the KRAS G12C backbone from the 10 ps all-atom pilot" src="explore.html?preview=1" loading="eager"></iframe>
+    <figcaption class="readout"><span><strong>Figure 1.</strong> Switch I, residues 25–40, in blue.</span><span><a href="https://doi.org/10.5281/zenodo.25131667">VoGro Labs</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption>
     <div id="static-view" hidden>
       <img src="binding-site.png" loading="lazy" width="460" height="460" style="display:block;width:100%;height:auto" alt="Crystal structure of KRAS G12C with sotorasib">
       <p>Static view · <a href="https://www.rcsb.org/structure/6OIM">C. Mohr, PDB 6OIM</a>. The interactive replay requires WebGL 2.</p>
     </div>
     <noscript><p>For a static view, see the <a href="#structure-heading">binding site</a>.</p></noscript>
   </figure>
+</div>
 </section>
 <div class="strip" role="group" aria-label="Explore the project">
   <a href="explore.html#methods"><span><small>33,573 atoms · OpenMM</small>Simulation setup</span><b aria-hidden="true">→</b></a>
@@ -223,7 +246,7 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
       </details>
       <details>
         <summary>How the 3D simulator works</summary>
-        <p>The homepage and <a href="explore.html">3D viewer</a> replay a subset of the 33,573 atoms in a 10-picosecond OpenMM pilot. We rebuilt the system from a <a href="https://doi.org/10.5281/zenodo.3711537">structure by Tatu Pantsar</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). This short run shows initial relaxation. The custom parameters for the drug linkage need independent validation. You can also run a simplified spring model in your browser. Only the {{ runs|length }} published runs contribute to the comparison above.</p>
+        <p>The homepage shows the backbone from a 10-picosecond OpenMM pilot with 33,573 atoms. The <a href="explore.html">3D viewer</a> also shows sotorasib, GDP, magnesium and nearby water oxygens. PDB 6OIM supplies the ribbon annotations and initial viewing angle. We rebuilt the system from a <a href="https://doi.org/10.5281/zenodo.3711537">structure by Tatu Pantsar</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). This short run shows initial relaxation. The custom parameters for the drug linkage need independent validation. You can also run a simplified spring model in your browser. Only the {{ runs|length }} published runs contribute to the comparison above.</p>
         <p><a href="https://doi.org/10.5281/zenodo.25131667">Both models and trajectories on Zenodo</a> · <a href="https://github.com/vogro-hq/vogro-hq.github.io/tree/main/render/explorer">Source code and methods</a></p>
       </details>
       <details>

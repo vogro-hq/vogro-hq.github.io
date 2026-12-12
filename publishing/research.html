@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ title }} — VoGro Labs</title>
 <meta name="description" content="{{ title }}. Research, methods and open data from VoGro Labs.">
@@ -11,7 +14,7 @@
 </head>
 <body>
 <header>
-  <div><a class="brand" href="/">VoGro Labs</a><div class="wing">The scientific wing of <a href="https://vogro.org/">VoGro</a></div></div>
+  <div><a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt="">VoGro Labs</a><div class="wing">The scientific wing of <a href="https://vogro.org/">VoGro</a></div></div>
   <nav aria-label="Site"><a href="/research/" {% if kind in ("library","paper") %}aria-current="page"{% endif %}>Research</a>
     <a href="/research/tables/" {% if kind in ("tables","table") %}aria-current="page"{% endif %}>Data</a>
     <a href="{{ repo }}">Code</a></nav>

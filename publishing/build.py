@@ -26,6 +26,9 @@ ENGINE = Environment(
 )
 MD = MarkdownIt("commonmark", {"html": False}).enable(["table", "strikethrough"])
 HOME_ASSETS = (
+    "favicon.svg",
+    "favicon.ico",
+    "apple-touch-icon.png",
     "explore.html",
     "study.css",
     "study.js",

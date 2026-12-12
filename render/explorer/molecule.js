@@ -7,12 +7,15 @@ const sheets=[[2,9],[38,46],[49,57],[77,83],[111,116],[141,143]];
 const inside=(list,r)=>list.find(([a,b])=>r>=a&&r<=b);
 const $=id=>document.getElementById(id);
 
-function ribbon(group){
+function ribbon(group,preview){
   const n=164*9, sides=14, geometry=new T.BufferGeometry();
   const vertices=new T.Float32BufferAttribute(new Float32Array(3*(n+1)*sides),3);
   const colors=[],indices=[];
   for(let i=0;i<=n;i++){
-    const r=2+i/9, c=new T.Color(r>=24.5&&r<40.5?0x2548f0:r>=57.5&&r<72.5?0x039989:0x99aec8);
+    const r=2+i/9, switchI=r>=24.5&&r<40.5;
+    const c=new T.Color(preview
+      ? (switchI?0x526ffa:inside(helices,r)||inside(sheets,r)?0x99aac3:0x63748e)
+      : (switchI?0x2548f0:r>=57.5&&r<72.5?0x039989:0x99aec8));
     for(let j=0;j<sides;j++){
       colors.push(c.r,c.g,c.b);
       const a=i*sides+j,b=i*sides+(j+1)%sides;
@@ -87,23 +90,31 @@ export function molecule(bonds,pilot){
     const lamp=new T.DirectionalLight(0xffffff,k);lamp.position.set(x,y,z);scene.add(lamp);
   }
   camera.position.set(10,-68,78);
+  const preview=document.documentElement.classList.contains('preview');
+  if(preview){
+    // Align this view with the 6OIM-based orientation in render/prepare.py and render.py.
+    camera.up.set(.881288,.014498,-.472357).normalize();
+    camera.position.set(40.5864,48.8806,77.2233);
+    group.position.set(.242086,-.872272,.424895).multiplyScalar(1.95).addScaledVector(camera.up,.6);
+  }
   camera.lookAt(0,0,0);
   const orbit=new OrbitControls(camera,canvas);
-  if(document.documentElement.classList.contains('preview')){
+  if(preview){
     orbit.enableZoom=false;
     canvas.style.touchAction='pan-y';
   }
   orbit.enablePan=false;orbit.minZoom=.65;orbit.maxZoom=3.8;orbit.rotateSpeed=.72;
   orbit.saveState();
-  const updateRibbon=ribbon(group);
+  const updateRibbon=ribbon(group,preview);
   const sphere=new T.SphereGeometry(1,20,14),stick=new T.CylinderGeometry(.18,.18,1,12);
   const metal=color=>new T.MeshPhongMaterial({color,shininess:35,specular:0x4f381a});
   const orange=metal(0xff8811),sulfur=metal(0xffc128),carbon=metal(0x607899);
   const add=(geo,mat)=>{const m=new T.Mesh(geo,mat);group.add(m);return m};
   const balls=Array.from({length:43},(_,i)=>add(sphere,i===0?carbon:i===1?sulfur:orange));
   const sticks=bonds.map(([a,b])=>add(stick,b<=166?carbon:orange));
+  if(preview)for(const m of [...balls,...sticks])m.visible=false;
   // Only the all-atom trajectory has nucleotide, ion, water and side-chain coordinates.
-  const extra=new T.Group();group.add(extra);
+  const extra=new T.Group();extra.visible=false;group.add(extra);
   const violet=metal(0x924dd4),green=metal(0x46b641),red=metal(0xe64b57);
   const extraMesh=(geo,mat)=>{const m=new T.Mesh(geo,mat);extra.add(m);return m};
   const sites=Array.from({length:33},(_,i)=>extraMesh(sphere,i<28?violet:i===28?green:red));
@@ -121,6 +132,7 @@ export function molecule(bonds,pilot){
   function draw(){
     if(!frame||!W)return;
     renderer.render(scene,camera);
+    if(preview)return;
     const pin=(name,c,index,left,y)=>{
       const point=frame[index].clone().project(camera);
       const px=(point.x+1)*W/2,py=(1-point.y)*H/2;
@@ -133,7 +145,7 @@ export function molecule(bonds,pilot){
   }
   function resize(){
     W=container.clientWidth;H=container.clientHeight;
-    const v=Math.max(23.5,24*H/W);
+    const v=preview?Math.max(22.6,22.5*H/W):Math.max(23.5,24*H/W);
     camera.left=-v*W/H;camera.right=-camera.left;camera.top=v;camera.bottom=-v;
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
@@ -141,7 +153,31 @@ export function molecule(bonds,pilot){
   }
   orbit.addEventListener('change',draw);
   const zoom=factor=>{camera.zoom=T.MathUtils.clamp(camera.zoom*factor,.65,3.8);camera.updateProjectionMatrix();draw()};
-  $('reset').onclick=()=>{orbit.reset();draw()};
+  let rotation;
+  function stopRotation(){
+    cancelAnimationFrame(rotation);
+    orbit.autoRotate=false;
+    $('rotate').setAttribute('aria-pressed','false');
+  }
+  if(preview){
+    $('rotate').onclick=()=>{
+      if(orbit.autoRotate)return stopRotation();
+      orbit.autoRotate=true;
+      orbit.autoRotateSpeed=1.4;
+      $('rotate').setAttribute('aria-pressed','true');
+      let last=performance.now();
+      function tick(t){
+        orbit.update(Math.min(.05,(t-last)/1000));
+        last=t;
+        rotation=requestAnimationFrame(tick);
+      }
+      rotation=requestAnimationFrame(tick);
+    };
+    orbit.addEventListener('start',stopRotation);
+    new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)stopRotation()}).observe(container);
+    $('zoom').onclick=()=>zoom(camera.zoom>=1.85?1/camera.zoom:1.25);
+  }
+  $('reset').onclick=()=>{stopRotation();orbit.reset();draw()};
   $('plus').onclick=()=>zoom(1.25);$('minus').onclick=()=>zoom(.8);
   canvas.onkeydown=e=>{
     if(['+','=','-'].includes(e.key))zoom(e.key==='-'?.8:1.25);
@@ -154,6 +190,7 @@ export function molecule(bonds,pilot){
   new ResizeObserver(resize).observe(container);resize();
   return coords=>{
     frame=coords.map(v=>new V(...v));updateRibbon(frame);
+    if(preview){draw();return}
     extra.visible=frame.length===pilot.count;
     if(extra.visible){
       sites.forEach((m,i)=>{m.position.copy(frame[208+i]);m.scale.setScalar(i<28?.38:i===28?.82:.4)});
