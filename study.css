@@ -59,13 +59,13 @@ article a {text-decoration-color:#8896ab}
 .figure-note,.sources details p {font-size:16px;line-height:1.55}
 .figure-note {max-width:76ch;color:#41526a;margin-top:18px}
 .closing {align-items:baseline}
-#controls-table {margin-top:40px;width:100%;border-collapse:collapse;font-size:16px;line-height:1.35;font-variant-numeric:tabular-nums}
-#controls-table caption {text-align:left;font-size:16px;font-weight:500;padding-bottom:14px}
-#controls-table th,#controls-table td {text-align:right;padding:9px 0;border-bottom:1px solid var(--rule)}
-#controls-table th:first-child {text-align:left}
-#controls-table thead th {font-size:14px;font-weight:400;border-color:var(--ink);color:#41526a}
-#controls-table tbody td:nth-child(2) {color:var(--blue);font-weight:600}
-#controls-table tbody tr:last-child > * {border-color:var(--ink)}
+:is(#controls-table,#distances) {margin-top:40px;width:100%;border-collapse:collapse;font-size:16px;line-height:1.35;font-variant-numeric:tabular-nums}
+:is(#controls-table,#distances) caption {text-align:left;font-size:16px;font-weight:500;padding-bottom:14px}
+:is(#controls-table,#distances) th,:is(#controls-table,#distances) td {text-align:right;padding:9px 0;border-bottom:1px solid var(--rule)}
+:is(#controls-table,#distances) th:first-child {text-align:left}
+:is(#controls-table,#distances) thead th {font-size:14px;font-weight:400;border-color:var(--ink);color:#41526a}
+:is(#controls-table,#distances) tbody td:nth-child(2) {color:var(--blue);font-weight:600}
+:is(#controls-table,#distances) tbody tr:last-child > * {border-color:var(--ink)}
 .prose strong {font-family:var(--sans);font-size:.85em;letter-spacing:-.025em}
 .sources h2 {font-size:clamp(36px,4vw,52px)}
 .sources details {border-bottom:1px solid var(--rule)}
@@ -97,8 +97,8 @@ article a {text-decoration-color:#8896ab}
   #interactive {margin:32px 0 12px}
   #interactive figcaption {font-size:14px;line-height:1.4;margin-bottom:20px}
   #grid th:first-child {width:9%}
-  #controls-table {margin-top:27px}
-  #controls-table caption {font-size:15px}
+  :is(#controls-table,#distances) {margin-top:27px}
+  :is(#controls-table,#distances) caption {font-size:15px}
   #grid thead th {font-size:12px}
   #grid th {font-size:14px}
   #grid button {height:38px}

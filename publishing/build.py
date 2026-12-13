@@ -329,6 +329,21 @@ def publish_explorer(output):
     (output / "explore.html").write_text(before + header + "\n<main>" + after)
 
 
+def inhibitor_summary():
+    """Use the same sampled distances as the three-drug viewer."""
+    drugs = json.loads((ROOT / "render/explorer/comparison.json").read_text())["drugs"]
+    rows = []
+    for drug in drugs:
+        samples = [sample for run in drug["runs"] for sample in run["samples"]]
+        rows.append({
+            "name": drug["name"],
+            "runs": len(drug["runs"]),
+            "snapshots": len(samples),
+            "near": sum(sample["distance"] <= 4 for sample in samples),
+        })
+    return rows
+
+
 def build(source, output):
     sha, day, files = read_source(source.resolve())
     if output.exists() and any(output.iterdir()):
@@ -391,7 +406,9 @@ def build(source, output):
     ) and len(archived) == len(summary["runs"])
     write_data(summary, output / "matches.js")
     (output / "index.html").write_text(
-        ENGINE.get_template("index.html").render(chart=publish_comparison(output), **summary)
+        ENGINE.get_template("index.html").render(
+            chart=publish_comparison(output), inhibitors=inhibitor_summary(), **summary
+        )
     )
     overview = BeautifulSoup(str(pages["README.md"]["body"]), "html.parser")
     introduction = next(
