@@ -10,6 +10,11 @@
 <meta name="description" content="{{ title }}. Research, methods and open data from VoGro Labs.">
 <link rel="canonical" href="https://vogrolabs.com{{ url }}">
 <link href="/library.css" rel="stylesheet">
+{% set explain = kind=="paper" and url in ("/research/overview/", "/research/replicas/", "/research/analysis/", "/research/three-inhibitors/") %}
+{% if explain or kind=="library" %}
+<link rel="stylesheet" href="/terms.css">
+<script defer src="/terms.js"></script>
+{% endif %}
 {% if kind=="table" %}<script defer src="/tables.js"></script>{% endif %}
 <link rel="stylesheet" href="/header.css">
 </head>
@@ -32,6 +37,7 @@
     <a class="back" href="/research/">← All research</a>
     <h1>{{ title }}</h1>
     <div class="meta"><span>Harshil Shah · VoGro Labs</span><a href="{{ paper.source }}">Source on GitHub ↗</a></div>
+    {% if explain %}<div class="term-hint" hidden>Hover over or tap a dotted term for a definition and study details.</div>{% endif %}
   </section>
   <div class="layout">
     <aside>
@@ -40,7 +46,7 @@
         <a class="library-link" href="/research/tables/">Browse the data →</a>
       </nav>
     </aside>
-    <article>{{ paper.body }}</article>
+    <article{% if explain %} data-explain="report"{% endif %}>{{ paper.body }}</article>
   </div>
   <div class="endlinks"><a href="/research/">← All research</a><a href="/research/?topic={{ 'survey' if '/adolescent-use/' in url else 'motion' if '/replicas/' in url or '/analysis/' in url else 'new' }}#contribute">Suggest an idea or share an experiment →</a><a href="#main">Back to top ↑</a></div>
 {% elif kind=="tables" %}

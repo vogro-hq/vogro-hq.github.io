@@ -337,7 +337,7 @@ def build(source, output):
     for file in HOME_ASSETS:
         shutil.copyfile(ROOT / file, output / file)
     publish_explorer(output)
-    for asset in ("header.css", "library.css", "tables.js", "contribute.js"):
+    for asset in ("header.css", "library.css", "tables.js", "contribute.js", "terms.css", "terms.js"):
         shutil.copyfile(ROOT / "publishing" / asset, output / asset)
     routes = {}
     tables = []

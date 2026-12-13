@@ -20,6 +20,8 @@
 <script defer src="motion.js?v=3"></script>
 <script defer src="matches.js"></script>
 <script defer src="study.js"></script>
+<link rel="stylesheet" href="/terms.css">
+<script defer src="/terms.js"></script>
 <style>
 :root{--ink:#101D32;--blue:#2548E2;--rule:#bcc5d2;--serif:Baskerville,"Iowan Old Style",Georgia,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}
@@ -118,7 +120,7 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
   <div>
     <p class="eyebrow">Featured study · KRAS G12C · Sotorasib · <a href="https://www.rcsb.org/structure/6OIM" style="text-decoration:none">PDB 6OIM</a></p>
     <h1>KRAS in motion</h1>
-    <p class="intro">When two protein structures look alike, how closely do their flexible regions match? We compared {{ total }} snapshots from {{ "five" if runs|length == 5 else runs|length }} simulations of KRAS G12C bound to sotorasib.</p>
+    <p class="intro" data-explain="snapshot kras drug">When two protein structures look alike, how closely do their flexible regions match? We compared {{ total }} snapshots from {{ "five" if runs|length == 5 else runs|length }} simulations of KRAS G12C bound to sotorasib.</p>
     <div class="actions">
       <a class="primary" href="explore.html">Open the 3D simulator</a>
       <a href="#results">Explore results</a>
@@ -162,13 +164,15 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
     <div class="prose">
       <h2 id="structure-heading">One protein,<br>two switches</h2>
       <p>Some <a href="https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq">non-small cell lung cancers</a> carry a change in KRAS called G12C. At position 12 in the protein, cysteine takes the place of glycine. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8504654/">Sotorasib binds</a> to that cysteine and fits into a pocket beside Switch II.</p>
-      <p>Switch I and Switch II are two flexible stretches of KRAS. If two snapshots look alike overall, will these stretches also look alike?</p>
+      <p data-explain="first second">Switch I and Switch II are flexible stretches of KRAS. We compare their shapes to see what we might miss when we look at the protein as a whole.</p>
+      <p data-explain="lys">In a <a href="/research/three-inhibitors/">second study</a>, we ask how close three drugs come to the same spot on KRAS, an amino acid called Lys16.</p>
+      <div class="term-hint" hidden>Hover over or tap a dotted term for a definition and study details.</div>
     </div>
   </section>
   <section id="results" aria-labelledby="result-heading">
     <div class="lead">
       <h2 id="result-heading"><em>{{ changed }} of {{ total }}</em><br>snapshots had a different local match</h2>
-      <p>We sampled {{ n }} snapshots from each of {{ runs|length }} published simulations. We compared each snapshot with the other {{ n-1 }} from its run. First we found the closest match for the whole protein. Then we looked at each switch separately. In {{ changed }} cases, at least one switch picked a different snapshot.</p>
+      <p data-explain="match run">We sampled {{ n }} snapshots from each of {{ runs|length }} published simulations. We compared each snapshot with the other {{ n-1 }} from its run. First we found the closest match for the whole protein. Then we looked at each switch separately. In {{ changed }} cases, at least one switch picked a different snapshot.</p>
     </div>
     <figure hidden id="interactive">
       <figcaption>
@@ -202,7 +206,7 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
       </table>
     </div>
     <div class="prose">
-      <p>We tested {{ pairs }} pairs of segments elsewhere in KRAS. Each pair matched the lengths of the two switches. The switch count fell below the control median in {{ below }} of {{ runs|length }} runs and tied it in {{ equal }}.</p>
+      <p data-explain="control">We tested {{ pairs }} pairs of segments elsewhere in KRAS. Each pair matched the lengths of the two switches. The switch count fell below the control median in {{ below }} of {{ runs|length }} runs and tied it in {{ equal }}.</p>
       {% if below + equal == runs|length %}<p><strong>The switches never exceeded the control median.</strong> Even a small difference in shape can change which snapshot ranks first.</p>{% endif %}
       <p>How long does a local difference last? Our samples are widely spaced. Answering that question will take a closer look at consecutive frames.</p>
       <p><a href="/research/replicas/#controls-of-the-same-length">How the controls work →</a></p>
@@ -212,7 +216,7 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
     <div class="prose">
       <div class="sf-kicker">SimpleFold2 · Exploratory study</div>
       <h2 id="sf-heading">How much do the predictions vary?</h2>
-      <p>We asked SimpleFold2 to predict the shape of KRAS G12C bound to sotorasib five times. The two switches looked much more alike across predictions than across simulations.</p>
+      <p data-explain="prediction">We asked SimpleFold2 to predict the shape of KRAS G12C bound to sotorasib five times. The two switches looked much more alike across predictions than across simulations.</p>
       <a class="sf-link" href="/simplefold2/">Compare the five predictions →</a>
     </div>
     <figure class="sf-figure">
@@ -232,8 +236,8 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
     <div>
       <details>
         <summary>How we compared shapes</summary>
-        <p>We sampled {{ n }} frames from each of {{ runs|length }} simulations lasting 10 μs in <a href="https://doi.org/10.5281/zenodo.3711537">Tatu Pantsar’s dataset</a>. For every pair within a run, we aligned 165 alpha carbon positions, one for each residue from 2 to 166.</p>
-        <p>We measured the root-mean-square deviation of the aligned positions for the full set of 165 positions, Switch I (25–40) and Switch II (58–72). The smallest distance in each comparison determined the closest match. One or both switches could disagree with the whole chain, but we counted each snapshot only once.</p>
+        <p data-explain="alpha alignment">We sampled {{ n }} frames from each of {{ runs|length }} simulations lasting 10 μs in <a href="https://doi.org/10.5281/zenodo.3711537">Tatu Pantsar’s dataset</a>. For every pair within a run, we aligned 165 alpha carbon positions, one for each residue from 2 to 166.</p>
+        <p data-explain="rmsd">We measured the root-mean-square deviation of the aligned positions for the full set of 165 positions, Switch I (25–40) and Switch II (58–72). The smallest distance in each comparison determined the closest match. One or both switches could disagree with the whole chain, but we counted each snapshot only once.</p>
       </details>
       <details>
         <summary>What the comparison can tell us</summary>

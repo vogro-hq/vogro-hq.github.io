@@ -1,0 +1,20 @@
+button.study-term {
+  display:inline; margin:0; border:0; padding:0; background:none; border-radius:0;
+  color:inherit; font:inherit; letter-spacing:inherit; vertical-align:baseline; cursor:help;
+  text-decoration:underline dotted; text-decoration-thickness:1px; text-underline-offset:.18em;
+}
+button.study-term:is(:hover,:focus-visible,[aria-expanded=true]) {
+  color:inherit; text-decoration-style:solid;
+}
+.term-note {
+  position:fixed; z-index:100; width:min(340px,calc(100vw - 20px)); max-height:calc(100vh - 16px);
+  overflow:auto; padding:17px 19px; border:1px solid #b1bdcc; background:#fff;
+  box-shadow:0 4px 18px #101d321c; color:#101d32; font:16px/1.4 var(--sans);
+}
+.term-note strong {display:block; font-size:18px; letter-spacing:-.025em}
+.term-note p {margin:5px 0 0}
+.term-note p:last-child {
+  margin-top:12px; padding-top:11px; border-top:1px solid #d5dce4;
+  font-size:14px; line-height:1.5; color:#45556a;
+}
+.term-hint {font:14px/1.5 var(--sans); color:#536278; margin-top:12px}
