@@ -1,3 +1,4 @@
+import {comparison} from './comparison.js';
 import {molecule} from './molecule.js';
 import {dynamics} from './dynamics.js';
 import network from './springs.json';
@@ -27,7 +28,7 @@ function unpack(r){
   return r.frames;
 }
 function plot(){
-  if(preview)return;
+  if(preview||!run||!$('comparison').hidden)return;
   const max=Math.max(published||atomic?1:1.6, Math.ceil(Math.max(...run.rmsd.flat())*(published?1:5))/(published?1:5));
   const W=$('plot').clientWidth-33,x=i=>30+i*W/(frames.length-1),y=v=>92-v/max*81;
   const label=(x,y,s,anchor='start')=>'<text x="'+x+'" y="'+y+'" fill="#506079" font-size="11" text-anchor="'+anchor+'">'+s+'</text>';
@@ -81,7 +82,23 @@ function start(){
   }
   step();
 }
+let linked;
+function mode(compare){
+  document.querySelector('.experiment').hidden=compare;
+  document.querySelector('footer').hidden=compare;
+  $('comparison').hidden=!compare;
+  $('compare').setAttribute('aria-pressed',compare);
+}
+$('compare').onclick=()=>{
+  stop();closeSettings();resume=false;
+  if($('rotate').getAttribute('aria-pressed')==='true')$('rotate').click();
+  mode(true);
+  for(const id of ['atom','model','archive'])$(id).setAttribute('aria-pressed',false);
+  linked??=comparison();
+  linked.draw();
+};
 function select(isPublished,n=0,i=0,atom=false){
+  linked?.stop();mode(false);
   atomic=atom;
   stop();closeSettings();published=isPublished;$('simulate').hidden=published||atomic;
   $('atom').setAttribute('aria-pressed',atomic);
@@ -193,6 +210,7 @@ preference.addEventListener('change',()=>{if(reduced())stop()});
 const params=new URLSearchParams(location.search);
 const r=Number(params.get('run')),f=Number(params.get('snapshot'));
 if(Number.isInteger(r)&&r>=1&&r<=5&&Number.isInteger(f)&&f>=1&&f<=12)select(true,r-1,f-1);
+else if(!preview&&params.has('compare'))$('compare').click();
 else if(params.has('simulate')){select(false);$('simulate').click()}
 else {
   if(location.hash==='#methods')$('methods').open=true;

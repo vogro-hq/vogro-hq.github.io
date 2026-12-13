@@ -8,8 +8,8 @@ const sheets=[[2,9],[38,46],[49,57],[77,83],[111,116],[141,143]];
 const inside=(list,r)=>list.find(([a,b])=>r>=a&&r<=b);
 const $=id=>document.getElementById(id);
 
-function ribbon(group){
-  const n=164*9, sides=14, geometry=new T.BufferGeometry();
+export function ribbon(group,count=165){
+  const n=(count-1)*9, sides=14, geometry=new T.BufferGeometry();
   const vertices=new T.Float32BufferAttribute(new Float32Array(3*(n+1)*sides),3);
   const normals=vertices.clone();
   const colors=[],indices=[];
@@ -42,9 +42,9 @@ function ribbon(group){
       last=focus;
     }
     // Smooth the zigzag of beta strands. Fit the ribbon frame from local trace geometry.
-    const ca=i=>p[Math.max(0,Math.min(164,i))];
+    const ca=i=>p[Math.max(0,Math.min(count-1,i))];
     let centers=[],axes=[],widths=[],thickness=[];
-    for(let i=0;i<165;i++){
+    for(let i=0;i<count;i++){
       const r=i+2,h=inside(helices,r),s=inside(sheets,r);
       let center=p[i].clone(),w=.365,t=.365,axis;
       if(h){
@@ -69,7 +69,7 @@ function ribbon(group){
     const points=new T.CatmullRomCurve3(centers).getPoints(n);
     let prev;
     for(let i=0;i<=n;i++){
-      const a=Math.min(163,Math.floor(i/9)),u=i/9-a,b=a+1;
+      const a=Math.min(count-2,Math.floor(i/9)),u=i/9-a,b=a+1;
       const tangent=sub(points[Math.min(i+1,n)],points[Math.max(i-1,0)]).normalize();
       const wide=axes[a].clone().lerp(axes[b],u).projectOnPlane(tangent);
       if(wide.length()<.05)wide.copy(prev||new V(1,0,0)).projectOnPlane(tangent);

@@ -159,6 +159,7 @@ main{width:91%}header{padding:15px 0 12px}.logo{font-size:24px;letter-spacing:-1
  .preview #viewport:hover .view-tools,.preview .view-tools:focus-within{opacity:1}
 }
 @media(prefers-reduced-motion:reduce){.preview .view-tools{transition:none}}
+/*COMPARISON_CSS*/
 </style>
 <script>if(self!==top && (location.hash==='#preview'||new URLSearchParams(location.search).has('preview')))document.documentElement.className='preview'</script>
 </head>
@@ -166,7 +167,36 @@ main{width:91%}header{padding:15px 0 12px}.logo{font-size:24px;letter-spacing:-1
 <main>
 <header><a class="logo" href="https://vogrolabs.com/"><img width="32" height="32" alt="" src="/*ICON*/">VoGro Labs</a><nav><a href="#methods" id="read">Methods</a><a href="https://vogrolabs.com/research/replicas/">Study ↗</a></nav></header>
 <div class="bar"><h1>KRAS in motion</h1>
-<div class="modes"><button id="atom" aria-pressed="true">All-atom</button><button id="model" aria-pressed="false">Spring model</button><button id="archive" aria-pressed="false">Published runs</button></div></div>
+<div class="modes"><button id="atom" aria-pressed="true">All-atom</button><button id="model" aria-pressed="false">Spring model</button><button id="archive" aria-pressed="false">Published runs</button><button id="compare" aria-pressed="false">Compare drugs</button></div></div>
+<section id="comparison" hidden aria-label="Compare three KRAS G12C inhibitors">
+<div class="cmp-view">
+  <div class="cmp-tools">
+    <div class="cmp-focus" role="group" aria-label="Focus all structures">
+      <button aria-pressed="true">Whole KRAS</button><button aria-pressed="false">Pocket</button><button aria-pressed="false">Switch I</button><button aria-pressed="false">Switch II</button>
+    </div>
+    <div class="cmp-key"><span>Inhibitor</span><span>Lys16</span></div>
+    <div class="cmp-camera"><button id="cmp-minus" aria-label="Zoom out">−</button><button id="cmp-plus" aria-label="Zoom in">+</button><button id="cmp-reset">Reset</button></div>
+  </div>
+  <div id="cmp-tabs" role="group" aria-label="Choose a molecule to display"></div>
+  <div id="cmp-panes"></div>
+  <p id="cmp-error" hidden>3D viewing needs WebGL 2. The distances and playback are still available.</p>
+  <div class="cmp-player">
+    <button id="cmp-play" aria-label="Play snapshots" aria-pressed="false"></button>
+    <input type="range" id="cmp-slider" aria-label="Comparison snapshot" min="1" max="12" value="1">
+    <output id="cmp-index" for="cmp-slider"></output>
+    <label>Runs <select id="cmp-run" aria-label="Runs in sotorasib, divarasib and olomorasib order"></select></label>
+  </div>
+</div>
+<p class="cmp-tip">Drag to rotate all three views. The slider links snapshots by order, so recorded times can differ. Colored shapes are approximate.</p>
+<div class="cmp-summary">
+  <div><h2>How close does each drug come to Lys16?</h2>
+    <p>We measured the shortest distance between a heavy atom of lysine 16 and one of the inhibitor in each of 60 snapshots per drug. The two studies used different simulation protocols. Distance alone cannot tell us how tightly a drug binds or how well it works.</p>
+    <p><a href="https://github.com/harshilshahxyz/kras-g12c-dynamics/tree/main/docs/three-inhibitors">Read the study ↗</a> · <button id="cmp-download">Download 180 distances ↓</button></p>
+  </div>
+  <table><thead><tr><th>Inhibitor</th><th>Within <select id="cmp-cutoff" aria-label="Distance cutoff"><option value="4">4 Å</option><option value="4.5">4.5 Å</option><option value="5">5 Å</option></select></th></tr></thead><tbody id="cmp-counts"></tbody></table>
+</div>
+<p class="cmp-source">Smoothed ribbons and approximate shapes derived from simulations by <a href="https://doi.org/10.5281/zenodo.3711537">Tatu Pantsar</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and Renne Leini &amp; Tatu Pantsar (<a href="https://doi.org/10.5281/zenodo.8332412">divarasib</a>, <a href="https://doi.org/10.5281/zenodo.8332200">olomorasib</a>). <a id="cmp-read" href="#methods">Viewer methods</a></p>
+</section>
 <div class="experiment">
 <section class="stage" aria-label="KRAS G12C bound to sotorasib">
 <div class="tools">
@@ -203,6 +233,9 @@ main{width:91%}header{padding:15px 0 12px}.logo{font-size:24px;letter-spacing:-1
 <footer><span><a href="/research/?topic=motion#contribute">Share an idea or experiment →</a> · <a href="https://doi.org/10.5281/zenodo.25131667">Simulation kit v1.1.0 ↗</a> · Source structures by <a href="https://doi.org/10.5281/zenodo.3711537">Tatu Pantsar</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><div class="flex" style="gap:18px"><button id="coords">Coordinates ↓</button><button id="download">Measurements ↓</button></div></footer>
 <details id="methods"><summary>How the simulations and comparisons work</summary>
 <p>Choose a switch or sotorasib to center it. Drag to rotate, use + and − to zoom, or reset to see the whole structure. The translucent outline is an approximate envelope of the Cα trace, recalculated at each frame. It does not measure the pocket or solvent accessibility. Toggle it with the globe button.</p>
+<h3>Three-drug comparison</h3>
+<p>Each panel shows a separate simulation. We grouped Full runs 1–5 with runs A–E of the two newer drugs for browsing. Matching indices do not imply paired experiments. We used 12 samples per run within the first 5 μs, choosing block starts nearest successive 390 ns targets. The Published runs tab uses a different sampling schedule.</p>
+<p>We aligned residues 2–165 to one reference using the 133 Cα sites outside Switch I (25–40) and Switch II (58–72). Ribbons follow a smoothed curve. Yellow and pink shapes show approximate inhibitor and Lys16 locations on a 1 Å grid. They can overlap. We calculated the distances using original heavy atoms before smoothing. Lys16 stood out in an exploratory screen of multiple residues. The cutoffs are descriptive.</p>
 <h3>All-atom pilot · VoGro Labs</h3>
 <p><a href="https://doi.org/10.5281/zenodo.25131667">Download the full trajectory, model files and code on Zenodo ↗</a></p>
 <p>We rebuilt the first published Run 1 snapshot with 166 protein residues, covalently attached sotorasib, GDP, one magnesium ion, 37 potassium ions, 29 chloride ions and 10,255 explicit waters. OpenMM calculated the motion of 33,573 atoms. The viewer preloads 101 frames, one every 0.1 ps. It shows the ribbon, drug, GDP, Mg²⁺ and four nearby water oxygens. Turn on protein sticks to see the other protein heavy atoms. The coordinate download includes these 1,400 displayed sites.</p>
@@ -216,7 +249,7 @@ main{width:91%}header{padding:15px 0 12px}.logo{font-size:24px;letter-spacing:-1
 <p>This coarse-grained model omits water, GDP, ions and most protein atoms. Its clock has no calibrated relation to molecular rates. These runs cannot establish binding strength, drug efficacy or how often KRAS changes state. See the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6274762/">elastic network overview</a>.</p>
 <h3>Published runs · Tatu Pantsar</h3>
 <p>Each of five published all-atom simulations contributes 12 widely spaced snapshots. Playback steps directly between samples. For each snapshot we fit each of the other 11 in that run to it using 165 alpha carbons, then found the smallest RMSD for each region. The three winners can differ. This happened for 47 of 60 snapshots, and never more often per run than the median for 5,950 pairs of similarly sized comparison segments.</p>
-<p>We selected, centered and aligned coordinates from <a href="https://doi.org/10.5281/zenodo.3711537">Pantsar’s v1.0.2 dataset</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The ribbon is a smooth drawing through the protein trace with fixed helix and sheet regions based on <a href="https://www.rcsb.org/structure/6OIM">C. Mohr’s PDB 6OIM</a>. Orange marks sotorasib. See <a href="https://github.com/harshilshahxyz/kras-g12c-dynamics/tree/v1.0.0/docs/replicas">Harshil Shah’s v1.0.0 analysis</a> for the original comparison.</p>
+<p>We selected, centered and aligned coordinates from <a href="https://doi.org/10.5281/zenodo.3711537">Pantsar’s v1.0.2 dataset</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The ribbon is a smooth drawing through the protein trace with fixed helix and sheet regions based on <a href="https://www.rcsb.org/structure/6OIM">C. Mohr’s PDB 6OIM</a>. Yellow marks sotorasib carbon atoms. See <a href="https://github.com/harshilshahxyz/kras-g12c-dynamics/tree/v1.0.0/docs/replicas">Harshil Shah’s v1.0.0 analysis</a> for the original comparison.</p>
 </details>
 </main>
 <!-- /*THREE*/ -->

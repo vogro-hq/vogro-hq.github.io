@@ -41,6 +41,7 @@ h1{font:700 clamp(38px,5.4vw,64px)/1.06 var(--sans);letter-spacing:-.048em;margi
 .intro{font:400 clamp(17px,1.7vw,20px)/1.45 var(--sans);max-width:22em;letter-spacing:-.012em;color:#e6edf7}
 .actions{gap:12px;margin-top:20px;font-size:clamp(14px,1.33vw,16px);font-weight:500}
 .actions a{display:flex;align-items:center;justify-content:center;padding:0 clamp(12px,1.7vw,21px);min-height:48px;border:1px solid #91a3bf}
+.compare-link{display:inline-block;margin-top:17px;color:#e0e8ff;font-size:15px;text-underline-offset:4px}
 .actions .primary{background:white;color:var(--ink);font-weight:700;border-color:white}
 .actions .primary:hover{background:#e0e8ff;border-color:#e0e8ff}
 .actions a:hover{background:#425875;color:white;border-color:#9db4d6}
@@ -122,9 +123,10 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
       <a class="primary" href="explore.html">Open the 3D simulator</a>
       <a href="#results">Explore results</a>
     </div>
+    <a class="compare-link" href="explore.html?compare=1">Compare sotorasib, divarasib and olomorasib →</a>
   </div>
   <figure class="preview">
-    <iframe title="Interactive replay of KRAS G12C and sotorasib from the 10 ps all-atom pilot" src="explore.html?preview=1&amp;v=4" loading="eager"></iframe>
+    <iframe title="Interactive replay of KRAS G12C and sotorasib from the 10 ps all-atom pilot" src="explore.html?preview=1&amp;v=5" loading="eager"></iframe>
     <figcaption class="readout"><span><strong>Figure 1.</strong> <span id="focus-caption" aria-live="polite">Switch I, residues 25–40, in cobalt blue.</span></span><span><a href="https://doi.org/10.5281/zenodo.25131667">VoGro Labs</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption>
     <div id="static-view" hidden>
       <img src="binding-site.png" loading="lazy" width="460" height="460" style="display:block;width:100%;height:auto" alt="Crystal structure of KRAS G12C with sotorasib">

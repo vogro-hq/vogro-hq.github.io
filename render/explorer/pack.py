@@ -32,4 +32,4 @@ subprocess.run(["npm","exec","--","esbuild","app.js","--bundle","--minify","--ou
 license = Path("node_modules/three/LICENSE").read_text()
 code = Path("app.min.js").read_text().replace("</script","<\\/script")
 icon = "data:image/svg+xml;base64," + base64.b64encode(Path("../../favicon.svg").read_bytes()).decode()
-Path("../../explore.html").write_text(Path("page.html").read_text().replace("/*ICON*/",icon).replace("/*THREE*/",license).replace("/*APP*/",code))
+Path("../../explore.html").write_text(Path("page.html").read_text().replace("/*COMPARISON_CSS*/",Path("comparison.css").read_text()).replace("/*ICON*/",icon).replace("/*THREE*/",license).replace("/*APP*/",code))

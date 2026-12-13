@@ -6,6 +6,16 @@ The default view automatically replays the [all-atom pilot](atomistic/README.md)
 
 Choose Switch I (25–40), Switch II (58–72) or sotorasib to center and magnify the region. Drag or use the arrow keys to rotate, use + or − to zoom, and reset to return to the whole protein. The globe toggles the translucent outline. Each frame uses the same 165 Cα sites to draw an approximate envelope from a Gaussian density field. This visual aid cannot measure solvent accessibility or pocket volume.
 
+## Compare drugs
+
+Open the [comparison](https://vogrolabs.com/explore.html?compare=1) or select **Compare drugs**. All three panels share orientation, zoom and sample index. On a small screen choose a drug to view it while retaining all three distance readouts. Rows 1/A/A through 5/E/E group independent simulations by position in the source lists. Sample times can differ. Only the original sotorasib viewer offers the pilot and spring simulation.
+
+The [three-inhibitor study](https://github.com/harshilshahxyz/kras-g12c-dynamics/tree/06eacee6d020c73e78aa443bff4a43047e953105/studies/three-inhibitors) specifies the inputs, selection and calculations. To regenerate `comparison.json`, follow its collection instructions and use that study’s Python dependencies. Run `python compare.py /path/to/kras-g12c-dynamics` here, optionally adding a second path to a cache containing `runs/`. Then run `python pack.py` in the viewer environment. The committed comparison file suffices to repack the viewer.
+
+The generator verifies file hashes, recorded times and all 180 minimum heavy-atom distances before saving display data. It aligns 133 non-switch Cα positions to the first original published sotorasib sample. The rendered ribbon uses a reduced cubic spline through residues 2–165. Inhibitor and Lys16 shapes use smoothed 1 Å voxels within 1.65 Å of a heavy atom. These approximate shapes cannot be used to measure atom distances. The CSV preserves the original analysis values. We omit source trajectories, raw coordinates and topologies from this comparison.
+
+Source simulations by [Tatu Pantsar](https://doi.org/10.5281/zenodo.3711537) (sotorasib, CC BY 4.0) and Renne Leini and Tatu Pantsar ([divarasib](https://doi.org/10.5281/zenodo.8332412), [olomorasib](https://doi.org/10.5281/zenodo.8332200)). See the [source inventory](https://github.com/harshilshahxyz/kras-g12c-dynamics/blob/main/data/README.md) for reuse information. The Zenodo simulation kit below predates this comparison.
+
 ## Citation and reuse
 
 Shah, H. (2026). *KRAS in motion – All-atom and elastic-network simulations of sotorasib-bound KRAS G12C* (1.1.0) [Software]. Zenodo. [10.5281/zenodo.25131667](https://doi.org/10.5281/zenodo.25131667)
