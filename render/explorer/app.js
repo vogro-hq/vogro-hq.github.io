@@ -9,8 +9,6 @@ const $=id=>document.getElementById(id);
 const preview=document.documentElement.classList.contains('preview');
 if(preview){
   document.querySelector('.player').append($('time'));
-  document.querySelector('.tools span').textContent='Viewer · All-atom pilot';
-  $('reset').textContent='Reset';
   $('time').setAttribute('aria-live','off');
 }
 const render=molecule(pilot.bonds.filter(([a,b])=>b<208),pilot);
@@ -57,7 +55,7 @@ function show(i){
   index=i;
   $('slider').value=i;
   $('slider').style.setProperty('--t',100*i/(frames.length-1)+'%');
-  $('time').textContent=published?run.times[i].toFixed(2)+' μs':run.times[i]+' ps';
+  $('time').textContent=published?run.times[i].toFixed(2)+' μs':(atomic?run.times[i].toFixed(1):run.times[i])+' ps';
   $('slider').setAttribute('aria-valuetext',$('time').textContent);
   $('meta').textContent=atomic?'OpenMM · 300 K target · Frame '+(i+1)+' of 101 · 0.1 ps between views':published?'Run '+(number+1)+' · Snapshot '+(i+1)+' of 12 · T. Pantsar, 2020':
     run.live?'Browser · '+run.kelvin+' K · Seed '+run.seed+' · 0.5 ps between views':
@@ -93,6 +91,7 @@ function select(isPublished,n=0,i=0,atom=false){
   $('model').setAttribute('aria-pressed',!published&&!atomic);
   $('archive').setAttribute('aria-pressed',published);
   $('heading').textContent=atomic?'All-atom pilot':published?'Published run':run.live?'Your run':'Model run';
+  $('viewer-title').textContent=atomic?'Viewer · All-atom pilot':published?'Published run '+(n+1):run.live?'Your spring model':'Spring model '+(n+1);
   $('runs').replaceChildren(...runs.map((r,k)=>{
     const b=document.createElement('button');b.textContent=r.live?'★':k+1;
     b.setAttribute('aria-label',r.live?'Your custom run':'Run '+(k+1));b.setAttribute('aria-pressed',n===k);

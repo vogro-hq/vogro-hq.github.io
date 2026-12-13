@@ -4,6 +4,8 @@ Open `explore.html` at the site root in a WebGL 2 browser. It contains the model
 
 The default view automatically replays the [all-atom pilot](atomistic/README.md) unless reduced motion is enabled. [Download v1.1.0 with all four trajectories](https://doi.org/10.5281/zenodo.25131667). The instructions below cover the original elastic network and the published samples. To rebuild the current viewer, keep the committed pilot.json beside data.json.
 
+Choose Switch I (25–40), Switch II (58–72) or sotorasib to center and magnify the region. Drag or use the arrow keys to rotate, use + or − to zoom, and reset to return to the whole protein. The globe toggles the translucent outline. Each frame uses the same 165 Cα sites to draw an approximate envelope from a Gaussian density field. This visual aid cannot measure solvent accessibility or pocket volume.
+
 ## Citation and reuse
 
 Shah, H. (2026). *KRAS in motion – All-atom and elastic-network simulations of sotorasib-bound KRAS G12C* (1.1.0) [Software]. Zenodo. [10.5281/zenodo.25131667](https://doi.org/10.5281/zenodo.25131667)

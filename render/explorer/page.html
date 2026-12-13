@@ -13,7 +13,7 @@ body{margin:0;background:white;color:var(--ink);font:16px/1.45 "Helvetica Neue",
 main{width:90%;max-width:1210px;margin:auto}
 p,h1,h2,h3{margin:0}
 a{color:inherit;text-underline-offset:3px}
-button,select{font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0}
+button,select{border-radius:0;font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0}
 button:hover,a:hover{color:var(--blue)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 header,.bar,nav,.flex,.tools,.runbar,.player,footer,.metrics,.controls,.legend{display:flex;align-items:center}
@@ -32,16 +32,11 @@ h1{font-size:clamp(48px,5.8vw,80px);letter-spacing:-.071em;line-height:1.06}
 #viewport{height:clamp(410px,39vw,560px);position:relative;overflow:hidden}
 canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
-#pins{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;font-weight:600;font-size:14px}
-.tools{font-size:13px;color:var(--grey);padding:7px 0 9px;gap:6px}
-.controls{gap:8px}
-.controls button{height:34px;min-width:34px;border:1px solid var(--line);border-radius:50%;font-size:20px;line-height:1}
-.controls button:last-child{border-radius:30px;padding:0 15px;font-size:13px}
 .panel{padding:8px 0;min-width:0}
 .runbar{margin-bottom:14px}
 h2{font-size:22px;letter-spacing:-.045em}
 #runs{display:flex;gap:6px}
-#runs button{border:1px solid var(--line);width:34px;height:34px;border-radius:50%;font-variant-numeric:tabular-nums;font-size:15px}
+#runs button{border:1px solid var(--line);width:34px;height:34px;font-variant-numeric:tabular-nums;font-size:15px}
 #runs [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
 #desc{font:22px/1.22 var(--serif);letter-spacing:-.018em;min-height:2.5em;text-wrap:pretty}
 .meta,.note,footer{font-size:13px;color:var(--grey)}
@@ -50,7 +45,7 @@ h2{font-size:22px;letter-spacing:-.045em}
 #time{font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums;font-size:16px}
 #plot{width:100%;height:112px;display:block;margin:12px 0 0;cursor:crosshair}
 .player{gap:13px;margin:6px 0 15px}
-#play{width:42px;height:42px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:white;flex-shrink:0}
+#play{width:42px;height:42px;background:var(--blue);display:grid;place-items:center;color:white;flex-shrink:0}
 #play:hover{background:#1634b5}
 #play::before{content:"";border-left:12px solid;border-block:8px solid transparent;margin-left:3px}
 #play.on::before{width:5px;height:15px;border:0;border-inline:4px solid;margin:0}
@@ -73,18 +68,18 @@ details p{margin:12px 0}
 details h3{margin:22px 0 8px;font-size:19px;letter-spacing:-.02em}
 #error{position:absolute;top:38%;left:15%;width:70%;background:white}
 @media(max-width:940px){
-.experiment{grid-template-columns:52% 46%}#desc{font-size:20px}.modes{gap:16px;font-size:14px}#pins{font-size:12px}
+.experiment{grid-template-columns:52% 46%}#desc{font-size:20px}.modes{gap:16px;font-size:14px}
 }
 @media(max-width:760px){
 main{width:91%}header{padding:15px 0 12px}.logo{font-size:24px;letter-spacing:-1.3px}nav{gap:15px;font-size:13px}.bar{display:block;margin:21px 0 4px}h1{font-size:clamp(44px,11vw,62px)}.modes{margin-top:10px;gap:22px;font-size:15px}
-.experiment{display:block}.panel{border-top:1px solid var(--line);padding-top:17px}#viewport{height:clamp(295px,88vw,445px)}.tools{font-size:12px;padding-top:0}.controls{gap:5px}.controls button:last-child{padding:0 10px}.runbar{margin-bottom:9px}.meta{margin-bottom:12px}.note{font-size:13px}.metrics{padding-top:10px}.legend{font-size:14px}.legend span{font-size:12px}
+.experiment{display:block}.panel{border-top:1px solid var(--line);padding-top:17px}#viewport{height:clamp(295px,88vw,445px)}.runbar{margin-bottom:9px}.meta{margin-bottom:12px}.note{font-size:13px}.metrics{padding-top:10px}.legend{font-size:14px}.legend span{font-size:12px}
 }
-#simulate,#generate{background:var(--blue);color:white;font-weight:500;font-size:14px;padding:7px 15px;border-radius:30px}
+#simulate,#generate{background:var(--blue);color:white;font-weight:500;font-size:14px;padding:7px 15px;}
 #simulate:hover,#generate:hover{background:#1430a5}
 #simulate{margin-left:10px}
 #settings{background:#f1f5fb;padding:16px;margin:8px 0 18px;font-size:14px}
 #settings .flex{gap:12px;flex-wrap:wrap;margin:9px 0}
-#settings input,#settings select{width:100px;color:var(--ink);background:white;font:inherit;padding:6px;border:1px solid var(--line);border-radius:4px}
+#settings input,#settings select{width:100px;color:var(--ink);background:white;font:inherit;padding:6px;border:1px solid var(--line);}
 #settings label{display:grid;gap:3px}
 #generate:disabled{opacity:.6}
 @media(max-width:950px){#simulate{margin-left:4px;padding:7px 10px}#runs{gap:4px}#runs button{width:30px;height:30px}h2{font-size:18px}}
@@ -94,36 +89,76 @@ main{width:91%}header{padding:15px 0 12px}.logo{font-size:24px;letter-spacing:-1
 #key label{cursor:pointer}#detail{accent-color:var(--blue);vertical-align:middle}
 @media(max-width:960px){.modes{gap:11px;font-size:14px}.modes button{white-space:nowrap}#key{font-size:12px;gap:4px 10px}}
 @media(max-width:760px){.modes{justify-content:space-between;font-size:clamp(12px,3.5vw,16px);gap:4px}#key{margin-bottom:7px}}
-/* The front page embeds the same trajectory and controls as the offline viewer. */
-:root:not(.preview) #rotate,:root:not(.preview) #zoom{display:none}
-.preview body{--line:#52657f;--blue:#a8beff;--ink:#fff;--grey:#ced9e9;background:#30435e}
-.preview main{width:100%}
-.preview header,.preview .bar,.preview footer,.preview details,.preview #key,.preview #plot,.preview .panel>:not(.player),.preview #pins,.preview #speed,.preview #minus,.preview #plus{display:none}
-.preview .experiment{display:block;margin:0}
-.preview .stage{display:flex;flex-direction:column-reverse}
-.preview .tools{padding:0 14px;height:49px;border-bottom:1px solid var(--line);font:12px/1.25 "SFMono-Regular",Menlo,Consolas,monospace;gap:4px}
-.preview .controls{gap:6px}
-.preview .controls button{border-color:#7388a4;display:block;font:inherit;min-width:0;height:32px;border-radius:0;padding:0 10px;color:#e8eef8}
-.preview .controls button:hover,.preview .controls button[aria-pressed=true]{background:#435a79;color:#fff;border-color:#a6b6cc}
-.preview #viewport{height:calc(100dvh - 98px)}
-.preview .panel{padding:0;border:0}
-.preview .player{padding:0 14px 0 6px;margin:0;gap:12px;border-top:1px solid var(--line);height:49px}
-.preview #play{width:38px;height:38px;background:transparent}
-.preview #play:hover{color:var(--blue)}
-.preview #play::before{border-left-width:10px;border-block-width:6px}
-.preview #play.on::before{border-inline-width:3px;height:12px;border-block-width:0}
-.preview #slider{--line:#7086a3;background-size:100% 2px}
-.preview #slider::-webkit-slider-thumb{width:12px;height:12px}
-.preview #time{font:500 13px/1.3 "SFMono-Regular",Menlo,Consolas,monospace;min-width:4.3em;text-align:right;color:white}
-.preview #error{top:20%;font-size:14px;padding:12px;background:#30435e}
-.preview :focus-visible{outline-offset:-2px}
-@media(max-width:435px){
- .preview .tools{font-size:11px;padding:0 9px}
- .preview .controls{gap:4px}
- .preview .controls button{padding:0 7px}
+/* The figure and the simulator share their molecular viewport. */
+.stage{
+ --accent:#b7c4ff;--border:#424f64;--panel:#1e293b;
+ display:flex;flex-direction:column;overflow:hidden;
+ color:#e5ecfa;background:#101b2b;border:1px solid var(--border);
+ container-type:inline-size;
 }
-@media(max-width:365px){.preview .tools{font-size:10px}.preview .controls button{padding:0 5px}}
-@media(max-width:400px){.logo{font-size:21px}nav{gap:10px;font-size:12px}}
+#viewport{order:2;background:radial-gradient(ellipse at 50% 46%,#202e41 0%,#111b28 60%,#08111c 100%)}
+.tools{order:1;gap:10px;min-height:54px;padding:9px 13px;background:var(--panel);color:#d4dff5;
+ border-bottom:1px solid var(--border);font:12px/1.3 "SFMono-Regular",Menlo,monospace}
+.tools .region{display:flex;align-items:center;gap:8px;white-space:nowrap}
+#selection{background:#101b2b;color:#bbc9ff;padding:3px 8px}
+.controls{gap:5px}
+.stage button{color:#cbd5e6;background:#111b2b;border:1px solid #49566b;
+ display:grid;place-items:center;height:32px;min-width:32px;
+ padding:0 10px;font:500 13px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;white-space:nowrap}
+.stage button:hover{background:#31425b;color:white}
+.stage button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#0b2568}
+.stage #reset,.stage .view-tools button{padding:0;min-width:32px}
+.stage button svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.view-tools{position:absolute;right:10px;bottom:10px;display:flex;gap:4px}
+.stage .view-tools button{border-color:#455670;background:#0e1929dd;font-size:18px}
+.stage .view-tools button[aria-pressed=true]{color:#b7c4ff;background:#283859}
+.stage .view-tools button:hover{background:#3c4c69;color:white}
+.stage :focus-visible,.preview .player :focus-visible{outline-color:#bfccff}
+#key{order:3;background:#172335;border-top:1px solid var(--border);padding:10px;gap:7px 15px;color:#e2eaf8}
+#key label{display:flex;align-items:center;gap:5px}
+#key input{margin:0}
+#key span::before{content:"";display:inline-block;width:8px;height:8px;background:var(--swatch);margin-right:5px;border-radius:50%}
+#error{color:#eef3ff;background:#18273b;padding:18px;top:25%}
+@container (max-width:655px){
+ .tools{padding:9px 10px;gap:5px}
+ .tools .region{gap:5px;font-size:10.5px}
+ #selection{padding:3px 6px}
+ .controls{gap:4px}
+ .controls button{padding-inline:7px;font-size:12px}
+}
+@container (max-width:528px){
+ .tools .region{display:grid;gap:2px;font-size:11px;justify-items:start}
+}
+@container (max-width:476px){
+ .tools{flex-direction:column;align-items:stretch;padding:10px 12px;gap:9px}
+ .tools .region{display:flex;justify-content:space-between;gap:4px}
+ .controls{display:grid;grid-template-columns:1fr 1fr 1.23fr 34px;gap:5px}
+ .controls button{height:34px;padding:0 3px}
+}
+@container (max-width:305px){
+ .tools{padding-inline:7px}
+ .tools .region{font-size:10px}
+ .controls button{font-size:11px}
+}
+.preview body{--line:#424f64;--ink:#fff;--grey:#ced9e9;background:#152032}
+.preview main{width:100%}
+.preview header,.preview .bar,.preview footer,.preview details,.preview #key,.preview #plot,.preview .panel>:not(.player),.preview #speed{display:none}
+.preview .experiment{display:flex;flex-direction:column;align-items:stretch;margin:0;height:100dvh}
+.preview .stage{flex:1;min-height:0;border:0;}
+.preview #viewport{height:auto;min-height:0;flex:1}
+.preview .panel{padding:0;border:0}
+.preview .player{padding:0 14px;margin:0;gap:15px;border-top:1px solid var(--line);height:53px}
+.preview #play{width:32px;height:32px;background:#b7c4ff;color:#102e73}
+.preview #play:hover{background:#d9e1ff}
+.preview #play::before{border-left-width:9px;border-block-width:6px}
+.preview #play.on::before{border-inline-width:3px;height:12px;border-block-width:0}
+.preview #slider{--blue:#b5c5ff;--line:#637591;background-size:100% 4px}
+.preview #time{font:12px/1.2 "SFMono-Regular",Menlo,monospace;min-width:4.2em;text-align:right;color:#e0eaff}
+@media(hover:hover) and (pointer:fine){
+ .preview .view-tools{opacity:0;transition:opacity .15s}
+ .preview #viewport:hover .view-tools,.preview .view-tools:focus-within{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.preview .view-tools{transition:none}}
 </style>
 <script>if(self!==top && (location.hash==='#preview'||new URLSearchParams(location.search).has('preview')))document.documentElement.className='preview'</script>
 </head>
@@ -134,10 +169,21 @@ main{width:91%}header{padding:15px 0 12px}.logo{font-size:24px;letter-spacing:-1
 <div class="modes"><button id="atom" aria-pressed="true">All-atom</button><button id="model" aria-pressed="false">Spring model</button><button id="archive" aria-pressed="false">Published runs</button></div></div>
 <div class="experiment">
 <section class="stage" aria-label="KRAS G12C bound to sotorasib">
+<div class="tools">
+<div class="region"><span id="viewer-title">Viewer · All-atom pilot</span><span id="selection" aria-live="polite">Switch I (25–40)</span></div>
+<div class="controls" role="group" aria-label="Focus on a region">
+<button data-region="0" aria-pressed="true">Switch I</button>
+<button data-region="1" aria-pressed="false">Switch II</button>
+<button data-region="2" aria-pressed="false">Sotorasib</button>
+<button id="reset" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M9 7a8 8 0 1 1-4 6M9 3 5 7l4 4"/></svg></button>
+</div></div>
 <div id="viewport"><canvas tabindex="0" aria-label="Rotatable KRAS G12C. Drag or use arrow keys to rotate. Use plus or minus to zoom."></canvas>
-<svg id="pins" aria-hidden="true"></svg><p id="error" hidden>WebGL 2 is unavailable. Open this page in a browser with hardware acceleration to see the molecule. You can still explore the measurements.</p></div>
-<div id="key"><span style="color:#7540b7">● GDP</span><span style="color:#267322">● Mg²⁺</span><span style="color:#ac3d48">● Water oxygens</span><label><input type="checkbox" id="detail"> Protein sticks</label></div>
-<div class="tools"><span>Drag to rotate · Scroll to zoom</span><div class="controls"><button id="rotate" aria-pressed="false" title="Toggle automatic rotation">Rotate</button><button id="zoom" title="Cycle zoom levels">Zoom</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset view</button></div></div>
+<div class="view-tools">
+<button id="shell" title="Toggle the approximate backbone envelope" aria-label="Backbone envelope" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.5" ry="9"/><path d="M3 12h18"/></svg></button>
+<button id="rotate" title="Toggle automatic rotation" aria-label="Automatic rotation" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 7C1 8 1 16 10 17m4 0c9-1 9-9 0-10l-3 0m3-3-3 3 3 3"/></svg></button>
+<button id="minus" title="Zoom out" aria-label="Zoom out">−</button><button id="plus" title="Zoom in" aria-label="Zoom in">+</button>
+</div><p id="error" hidden>WebGL 2 is unavailable. Open this page in a browser with hardware acceleration to see the molecule. You can still explore the measurements.</p></div>
+<div id="key"><span style="--swatch:#c89cff">GDP</span><span style="--swatch:#8cd874">Mg²⁺</span><span style="--swatch:#ff7878">Water oxygens</span><label><input type="checkbox" id="detail"> Protein sticks</label></div>
 </section>
 <section class="panel" aria-label="Trajectory controls">
 <div class="runbar"><h2 id="heading"></h2><div class="flex"><div id="runs"></div><button id="replay">↻ Replay</button><button id="simulate" aria-expanded="false">+ Simulate</button></div></div>
@@ -156,6 +202,7 @@ main{width:91%}header{padding:15px 0 12px}.logo{font-size:24px;letter-spacing:-1
 </div>
 <footer><span><a href="/research/?topic=motion#contribute">Share an idea or experiment →</a> · <a href="https://doi.org/10.5281/zenodo.25131667">Simulation kit v1.1.0 ↗</a> · Source structures by <a href="https://doi.org/10.5281/zenodo.3711537">Tatu Pantsar</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><div class="flex" style="gap:18px"><button id="coords">Coordinates ↓</button><button id="download">Measurements ↓</button></div></footer>
 <details id="methods"><summary>How the simulations and comparisons work</summary>
+<p>Choose a switch or sotorasib to center it. Drag to rotate, use + and − to zoom, or reset to see the whole structure. The translucent outline is an approximate envelope of the Cα trace, recalculated at each frame. It does not measure the pocket or solvent accessibility. Toggle it with the globe button.</p>
 <h3>All-atom pilot · VoGro Labs</h3>
 <p><a href="https://doi.org/10.5281/zenodo.25131667">Download the full trajectory, model files and code on Zenodo ↗</a></p>
 <p>We rebuilt the first published Run 1 snapshot with 166 protein residues, covalently attached sotorasib, GDP, one magnesium ion, 37 potassium ions, 29 chloride ions and 10,255 explicit waters. OpenMM calculated the motion of 33,573 atoms. The viewer preloads 101 frames, one every 0.1 ps. It shows the ribbon, drug, GDP, Mg²⁺ and four nearby water oxygens. Turn on protein sticks to see the other protein heavy atoms. The coordinate download includes these 1,400 displayed sites.</p>
