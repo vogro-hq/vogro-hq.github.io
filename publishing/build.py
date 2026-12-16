@@ -20,6 +20,7 @@ from markdown_it import MarkdownIt
 from markupsafe import Markup
 
 from render.matches import summarize, write_data
+from publishing.reopenings import publish_reopenings
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/harshilshahxyz/kras-g12c-dynamics"
@@ -352,6 +353,7 @@ def build(source, output):
     for file in HOME_ASSETS:
         shutil.copyfile(ROOT / file, output / file)
     publish_explorer(output)
+    publish_reopenings(output, ENGINE)
     for asset in ("header.css", "library.css", "tables.js", "contribute.js", "terms.css", "terms.js"):
         shutil.copyfile(ROOT / "publishing" / asset, output / asset)
     routes = {}

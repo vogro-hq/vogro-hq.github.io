@@ -25,12 +25,13 @@
   {% include "publishing/projects.html" %}
   <section class="index" aria-label="Research and methods">
     <div class="section-head"><h2>Reports &amp; methods</h2><a href="/research/tables/">All data tables →</a></div>
+    <a class="entry" href="/research/reopenings/"><span>↗</span><strong>Predicting KRAS pocket reopenings</strong><i aria-hidden="true">→</i></a>
     <a class="entry" href="/simplefold2/"><span>↗</span><strong>SimpleFold2 and KRAS dynamics</strong><i aria-hidden="true">→</i></a>
     {% for article in reports %}
     <a class="entry" href="{{ article.url }}"><span>{{ "%02d"|format(loop.index) }}</span><strong>{{ article.title }}</strong><i aria-hidden="true">→</i></a>
     {% endfor %}
   </section>
-  <div class="publication"><p>The SimpleFold2 comparison is a separate study. The other reports reflect the GitHub revision shown below. The <a href="https://doi.org/10.5281/zenodo.25122331">archived release on Zenodo</a> preserves version 1.0.0.</p>
+  <div class="publication"><p>The pocket forecasts and SimpleFold2 comparison have their own datasets. The numbered reports reflect the GitHub revision below. The <a href="https://doi.org/10.5281/zenodo.25122331">archived release on Zenodo</a> preserves version 1.0.0.</p>
     <a href="/research/overview/#citation-and-reuse">Citation and reuse →</a></div>
 {% elif kind=="paper" %}
   <section class="headline">
@@ -56,6 +57,9 @@
   {% for group in ['KRAS and simulation sources', 'Adolescent substance use'] %}
     <section class="index" id="{{ 'survey-data' if group == 'Adolescent substance use' else 'protein-data' }}">
       <h2>{{ group }}</h2>
+      {% if group == 'KRAS and simulation sources' %}
+        <a class="entry dataset" href="/research/reopenings/#data"><strong>Pocket forecasts and alerts</strong><span>Data and code</span><i aria-hidden="true">→</i></a>
+      {% endif %}
       {% for item in tables if ('/adolescent-use/' in item.key) == (group == 'Adolescent substance use') %}
         <a class="entry dataset" href="{{ item.url }}"><strong>{{ item.title }}</strong><span>{{ item.rows|length }} rows</span><i aria-hidden="true">→</i></a>
       {% endfor %}

@@ -2,7 +2,9 @@
 
 VoGro Labs is the scientific wing of [VoGro](https://vogro.org/), an app that connects volunteers.
 
-[**KRAS in motion**](https://vogrolabs.com) opens with a rotatable, 101-frame replay from the all-atom pilot. The study below it presents our comparison of 60 snapshots from five simulations of KRAS G12C bound to sotorasib.
+[**KRAS in motion**](https://vogrolabs.com) features our [test of pocket reopening forecasts](https://vogrolabs.com/research/reopenings/) on 30 µs of inhibitor-free wild-type KRAS–GTP simulations. The [source trajectories](https://zenodo.org/records/24536911) are by T. F. Guclu (CC BY 4.0). The site build extracts the public scores and alert times from the [analysis archive](reopenings/KRAS-reopening-test.zip) and generates the charts and score table from these data.
+
+The homepage also presents the separate three-drug KRAS G12C comparison and a 101-frame replay of the sotorasib-bound pilot.
 
 [Read the analysis](https://github.com/harshilshahxyz/kras-g12c-dynamics/blob/v1.0.0/docs/replicas/README.md) · [Browse the research code](https://github.com/harshilshahxyz/kras-g12c-dynamics) · [View the archived release on Zenodo](https://doi.org/10.5281/zenodo.25122331)
 
@@ -18,7 +20,7 @@ VoGro Labs is the scientific wing of [VoGro](https://vogro.org/), an app that co
 
 ## Comparing the snapshots
 
-The [interactive figure](https://vogrolabs.com/#results) shows the nearest match for each of the 60 snapshots. For 47 snapshots, at least one switch selected a different neighbor than the whole protein did. Across all five runs the counts stayed at or below the median for 5,950 other pairs of segments matched by length.
+The [interactive figure](https://vogrolabs.com/#sotorasib-results) shows the nearest match for each of the 60 snapshots. For 47 snapshots, at least one switch selected a different neighbor than the whole protein did. Across all five runs the counts stayed at or below the median for 5,950 other pairs of segments matched by length.
 
 The annotated binding-site illustration shows sotorasib and both switches in [C. Mohr’s crystal structure, PDB 6OIM](https://www.rcsb.org/structure/6OIM). The animation and interactive comparison use the simulation data credited below.
 

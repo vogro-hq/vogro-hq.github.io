@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can we predict when KRAS reopens? — VoGro Labs</title>
+<meta name="description" content="In three inhibitor-free KRAS simulations, the switch-II pocket opened again more often after a recent opening. Explore the held-out forecasts.">
+<link rel="canonical" href="https://vogrolabs.com/research/reopenings/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/research/reopenings/page.css">
+<link rel="stylesheet" href="/header.css">
+<script defer src="/research/reopenings/page.js"></script>
+</head>
+<body>
+{% include "publishing/header.html" %}
+<main>
+<header class="lead">
+<a class="back" href="/research/">← Research</a>
+<p class="tag">Wild-type KRAS &nbsp; / &nbsp; 30 µs of simulation</p>
+<h1>Can we predict when the KRAS pocket will <em>reopen?</em></h1>
+<p class="deck">A recent opening was the best clue. Across three inhibitor-free simulations, we could identify periods of higher risk. We couldn’t reliably predict individual openings.</p>
+</header>
+<section aria-labelledby="rates">
+<h2 id="rates">What happened in the next 10 nanoseconds?</h2>
+<p>We looked at a pocket near a flexible part of KRAS called switch II. At each eligible moment the pocket was closed. We grouped those moments by what the pocket had done in the previous 10 nanoseconds, then checked whether it opened.</p>
+<div id="chooser" hidden role="group" aria-label="Choose simulation">
+{% for panel in panels %}<button type="button" aria-controls="{{ panel.key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ panel.title }}</button>{% endfor %}
+</div>
+<div aria-live="polite" aria-atomic="true">
+{% for panel in panels %}
+<figure id="{{ panel.key }}" {% if not loop.first %}hidden{% endif %}>
+<figcaption>{{ panel.title }} &nbsp; / &nbsp; Share of windows with an opening</figcaption>
+{% for bar in panel.bars %}
+<div class="row">
+<div>{{ bar.label }}<small>{{ bar.count }} windows</small></div>
+<div class="track" aria-hidden="true"><div style="width:{{ bar.width }}%"></div></div>
+<strong>{{ bar.pct }}</strong>
+</div>
+{% endfor %}
+</figure>
+{% endfor %}
+</div>
+<p class="note">Each bar uses the same 0–30% scale. We checked every eligible nanosecond. Windows overlap, so several can capture the same opening. Isolated spikes lasted only one reading at a time.</p>
+<p>All three runs showed the same ordering. The pocket was most likely to open after a recent opening and least likely after a quiet period. A quiet period means we saw no high readings in the previous 10 ns.</p>
+</section>
+<section aria-labelledby="alert">
+<h2 id="alert">What if we issued just one alert?</h2>
+<p>We tried a separate check. After each opening, we issued one alert at the first qualifying closed reading within 10 ns. <b>31 of 86 alerts</b> were followed by another opening in the forecast window. Nearly half of those openings began at the very next reading. The six-reading model ranked successful and unsuccessful alerts about as well as chance (AUC 0.487).</p>
+<figure>
+<figcaption>86 alerts, grouped by outcome</figcaption>
+<div class="marks" aria-hidden="true">{% for n in range(86) %}<i class="{{ 'soon' if n < 15 else 'later' if n < 31 else 'none' }}"></i>{% endfor %}</div>
+<ul><li><i class="soon"></i>15 opened at +1 ns</li><li><i class="later"></i>16 opened at +2 to +9 ns</li><li><i class="none"></i>55 had no confirmed opening</li></ul>
+</figure>
+<p class="note">This counts the first chance to issue an alert after an opening. The chart above includes later chances too, so the percentages differ.</p>
+</section>
+<section aria-labelledby="model">
+<h2 id="model">Did the model improve the forecast?</h2>
+<p>We trained on four shorter simulations and set aside all three longer runs for testing. A simple rule used the opening rate for each of the three histories above. A second model used six readings of pocket size, space and shape.</p>
+<table>
+<caption>Probability error on the three test runs</caption>
+<thead><tr><th scope="col">Forecast</th><th scope="col">Every eligible ns</th><th scope="col">Separate windows</th></tr></thead>
+<tbody>
+<tr><th scope="row">One rate for all</th>{% for score in errors.global %}<td>{{ score }}</td>{% endfor %}</tr>
+<tr><th scope="row">Six readings</th>{% for score in errors.six %}<td>{{ score }}</td>{% endfor %}</tr>
+<tr class="best"><th scope="row">Recent history</th>{% for score in errors.group %}<td>{{ score }}</td>{% endfor %}</tr>
+</tbody></table>
+<p class="note">Lower Brier scores mean smaller errors. Compare values within each column. Separate windows use 16 readings each, with no overlap.</p>
+<p>The history rule had the lowest overall error on both schedules. After quiet periods, the six-reading model had higher error than the history rule in all three runs when we checked every eligible nanosecond. Three runs leave uncertainty about how well these results will carry over to other simulations.</p>
+</section>
+<section id="data" aria-labelledby="methods">
+<h2 id="methods">Methods and data</h2>
+<p>These simulations contained wild-type KRAS, GTP and magnesium, with no inhibitor. We measured the space available near the pocket. This test cannot tell us whether a drug would bind.</p>
+<details><summary>How we defined an opening</summary>
+<p>We aligned each frame to the <a href="https://www.rcsb.org/structure/6OIM">6OIM crystal structure</a>. A probe with a 1.4 Å radius had to find at least 240 Å³ of local space and clear at least 21 of the 41 heavy-atom positions in the reference drug pose. We chose these exploratory cutoffs using 6OIM and <a href="https://www.rcsb.org/structure/6GOD">6GOD</a>. A high reading met both cutoffs. An opening needed two consecutive high readings, one nanosecond apart.</p>
+<p>We forecast only when both measurements were below their cutoffs. A pair had to begin in the next nine readings and finish by the tenth. A recent opening required a confirmed pair ending in the previous 10 ns. A fresh opportunity required 10 ns with no high readings. We kept other cases separate.</p></details>
+<details><summary>How we tested the forecasts</summary>
+<p>The reference runs used 2 fs steps. The three test runs used hydrogen mass repartitioning and 4 fs steps. Each test run supplied 10,000 frames. We omitted the first 50 ns before starting the six-reading histories. All training rates and model weights came from the reference runs.</p>
+<p>We identified 246 stretches of high readings. One run contained 162 of them. Only 88 distinct onsets were the first qualifying event in an eligible rolling window. The 1,490 nonoverlapping windows contained 18 positives. Of 18 windows after recent openings, 5 were positive. Of 1,394 after quiet periods, 7 were positive. Another 6 followed isolated spikes.</p>
+<p>The rate after a recent opening stayed higher than the quiet-period rate with 5 ns and 20 ns of history and with all 16 offsets of the separate windows. One dip can split a longer episode. Requiring two consecutive closed readings still gave 14.7% after recent openings versus 0.50% after quiet periods.</p></details>
+<div class="files">
+<a href="/research/reopenings/KRAS-reopening-test.zip" download>Analysis, code and measurements <span>ZIP ↓</span></a>
+<a href="/research/reopenings/results.csv" download>Scores by run <span>CSV ↓</span></a>
+<a href="/research/reopenings/one_alert.csv" download>Alert times and outcomes, training and test <span>CSV ↓</span></a>
+</div>
+<p class="note">Analysis by Harshil Shah · VoGro Labs, December 2026. Derived from <a href="https://zenodo.org/records/24536911">T. F. Guclu’s KRAS–GTP simulations</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</section>
+</main>
+<footer><a href="/research/">All research</a><a href="/research/#contribute">Suggest an experiment →</a></footer>
+</body>
+</html>

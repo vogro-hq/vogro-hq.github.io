@@ -141,5 +141,3 @@ article a {text-decoration-color:#8896ab}
  .sf-series b{font-size:14px}
  .sf-unit{font-size:11px}
 }
-nav.strip{gap:0}
-@media(max-width:760px){nav.strip{column-gap:0}}

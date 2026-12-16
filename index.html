@@ -12,7 +12,7 @@
 <meta name="description" content="Explore how sotorasib, divarasib and olomorasib fit into KRAS G12C across {{ comparison_total }} snapshots from {{ comparison_runs }} published simulations.">
 <meta property="og:site_name" content="VoGro Labs">
 <meta property="og:title" content="KRAS in motion — VoGro Labs">
-<meta property="og:description" content="Compare sotorasib, divarasib and olomorasib in 3D and see how close each drug comes to Lys16 in KRAS G12C.">
+<meta property="og:description" content="How well does a recent opening predict the next one? Explore our 30-microsecond test and compare three drugs in 3D.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vogrolabs.com/">
 <meta property="og:image" content="https://vogrolabs.com/kras-run-1.png">
@@ -34,9 +34,9 @@ h1,h2,h3,p,figure{margin:0}
 a{color:inherit;text-decoration-thickness:.8px;text-underline-offset:.18em}
 a:hover,button:hover{color:var(--blue)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.strip,footer,.actions,.readout,.strip a{display:flex;align-items:center}
+footer,.actions,.readout{display:flex;align-items:center}
 footer,.readout{justify-content:space-between}
-.strip a,.actions a{text-decoration:none}
+.actions a{text-decoration:none}
 .cover{background:#30435e;color:white}
 .cover-inner{display:grid;grid-template-columns:43% 50.85%;column-gap:5.3%;align-items:center;padding:47px 0;}
 .eyebrow,.strip small{font:400 12px/1.4 "SFMono-Regular",Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.062em}
@@ -45,7 +45,6 @@ h1{font:700 clamp(38px,5.4vw,64px)/1.06 var(--sans);letter-spacing:-.048em;margi
 .intro{font:400 clamp(17px,1.7vw,20px)/1.45 var(--sans);max-width:22em;letter-spacing:-.012em;color:#e6edf7}
 .actions{gap:12px;margin-top:20px;font-size:clamp(14px,1.33vw,16px);font-weight:500}
 .actions a{display:flex;align-items:center;justify-content:center;padding:0 clamp(12px,1.7vw,21px);min-height:48px;border:1px solid #91a3bf}
-.simulator-link{display:inline-block;margin-top:17px;color:#e0e8ff;font-size:15px;text-underline-offset:4px}
 .actions .primary{background:white;color:var(--ink);font-weight:700;border-color:white}
 .actions .primary:hover{background:#e0e8ff;border-color:#e0e8ff}
 .actions a:hover{background:#425875;color:white;border-color:#9db4d6}
@@ -59,14 +58,12 @@ iframe{display:block;width:100%;border:0;height:calc(33vw + 106px);height:calc(6
 @container (max-width:490px){.readout{flex-direction:column;align-items:flex-start;gap:4px}}
 @container (max-width:476px){iframe{height:calc(77cqw + 142px)}}
 #static-view p,.preview noscript p{color:#d8e1f2;padding:14px;font-size:15px}
-.strip{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule);padding:26px 0}
-.strip a{justify-content:space-between;gap:6px;padding:0 9%;font-size:clamp(18px,1.8vw,24px);font-weight:500;letter-spacing:-.04em}
-.strip a+a{border-left:1px solid var(--rule)}
-.strip a:first-child{padding-left:0}
-.strip a:last-child{padding-right:0}
-.strip small{display:block;font-size:11px;color:#506079;margin-bottom:8px;letter-spacing:.05em}
-.strip b{font-weight:400;color:var(--blue);font-size:1.22em}
-.strip a:hover b{transform:translateX(3px)}
+.strip{display:grid;grid-template-columns:2fr 1fr 1fr;align-items:center;gap:24px;padding:34px 0;border-bottom:1px solid var(--rule)}
+.strip small{color:var(--blue)}
+.strip h2{font-size:clamp(23px,2.35vw,32px);letter-spacing:-.045em;margin:7px 0}
+.strip p{font-size:15px;color:#465871;line-height:1.45}
+.strip div+div{font-size:16px;border-left:1px solid var(--rule);padding-left:22px}
+.strip strong{display:block;font-size:clamp(34px,3.6vw,50px);letter-spacing:-.05em;color:var(--blue);margin-bottom:5px}
 #study>.anatomy{border-top:0}
 footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans);flex-wrap:wrap;gap:12px 20px}
 .hero{max-width:440px;margin:18px auto}
@@ -88,7 +85,7 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
 .hero .note{font-size:13px;color:#41526a;width:100%;margin-top:3px;text-wrap:balance}
 @media(max-width:1000px){
  .actions{gap:8px}.actions a{padding:0 12px;font-size:14px}
- .strip a{padding:0 6%}.strip small{font-size:10px}
+ .strip{gap:14px}.strip div+div{padding-left:12px;font-size:14px}
  .readout{font-size:12px;padding:10px;gap:5px}
 }
 @media(max-width:870px){
@@ -100,9 +97,10 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
  .eyebrow{font-size:11px}h1{font-size:clamp(37px,11vw,60px);margin:13px 0}
  .intro{max-width:30em;font-size:clamp(17px,3.6vw,20px)}
  .actions{margin-top:18px;gap:10px}.actions a{padding:0 13px;font-size:14px;min-height:45px}
- .strip{display:block;border-bottom:0;padding:0}
- .strip a,.strip a+a{padding:17px 0;border:0;border-bottom:1px solid var(--rule);font-size:21px}
- .strip small{margin-bottom:3px}.hero figcaption,.controls,footer{font-size:13px}
+ .strip{grid-template-columns:1fr 1fr;padding:25px 0;gap:20px 6px}
+ .strip div:first-child{grid-column:1/-1}
+ .strip div:nth-child(2){border:0;padding-left:0}
+ .hero figcaption,.controls,footer{font-size:13px}
  iframe{min-height:400px}
 }
 @media(max-width:375px){
@@ -120,18 +118,17 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
 <section class="cover" aria-label="Molecular dynamics">
 <div class="cover-inner">
   <div>
-    <p class="eyebrow">KRAS G12C · Three-drug comparison</p>
+    <p class="eyebrow">Molecular dynamics · KRAS</p>
     <h1>KRAS in motion</h1>
-    <p class="intro" data-explain="snapshot kras drug divarasib olomorasib">How do three drugs fit into the same pocket in KRAS G12C? We compared {{ comparison_total }} snapshots from {{ comparison_runs }} simulations to see where sotorasib, divarasib and olomorasib sit as the protein changes shape.</p>
+    <p class="intro">Can we tell when a pocket on KRAS will open again? We tested forecasts on three simulations without an inhibitor, covering 30 microseconds in all.</p>
     <div class="actions">
-      <a class="primary compare-link" href="explore.html?compare=1">Compare all three drugs</a>
-      <a href="#results">Explore results</a>
+      <a class="primary" href="/research/reopenings/">See the forecasts</a>
+      <a class="compare-link" href="explore.html?compare=1">Compare three drugs</a>
     </div>
-    <a class="simulator-link" href="explore.html">Open the sotorasib simulator →</a>
   </div>
   <figure class="preview">
     <iframe title="Interactive replay of KRAS G12C and sotorasib from the 10 ps all-atom pilot" src="explore.html?preview=1&amp;v=5" loading="eager"></iframe>
-    <figcaption class="readout"><span><strong>Figure 1.</strong> <span id="focus-caption" aria-live="polite">Switch I, residues 25–40, in cobalt blue.</span></span><span><a href="https://doi.org/10.5281/zenodo.25131667">VoGro Labs</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption>
+    <figcaption class="readout"><span><strong>Separate 3D replay · KRAS G12C with sotorasib</strong><br> <span id="focus-caption" aria-live="polite">Switch I, residues 25–40, in cobalt blue.</span></span><span><a href="https://doi.org/10.5281/zenodo.25131667">VoGro Labs</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption>
     <div id="static-view" hidden>
       <img src="binding-site.png" loading="lazy" width="460" height="460" style="display:block;width:100%;height:auto" alt="Crystal structure of KRAS G12C with sotorasib">
       <p>Static view · <a href="https://www.rcsb.org/structure/6OIM">C. Mohr, PDB 6OIM</a>. The interactive replay requires WebGL 2.</p>
@@ -140,11 +137,12 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
   </figure>
 </div>
 </section>
-<nav class="strip" aria-label="More from VoGro Labs">
-  <a href="/research/"><span><small>VoGro Labs</small>All research</span><b aria-hidden="true">→</b></a>
-  <a href="/simplefold2/"><span><small>AI benchmark</small>SimpleFold2</span><b aria-hidden="true">→</b></a>
-  <a href="/research/adolescent-use/"><span><small>Public health</small>Smoking and vaping</span><b aria-hidden="true">→</b></a>
-</nav>
+<section class="strip" aria-labelledby="latest">
+  <div><small>Wild-type KRAS · No inhibitor</small><h2 id="latest">When did the pocket open?</h2>
+  <p>Share of overlapping 10 ns windows with an opening.</p></div>
+  <div><strong>21.8%</strong>After a recent opening</div>
+  <div><strong>0.56%</strong>After a quiet period</div>
+</section>
 <article id="study" aria-label="KRAS G12C research">
   <section class="anatomy" aria-labelledby="structure-heading">
     <figure>
@@ -164,10 +162,11 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
       <figcaption>Crystal structure by C. Mohr · <a href="https://www.rcsb.org/structure/6OIM">PDB 6OIM</a></figcaption>
     </figure>
     <div class="prose">
+      <div class="sf-kicker">Three-drug study · KRAS G12C</div>
       <h2 id="structure-heading">One protein,<br>two switches</h2>
       <p>Some <a href="https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq">non-small cell lung cancers</a> carry a change in KRAS called G12C. At position 12 in the protein, cysteine takes the place of glycine. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8504654/">Sotorasib binds</a> to that cysteine and fits into a pocket beside Switch II.</p>
       <p data-explain="first second">Switch I and Switch II are flexible stretches of KRAS. We compare their shapes to see what we might miss when we look at the protein as a whole.</p>
-      <p data-explain="lys">To compare where the drugs sit, we measured the distance from each one to Lys16, an amino acid near the pocket.</p>
+      <p data-explain="lys">In a separate study, we measured the distance from each of three drugs to Lys16, an amino acid near the pocket, across {{ comparison_total }} snapshots from {{ comparison_runs }} simulations.</p>
       <div class="term-hint" hidden>Hover over or tap a dotted term for a definition and study details.</div>
     </div>
   </section>
@@ -302,14 +301,13 @@ footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans
         <p><a href="https://github.com/vogro-hq/vogro-hq.github.io/tree/main/render">Rendering code</a> · <a href="kras-run-1.mp4" download>Download the animation</a></p>
       </details>
       <p class="links"><a href="explore.html#methods">Simulation setup →</a>
-      <a href="https://doi.org/10.5281/zenodo.25131667">Simulation kit · 61 MB ↗</a>
       <a href="/research/replicas/">Sotorasib analysis →</a>
       <a href="/research/tables/replica-matches/">Frame data →</a>
       <a href="https://doi.org/10.5281/zenodo.25122331">Cite the original study ↗</a></p>
     </div>
   </section>
 </article>
-<footer><span>Research by Harshil Shah · VoGro Labs is the scientific wing of <a href="https://vogro.org/">VoGro</a></span><a href="/research/">All research</a><a href="/research/data/">Data sources</a><a href="https://doi.org/10.5281/zenodo.25122331">doi.org/10.5281/zenodo.25122331</a></footer>
+<footer><span>Research by Harshil Shah · VoGro Labs</span><a href="/research/">All research</a><a href="/research/data/">Data sources</a><a href="#methods-heading">Methods ↑</a></footer>
 </main>
 </body>
 </html>
