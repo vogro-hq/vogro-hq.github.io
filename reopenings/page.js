@@ -8,3 +8,13 @@ controls.forEach(button => button.addEventListener('click', () => {
   }
 }));
 chooser.hidden = false;
+
+function showLinkedRun() {
+  const target = controls.find(button => button.getAttribute('aria-controls') === location.hash.slice(1));
+  if (target) {
+    target.click();
+    chooser.scrollIntoView();
+  }
+}
+showLinkedRun();
+window.addEventListener('hashchange', showLinkedRun);

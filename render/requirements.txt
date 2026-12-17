@@ -1,3 +1,4 @@
+scipy==1.17.1
 numpy==2.4.6
 mdtraj==1.11.1.post2
 pymol-open-source==3.2.0a0.post5859

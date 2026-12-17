@@ -65,7 +65,7 @@
     }
   };
   const requested = new URLSearchParams(location.search).get('topic');
-  if (Object.hasOwn(prompts, requested)) subject.value = requested;
+  if (requested && Array.from(subject.options).some(option => option.value === requested)) subject.value = requested;
   if (new URLSearchParams(location.search).get('kind') === 'experiment') form.elements.kind.value = 'experiment';
   form.hidden = false;
   update();

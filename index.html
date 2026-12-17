@@ -1,313 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoGro Labs — KRAS in motion</title>
+<meta name="description" content="Can we predict when a pocket on KRAS will reopen? See how often we caught reopenings and how many false alarms we raised in inhibitor-free simulations.">
+<link rel="canonical" href="https://vogrolabs.com/">
 <link rel="icon" href="/favicon.ico?v=blue" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg?v=blue" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=blue">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VoGro Labs — KRAS in motion</title>
-{% set comparison_total = inhibitors|sum(attribute="snapshots") %}
-{% set comparison_runs = inhibitors|sum(attribute="runs") %}
-<meta name="description" content="Explore how sotorasib, divarasib and olomorasib fit into KRAS G12C across {{ comparison_total }} snapshots from {{ comparison_runs }} published simulations.">
 <meta property="og:site_name" content="VoGro Labs">
-<meta property="og:title" content="KRAS in motion — VoGro Labs">
-<meta property="og:description" content="How well does a recent opening predict the next one? Explore our 30-microsecond test and compare three drugs in 3D.">
+<meta property="og:title" content="Can we predict when a pocket on KRAS will reopen?">
+<meta property="og:description" content="Our revised rule caught more reopenings but also raised more false alarms.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vogrolabs.com/">
-<meta property="og:image" content="https://vogrolabs.com/kras-run-1.png">
-<meta property="og:image:alt" content="Ribbon model of KRAS G12C highlighting switch I in blue">
-
-<link rel="canonical" href="https://vogrolabs.com/">
-<script defer src="motion.js?v=3"></script>
-<script defer src="matches.js"></script>
-<script defer src="study.js"></script>
-<link rel="stylesheet" href="/terms.css">
-<script defer src="/terms.js"></script>
+<meta property="og:image" content="https://vogrolabs.com/kras-switch.png">
+<meta property="og:image:alt" content="Wild-type KRAS with switch II in blue">
+<script>
+  // Preserve links to studies that used to share the homepage.
+  const legacy = {
+    '#latest':'/research/reopenings/', '#simplefold2':'/simplefold2/',
+    '#sf-heading':'/simplefold2/', '#your-question':'/research/#contribute',
+    '#focus-caption':'/explore.html', '#static-view':'/explore.html'
+  };
+  const hash = location.hash;
+  if (legacy[hash]) location.replace(legacy[hash]);
+  else if (/^#(study|structure-heading|binding-title|binding-description|results|distance-heading|distances|sotorasib-results|result-heading|interactive|grid|keys|example|open-frame|control-heading|controls-table|methods-heading|kras|play|position|time|motion-description)$/.test(hash)) {
+    location.replace('/research/structures/' + hash);
+  }
+</script>
 <style>
-:root{--ink:#101D32;--blue:#2548E2;--rule:#bcc5d2;--serif:Baskerville,"Iowan Old Style",Georgia,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:white;color:var(--ink);font-family:var(--sans);font-size:18px;-webkit-font-smoothing:antialiased}
-main{padding-bottom:52px}
-.cover-inner,.strip,article,footer{width:min(1056px,89%);margin-inline:auto}
-h1,h2,h3,p,figure{margin:0}
-a{color:inherit;text-decoration-thickness:.8px;text-underline-offset:.18em}
-a:hover,button:hover{color:var(--blue)}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-footer,.actions,.readout{display:flex;align-items:center}
-footer,.readout{justify-content:space-between}
-.actions a{text-decoration:none}
-.cover{background:#30435e;color:white}
-.cover-inner{display:grid;grid-template-columns:43% 50.85%;column-gap:5.3%;align-items:center;padding:47px 0;}
-.eyebrow,.strip small{font:400 12px/1.4 "SFMono-Regular",Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.062em}
-.eyebrow{color:#c6d1e1}
-h1{font:700 clamp(38px,5.4vw,64px)/1.06 var(--sans);letter-spacing:-.048em;margin:19px 0 17px -.035em}
-.intro{font:400 clamp(17px,1.7vw,20px)/1.45 var(--sans);max-width:22em;letter-spacing:-.012em;color:#e6edf7}
-.actions{gap:12px;margin-top:20px;font-size:clamp(14px,1.33vw,16px);font-weight:500}
-.actions a{display:flex;align-items:center;justify-content:center;padding:0 clamp(12px,1.7vw,21px);min-height:48px;border:1px solid #91a3bf}
-.actions .primary{background:white;color:var(--ink);font-weight:700;border-color:white}
-.actions .primary:hover{background:#e0e8ff;border-color:#e0e8ff}
-.actions a:hover{background:#425875;color:white;border-color:#9db4d6}
-.cover :focus-visible{outline-color:#bdcbff}
-.preview{container-type:inline-size;min-width:0;border:1px solid #536077;overflow:hidden;background:#101b2b}
-iframe{display:block;width:100%;border:0;height:calc(33vw + 106px);height:calc(62cqw + 106px);min-height:386px}
-.readout{min-height:46px;gap:8px;padding:12px 14px;border-top:1px solid #52657f;font-size:13px;line-height:1.3;color:#ced9e9;letter-spacing:-.01em;flex-wrap:wrap}
-.readout[hidden]{display:none}
-.readout strong,.readout a:hover,.cover a:not(.primary):hover{color:#bacbff}
-.readout a{text-decoration:none}
-@container (max-width:490px){.readout{flex-direction:column;align-items:flex-start;gap:4px}}
-@container (max-width:476px){iframe{height:calc(77cqw + 142px)}}
-#static-view p,.preview noscript p{color:#d8e1f2;padding:14px;font-size:15px}
-.strip{display:grid;grid-template-columns:2fr 1fr 1fr;align-items:center;gap:24px;padding:34px 0;border-bottom:1px solid var(--rule)}
-.strip small{color:var(--blue)}
-.strip h2{font-size:clamp(23px,2.35vw,32px);letter-spacing:-.045em;margin:7px 0}
-.strip p{font-size:15px;color:#465871;line-height:1.45}
-.strip div+div{font-size:16px;border-left:1px solid var(--rule);padding-left:22px}
-.strip strong{display:block;font-size:clamp(34px,3.6vw,50px);letter-spacing:-.05em;color:var(--blue);margin-bottom:5px}
-#study>.anatomy{border-top:0}
-footer{border-top:1px solid var(--ink);padding-top:20px;font:15px/1.5 var(--sans);flex-wrap:wrap;gap:12px 20px}
-.hero{max-width:440px;margin:18px auto}
-.hero video{display:block;width:100%;height:auto}
-.hero figcaption,.controls{width:100%;margin:auto}
-.controls{display:flex;align-items:center;gap:16px;font-size:14px}
-[hidden]{display:none!important}
-#play{background:none;border:0;color:inherit;font:inherit;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;min-width:64px;padding:0}
-#play:hover{color:var(--blue)}
-#play::before{content:"";width:0;height:0;border:6px solid transparent;border-right:0;border-left:10px solid currentColor}
-#play.playing::before{width:4px;height:12px;border:solid currentColor;border-width:0 3px}
-#position{appearance:none;-webkit-appearance:none;min-width:0;flex:1;height:40px;margin:0;cursor:pointer;
-  background:linear-gradient(to right,var(--blue) var(--played,0%),var(--rule) var(--played,0%)) center/100% 2px no-repeat}
-#position::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--blue)}
-#position::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:var(--blue)}
-#time{font-variant-numeric:tabular-nums;white-space:nowrap}
-.hero figcaption{font-size:14px;line-height:1.5;display:flex;justify-content:space-between;column-gap:14px;flex-wrap:wrap}
-.hero figcaption strong{color:var(--blue);font-weight:600}
-.hero .note{font-size:13px;color:#41526a;width:100%;margin-top:3px;text-wrap:balance}
-@media(max-width:1000px){
- .actions{gap:8px}.actions a{padding:0 12px;font-size:14px}
- .strip{gap:14px}.strip div+div{padding-left:12px;font-size:14px}
- .readout{font-size:12px;padding:10px;gap:5px}
-}
-@media(max-width:870px){
- .cover-inner{grid-template-columns:44% 53%;column-gap:3%}
- .actions a{padding:0 9px;font-size:13px}
-}
+body{margin:0;color:#101d32;font:18px/1.45 "Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main,footer{width:min(1056px,89%);margin:auto;border-top:1px solid #cbd3e0}
+main{display:grid;grid-template-columns:51% 49%;align-items:center;padding:clamp(52px,10vh,108px) 0}
+.kicker{font:13px/1.4 Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#2548e2}
+h1{font:normal clamp(48px,6vw,76px)/1.015 Baskerville,"Iowan Old Style",Georgia,serif;letter-spacing:-.048em;margin:20px 0;text-wrap:balance}
+em{color:#2548e2}
+p{margin:0;max-width:39ch;font-size:clamp(18px,1.8vw,22px);letter-spacing:-.015em;text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:3px solid #bb511e;outline-offset:4px}
+.result{display:inline-flex;gap:28px;align-items:center;margin-top:30px;padding:14px 20px;color:white;background:#2548e2;text-decoration:none;font-size:17px;font-weight:500}
+.result:hover{background:#1934a8}
+figure{margin:0;overflow:hidden;text-align:center}
+figure img{display:block;width:119%;height:auto;margin:-18% 0 -12% -4%}
+figcaption,footer{font:14px/1.5 "Helvetica Neue",Arial,sans-serif;color:#485972}
+figcaption span{color:#2548e2}
+footer{display:flex;gap:8px 20px;justify-content:space-between;flex-wrap:wrap;padding:20px 0 30px}
 @media(max-width:760px){
- .cover-inner{grid-template-columns:100%;padding:35px 0 32px;gap:28px;max-width:535px}
- .eyebrow{font-size:11px}h1{font-size:clamp(37px,11vw,60px);margin:13px 0}
- .intro{max-width:30em;font-size:clamp(17px,3.6vw,20px)}
- .actions{margin-top:18px;gap:10px}.actions a{padding:0 13px;font-size:14px;min-height:45px}
- .strip{grid-template-columns:1fr 1fr;padding:25px 0;gap:20px 6px}
- .strip div:first-child{grid-column:1/-1}
- .strip div:nth-child(2){border:0;padding-left:0}
- .hero figcaption,.controls,footer{font-size:13px}
- iframe{min-height:400px}
-}
-@media(max-width:375px){
- .actions{gap:7px}.actions a{padding:0 8px;font-size:13px}
- .readout{font-size:11px}
+ main{display:block;padding:34px 0 22px}
+ h1{font-size:clamp(40px,11vw,60px);margin:14px 0}
+ .result{margin-top:20px;padding:12px 18px;font-size:16px}
+ figure{max-width:390px;margin:22px auto 0}
+ figcaption,footer{font-size:13px}
 }
 </style>
-<link rel="stylesheet" href="study.css">
-<noscript><style>.preview iframe,.readout{display:none}</style></noscript>
 <link rel="stylesheet" href="/header.css">
 </head>
 <body>
 {% include "publishing/header.html" %}
 <main>
-<section class="cover" aria-label="Molecular dynamics">
-<div class="cover-inner">
   <div>
-    <p class="eyebrow">Molecular dynamics · KRAS</p>
-    <h1>KRAS in motion</h1>
-    <p class="intro">Can we tell when a pocket on KRAS will open again? We tested forecasts on three simulations without an inhibitor, covering 30 microseconds in all.</p>
-    <div class="actions">
-      <a class="primary" href="/research/reopenings/">See the forecasts</a>
-      <a class="compare-link" href="explore.html?compare=1">Compare three drugs</a>
-    </div>
+    <div class="kicker">KRAS in motion</div>
+    <h1>Can we predict when a pocket on KRAS will <em>reopen?</em></h1>
+    <p>In simulations, openings tended to cluster. Our revised warning rule caught more reopenings, but it also raised more false alarms.</p>
+    <a class="result" href="/research/reopenings/">See the results <span aria-hidden="true">→</span></a>
   </div>
-  <figure class="preview">
-    <iframe title="Interactive replay of KRAS G12C and sotorasib from the 10 ps all-atom pilot" src="explore.html?preview=1&amp;v=5" loading="eager"></iframe>
-    <figcaption class="readout"><span><strong>Separate 3D replay · KRAS G12C with sotorasib</strong><br> <span id="focus-caption" aria-live="polite">Switch I, residues 25–40, in cobalt blue.</span></span><span><a href="https://doi.org/10.5281/zenodo.25131667">VoGro Labs</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption>
-    <div id="static-view" hidden>
-      <img src="binding-site.png" loading="lazy" width="460" height="460" style="display:block;width:100%;height:auto" alt="Crystal structure of KRAS G12C with sotorasib">
-      <p>Static view · <a href="https://www.rcsb.org/structure/6OIM">C. Mohr, PDB 6OIM</a>. The interactive replay requires WebGL 2.</p>
-    </div>
-    <noscript><p>For a static view, see the <a href="#structure-heading">binding site</a>.</p></noscript>
+  <figure>
+    <img src="/kras-switch.png" width="1400" height="1400" alt="Ribbon model of KRAS highlighting the flexible switch II region beside the pocket">
+    <figcaption>Wild-type KRAS at 507 ns · <span>Switch II in blue</span></figcaption>
   </figure>
-</div>
-</section>
-<section class="strip" aria-labelledby="latest">
-  <div><small>Wild-type KRAS · No inhibitor</small><h2 id="latest">When did the pocket open?</h2>
-  <p>Share of overlapping 10 ns windows with an opening.</p></div>
-  <div><strong>21.8%</strong>After a recent opening</div>
-  <div><strong>0.56%</strong>After a quiet period</div>
-</section>
-<article id="study" aria-label="KRAS G12C research">
-  <section class="anatomy" aria-labelledby="structure-heading">
-    <figure>
-      <svg viewBox="0 28 460 375" role="img" aria-labelledby="binding-title binding-description">
-        <title id="binding-title">Where sotorasib binds to KRAS G12C</title>
-        <desc id="binding-description">Sotorasib appears as a ball-and-stick model beside the dark Switch II ribbon. Switch I is highlighted in blue on the left.</desc>
-        <image href="binding-site.png" width="460" height="460"/>
-        <g stroke="currentColor" stroke-width=".9" fill="none">
-          <path d="M10 173 H94 L149 231"/>
-          <path d="M20 329 H65 L106 277"/>
-          <path d="M433 330 H372 L306 303"/>
-        </g>
-        <text x="10" y="165">Sotorasib</text>
-        <text x="20" y="350" fill="#2548e2">Switch I</text>
-        <text x="433" y="351" text-anchor="end">Switch II</text>
-      </svg>
-      <figcaption>Crystal structure by C. Mohr · <a href="https://www.rcsb.org/structure/6OIM">PDB 6OIM</a></figcaption>
-    </figure>
-    <div class="prose">
-      <div class="sf-kicker">Three-drug study · KRAS G12C</div>
-      <h2 id="structure-heading">One protein,<br>two switches</h2>
-      <p>Some <a href="https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq">non-small cell lung cancers</a> carry a change in KRAS called G12C. At position 12 in the protein, cysteine takes the place of glycine. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8504654/">Sotorasib binds</a> to that cysteine and fits into a pocket beside Switch II.</p>
-      <p data-explain="first second">Switch I and Switch II are flexible stretches of KRAS. We compare their shapes to see what we might miss when we look at the protein as a whole.</p>
-      <p data-explain="lys">In a separate study, we measured the distance from each of three drugs to Lys16, an amino acid near the pocket, across {{ comparison_total }} snapshots from {{ comparison_runs }} simulations.</p>
-      <div class="term-hint" hidden>Hover over or tap a dotted term for a definition and study details.</div>
-    </div>
-  </section>
-  <section id="results" class="closing" aria-labelledby="distance-heading">
-    <div>
-      <h2 id="distance-heading">How often was each drug near Lys16?</h2>
-      <table id="distances">
-        <caption>Snapshots within 4 Å of Lys16</caption>
-        <thead><tr><th scope="col">Drug</th><th scope="col">Snapshots</th></tr></thead>
-        <tbody>
-          {% for drug in inhibitors %}
-          <tr><th scope="row">{{ drug.name }}</th><td>{{ drug.near }} of {{ drug.snapshots }}</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-    <div class="prose">
-      <p data-explain="cutoff">Sotorasib and divarasib came within 4 Å of Lys16 in nearly every snapshot. Olomorasib came that close only once.</p>
-      <p>We chose Lys16 after looking at many amino acids. The simulations came from two studies with different methods. These distances alone cannot tell us which drug works best.</p>
-      <a class="sf-link" href="/research/three-inhibitors/">Read the three-drug study →</a>
-    </div>
-  </section>
-  <section id="sotorasib-results" aria-labelledby="result-heading">
-    <div class="sf-kicker">Original study · Sotorasib only</div>
-    <div class="lead">
-      <h2 id="result-heading"><em>{{ changed }} of {{ total }}</em><br>snapshots had a different local match</h2>
-      <p data-explain="match run">When two KRAS structures look alike overall, do their switches also match? We compared {{ n }} snapshots from each of {{ runs|length }} sotorasib simulations. For each snapshot, we ranked the other {{ n-1 }} in its run by similarity. In {{ changed }} cases, the closest match changed when we looked at Switch I or Switch II alone.</p>
-    </div>
-    <figure hidden id="interactive">
-      <figcaption>
-        <span>Each dot opens a snapshot and its closest matches.</span>
-        <span class="key"><span class="changed">Different match</span><span class="same">Same match</span></span>
-      </figcaption>
-      <table id="grid" aria-label="{{ runs|length }} simulation runs, each with {{ n }} snapshots" aria-describedby="keys">
-        <caption id="keys">Columns 1–{{ n }} follow simulation time. Use the arrow keys to move between snapshots.</caption>
-      </table>
-      <div id="example" aria-live="polite" aria-atomic="true">
-        <dl>
-          <div><dt>Selected snapshot</dt><dd></dd></div>
-          <div><dt>Whole protein</dt><dd></dd></div>
-          <div><dt>Switch I</dt><dd></dd></div>
-          <div><dt>Switch II</dt><dd></dd></div>
-        </dl>
-        <p></p>
-        {% if frames_match %}<a id="open-frame" href="explore.html">Open this snapshot in 3D →</a>{% endif %}
-      </div>
-    </figure>
-    <noscript><p><a href="/research/tables/replica-matches/">View the frame-by-frame matches</a></p></noscript>
-    <p class="figure-note">The times show when each snapshot was taken, in microseconds (μs). A different match means the ranking changed. These rankings cannot tell us how often the protein moved between states.</p>
-  </section>
-  <section class="closing" aria-labelledby="control-heading">
-    <div>
-      <h2 id="control-heading">What about the<br>rest of KRAS?</h2>
-      <table id="controls-table" hidden>
-        <caption>Snapshots with a different match, out of {{ n }}</caption>
-        <thead><tr><th scope="col">Run</th><th scope="col">Switches</th><th scope="col">Control median</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <div class="prose">
-      <p data-explain="control">We tested {{ pairs }} pairs of segments elsewhere in KRAS. Each pair matched the lengths of the two switches. The switch count fell below the control median in {{ below }} of {{ runs|length }} runs and tied it in {{ equal }}.</p>
-      {% if below + equal == runs|length %}<p><strong>The switches never exceeded the control median.</strong> Even a small difference in shape can change which snapshot ranks first.</p>{% endif %}
-      <p>In the <a href="/research/three-inhibitors/#how-long-did-disagreement-persist">three-drug follow-up</a>, we sampled shorter intervals to see how long the switches kept choosing different matches.</p>
-      <p><a href="/research/replicas/#controls-of-the-same-length">How the controls work →</a></p>
-    </div>
-  </section>
-  <section id="simplefold2" class="closing" aria-labelledby="sf-heading">
-    <div class="prose">
-      <div class="sf-kicker">SimpleFold2 · Exploratory study</div>
-      <h2 id="sf-heading">How much do the predictions vary?</h2>
-      <p data-explain="prediction">We asked SimpleFold2 to predict the shape of KRAS G12C bound to sotorasib five times. The two switches looked much more alike across predictions than across simulations.</p>
-      <a class="sf-link" href="/simplefold2/">Compare the five predictions →</a>
-    </div>
-    <figure class="sf-figure">
-      {% include 'simplefold2/chart.html' %}
-      <figcaption>Each comparison uses five structures. We took one snapshot per simulation and repeated the calculation for every possible set.</figcaption>
-    </figure>
-  </section>
-  <section class="closing" aria-labelledby="your-question">
-    <h2 id="your-question">What would<br>you test?</h2>
-    <div class="prose">
-      <p>Would the Lys16 pattern hold up in another set of simulations? Tell us how you’d test it, share a result or propose a different question.</p>
-      <a class="sf-link" href="/research/?topic=motion#contribute">Share an idea or experiment →</a>
-    </div>
-  </section>
-  <section class="sources" aria-labelledby="methods-heading">
-    <h2 id="methods-heading">Methods &amp; data</h2>
-    <div>
-      <details>
-        <summary>How we compared the three drugs</summary>
-        <p data-explain="heavy">For each drug we sampled 12 snapshots from each of five runs within the first 5 μs. For each snapshot we measured the shortest distance between a heavy atom of Lys16 and a heavy atom of the drug.</p>
-        <p>The original sotorasib analysis sampled the same five sotorasib runs over a longer period. Its {{ total }} snapshots follow a different schedule.</p>
-        <p><a href="/research/tables/lys16-distances/">All {{ comparison_total }} distances</a> · <a href="/research/three-inhibitors/">Study and sources</a></p>
-      </details>
-      <details>
-        <summary>How we compared shapes in the sotorasib study</summary>
-        <p data-explain="alpha alignment">We sampled {{ n }} frames from each of {{ runs|length }} simulations lasting 10 μs in <a href="https://doi.org/10.5281/zenodo.3711537">Tatu Pantsar’s dataset</a>. For every pair within a run, we aligned 165 alpha carbon positions, one for each residue from 2 to 166.</p>
-        <p data-explain="rmsd">We measured the root-mean-square deviation of the aligned positions for the full set of 165 positions, Switch I (25–40) and Switch II (58–72). The smallest distance in each comparison determined the closest match. One or both switches could disagree with the whole chain, but we counted each snapshot only once.</p>
-      </details>
-      <details>
-        <summary>What the sotorasib comparison can tell us</summary>
-        <p>The runs come from <a href="https://doi.org/10.1038/s41598-020-68950-y">one study</a>. We matched control regions by length alone. Their flexibility and exposure can differ from the switches. Changing the sampling times changed the count from {{ changed }} to {{ early }} or {{ middle }} out of {{ total }}.</p>
-        <p>These comparisons describe simulated shapes. They cannot establish how well a treatment works in patients.</p>
-      </details>
-      <details>
-        <summary>How the 3D simulator works</summary>
-        <p>The homepage shows the KRAS backbone and sotorasib from a 10-picosecond OpenMM pilot with 33,573 atoms. The translucent outline follows the backbone at each frame. The <a href="explore.html">full viewer</a> also shows GDP, magnesium and nearby water oxygens. Ribbon annotations come from PDB 6OIM. We rebuilt the system from a <a href="https://doi.org/10.5281/zenodo.3711537">structure by Tatu Pantsar</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). This short run shows initial relaxation. The custom parameters for the drug linkage need independent validation. You can also run a simplified spring model in your browser. Only the {{ runs|length }} published runs contribute to the comparison above.</p>
-        <p><a href="https://doi.org/10.5281/zenodo.25131667">Both models and trajectories on Zenodo</a> · <a href="https://github.com/vogro-hq/vogro-hq.github.io/tree/main/render/explorer">Source code and methods</a></p>
-      </details>
-      <details>
-        <summary>Watch the earlier Run 1 animation</summary>
-<figure class="hero">
-  <video id="kras" controls muted playsinline loop preload="none" width="960" height="960"
-         src="kras-run-1.mp4" poster="kras-run-1.png"
-         aria-label="KRAS G12C backbone with Switch I in blue. The blue loop shifts across the surface of the protein."
-         aria-describedby="motion-description">
-    <a href="kras-run-1.mp4">Watch the KRAS animation</a>
-  </video>
-  <div class="controls" hidden>
-    <button type="button" id="play" aria-controls="kras">Play</button>
-    <input type="range" id="position" min="0" max="264" value="0" step="1"
-           aria-label="Simulation time" aria-controls="kras">
-    <span id="time" aria-hidden="true">0.78 μs</span>
-  </div>
-  <figcaption>
-    <strong>Switch I, residues 25–40</strong>
-    <span><a href="https://doi.org/10.5281/zenodo.3711537">T. Pantsar</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
-    <p class="note" id="motion-description">Run 1 plays forward and back, interpolated between 12 snapshots from v1.0.0.</p>
-  </figcaption>
-</figure>
-        <p>We aligned the 12 snapshots from run 1 and drew the backbone in PyMOL. The ribbon follows the simulated positions at each sampled time. We interpolated the positions between them for smooth playback. The exact route between snapshots is unknown.</p>
-        <p><a href="https://github.com/vogro-hq/vogro-hq.github.io/tree/main/render">Rendering code</a> · <a href="kras-run-1.mp4" download>Download the animation</a></p>
-      </details>
-      <p class="links"><a href="explore.html#methods">Simulation setup →</a>
-      <a href="/research/replicas/">Sotorasib analysis →</a>
-      <a href="/research/tables/replica-matches/">Frame data →</a>
-      <a href="https://doi.org/10.5281/zenodo.25122331">Cite the original study ↗</a></p>
-    </div>
-  </section>
-</article>
-<footer><span>Research by Harshil Shah · VoGro Labs</span><a href="/research/">All research</a><a href="/research/data/">Data sources</a><a href="#methods-heading">Methods ↑</a></footer>
 </main>
+<footer>
+  <span>Harshil Shah · VoGro Labs</span>
+  <span>KRAS rendered from <a href="https://zenodo.org/records/13989093">Xiao et al.</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+</footer>
 </body>
 </html>

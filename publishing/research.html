@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://vogrolabs.com{{ url }}">
 <link href="/library.css" rel="stylesheet">
 {% set explain = kind=="paper" and url in ("/research/overview/", "/research/replicas/", "/research/analysis/", "/research/three-inhibitors/") %}
-{% if explain or kind=="library" %}
+{% if explain %}
 <link rel="stylesheet" href="/terms.css">
 <script defer src="/terms.js"></script>
 {% endif %}
@@ -23,16 +23,27 @@
 <main id="main">
 {% if kind=="library" %}
   {% include "publishing/projects.html" %}
-  <section class="index" aria-label="Research and methods">
-    <div class="section-head"><h2>Reports &amp; methods</h2><a href="/research/tables/">All data tables →</a></div>
-    <a class="entry" href="/research/reopenings/"><span>↗</span><strong>Predicting KRAS pocket reopenings</strong><i aria-hidden="true">→</i></a>
-    <a class="entry" href="/simplefold2/"><span>↗</span><strong>SimpleFold2 and KRAS dynamics</strong><i aria-hidden="true">→</i></a>
-    {% for article in reports %}
-    <a class="entry" href="{{ article.url }}"><span>{{ "%02d"|format(loop.index) }}</span><strong>{{ article.title }}</strong><i aria-hidden="true">→</i></a>
-    {% endfor %}
-  </section>
-  <div class="publication"><p>The pocket forecasts and SimpleFold2 comparison have their own datasets. The numbered reports reflect the GitHub revision below. The <a href="https://doi.org/10.5281/zenodo.25122331">archived release on Zenodo</a> preserves version 1.0.0.</p>
-    <a href="/research/overview/#citation-and-reuse">Citation and reuse →</a></div>
+  <details class="reports">
+    <summary>Reports &amp; methods</summary>
+    <section class="index" aria-label="Research and methods">
+      <a href="/research/tables/">All data tables →</a>
+      <a class="entry" href="/research/reopenings/"><span>↗</span><strong>Predicting KRAS pocket reopenings</strong><i aria-hidden="true">→</i></a>
+      <a class="entry" href="/simplefold2/"><span>↗</span><strong>SimpleFold2 and KRAS dynamics</strong><i aria-hidden="true">→</i></a>
+      {% for article in reports %}
+      <a class="entry" href="{{ article.url }}"><span>{{ "%02d"|format(loop.index) }}</span><strong>{{ article.title }}</strong><i aria-hidden="true">→</i></a>
+      {% endfor %}
+    </section>
+    <div class="publication"><p>The pocket forecasts and SimpleFold2 comparison have their own datasets. The numbered reports reflect the GitHub revision below. The <a href="https://doi.org/10.5281/zenodo.25122331">archived release on Zenodo</a> preserves version 1.0.0.</p>
+      <a href="/research/overview/#citation-and-reuse">Citation and reuse →</a></div>
+  </details>
+  <div class="next">
+    <div class="lab-mark">Open question</div>
+    <div>
+      <p>Can a rule fixed in advance catch more reopenings without more false alarms in new runs?</p>
+      <a href="?topic=motion#contribute" data-topic="motion">Suggest a test →</a>
+    </div>
+  </div>
+  {% include "publishing/contribute.html" %}
 {% elif kind=="paper" %}
   <section class="headline">
     <a class="back" href="/research/">← All research</a>

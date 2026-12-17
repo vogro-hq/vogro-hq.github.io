@@ -35,6 +35,7 @@ HOME_ASSETS = (
     "study.css",
     "study.js",
     "motion.js",
+    "kras-switch.png",
     "kras-run-1.png",
     "kras-run-1.mp4",
     "binding-site.png",
@@ -407,10 +408,13 @@ def build(source, output):
         for a, b in zip(archived, summary["runs"])
     ) and len(archived) == len(summary["runs"])
     write_data(summary, output / "matches.js")
-    (output / "index.html").write_text(
-        ENGINE.get_template("index.html").render(
-            chart=publish_comparison(output), inhibitors=inhibitor_summary(), **summary
-        )
+    (output / "index.html").write_text(ENGINE.get_template("index.html").render())
+    publish_comparison(output)
+    inhibitors = inhibitor_summary()
+    structures = output / "research/structures"
+    structures.mkdir(parents=True, exist_ok=True)
+    (structures / "index.html").write_text(
+        ENGINE.get_template("publishing/structures.html").render(inhibitors=inhibitors, **summary)
     )
     overview = BeautifulSoup(str(pages["README.md"]["body"]), "html.parser")
     introduction = next(
@@ -442,7 +446,8 @@ def build(source, output):
             )
         )
 
-    page("library", "Research", "/research/")
+    page("library", "Research", "/research/", inhibitors=inhibitors,
+         changed=summary["changed"], total=summary["total"])
     page("tables", "Data tables", "/research/tables/")
     for report in reports:
         page("paper", report["title"], report["url"], paper=report)

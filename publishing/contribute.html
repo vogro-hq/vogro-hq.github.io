@@ -1,0 +1,47 @@
+<section class="contribute" id="contribute" aria-labelledby="share-heading">
+  <div class="share-intro">
+    <div class="lab-mark">Contribute to VoGro Labs</div>
+    <h2 id="share-heading">What would <i>you test?</i></h2>
+    <p>A question is enough to start. If you’ve already run an experiment, tell us what happened. Unexpected results and attempts to repeat a study are welcome.</p>
+    <p class="hint">You can ask Harshil Shah for feedback or suggest a collaboration.</p>
+    <p class="hint">Review your draft here, then send it from your email app.</p>
+    <p class="hint">Prefer to write directly?<br><a href="mailto:harshilshah@vogro.org">harshilshah@vogro.org</a></p>
+  </div>
+  <form id="pitch" hidden>
+    <fieldset>
+      <legend>I want to</legend>
+      <div class="types">
+        <label><input type="radio" name="kind" value="idea" checked>Suggest an idea</label>
+        <label><input type="radio" name="kind" value="experiment">Share an experiment</label>
+      </div>
+    </fieldset>
+    <label for="topic">Research topic</label>
+    <select id="topic">
+      <option value="new">A new question</option>
+      <option value="motion">KRAS in motion</option>
+      <option value="fold">SimpleFold2</option>
+      <option value="survey">Smoking and vaping</option>
+    </select>
+    <p id="prompt" class="hint" hidden></p>
+    <label for="question" id="question-label">What are you curious about?</label>
+    <textarea id="question" required maxlength="260" rows="2" placeholder="One or two sentences is enough."></textarea>
+    <label for="test" id="test-label">How could we test it? (optional)</label>
+    <textarea id="test" maxlength="450" rows="3" placeholder="What could we compare or measure?"></textarea>
+    <div id="outcome" hidden>
+      <label for="result">What did you find? (optional)</label>
+      <textarea id="result" rows="2" maxlength="350" placeholder="What changed, stayed the same or surprised you?"></textarea>
+    </div>
+    <label for="link">Public paper, code or data link (optional)</label>
+    <input type="url" id="link" placeholder="https://" pattern="https?://.+" maxlength="300">
+    <p class="hint">Leave out personal health information, details about minors and confidential material. Link only to work you have permission to share. Sending a note does not publish it.</p>
+    <div class="draft-actions"><button class="action" type="submit">Review draft →</button></div>
+    <div id="review" hidden>
+      <label for="draft">Your message to harshilshah@vogro.org</label>
+      <textarea id="draft" readonly rows="8"></textarea>
+      <div class="draft-actions"><a id="compose" class="action" href="mailto:harshilshah@vogro.org">Open email app ↗</a><button type="button" id="copy">Copy message</button></div>
+      <p id="feedback" class="hint" role="status"></p>
+    </div>
+  </form>
+  <noscript><p>Email your question, how you would test it and any findings. Include public links only and leave out personal, sensitive or confidential information.</p></noscript>
+</section>
+<script defer src="/contribute.js"></script>

@@ -74,7 +74,7 @@ A new observation.
         with self.assertRaisesRegex(ValueError, "Broken link"):
             validate(self.tmp)
 
-    def test_home_changes_with_the_data_and_rejects_disagreement(self):
+    def test_structure_counts_change_with_the_data_and_rejects_disagreement(self):
         data = self.tmp / "docs/replicas"
         data.mkdir(parents=True)
         frames = "fit,grid,replica,frame,time_us,whole_frame,i_frame,ii_frame\n"

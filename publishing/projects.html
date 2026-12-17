@@ -1,87 +1,38 @@
-<section class="lab-lead" aria-labelledby="lab-heading">
-  <div>
-    <div class="lab-mark">Independent · Noncommercial research</div>
-    <h1 id="lab-heading">What can we learn <i>between snapshots?</i></h1>
-  </div>
-  <div class="lab-intro">
-    <p>We study how KRAS changes shape. Our latest test asks whether a pocket on the protein is more likely to reopen after a recent opening.</p>
-    <a class="action" href="/research/reopenings/">Explore the forecasts <span aria-hidden="true">→</span></a>
-  </div>
-</section>
-<section aria-labelledby="projects-title">
-  <div class="lab-head"><h2 id="projects-title">Research projects</h2><span>Choose a question to explore or suggest your own.</span></div>
-  <div class="projects">
-    <section class="project">
-      <div class="lab-mark">01 &nbsp; / &nbsp; Molecular dynamics</div>
-      <h3>KRAS in motion</h3>
-      <p>Can we predict when a pocket in KRAS will reopen?</p>
-      <div class="evidence"><b>What we found</b> In three test runs, another opening followed in 21.8% of windows after a recent opening and 0.56% after a quiet period.</div>
-      <div class="project-links"><a href="/research/reopenings/">Check the results</a><a href="/research/three-inhibitors/">Three-drug study ↗</a></div>
-      <div class="next"><b>Open question</b><p>Does the pattern hold when KRAS carries GDP instead of GTP?</p><a href="?topic=motion#contribute" data-topic="motion">Suggest a test →</a></div>
-    </section>
-    <section class="project">
-      <div class="lab-mark">02 &nbsp; / &nbsp; AI benchmark</div>
-      <h3>SimpleFold2</h3>
-      <p data-explain="prediction">How much of the variation in KRAS do five SimpleFold2 predictions capture?</p>
-      <div class="evidence"><b>What we found</b> The switches varied less across five predictions than across sets of five simulated structures. This pilot tested one model configuration.</div>
-      <div class="project-links"><a href="/simplefold2/">Compare structures</a><a href="/simplefold2/#data">Get the data ↗</a></div>
-      <div class="next"><b>Open question</b><p>Would we see more shapes if we repeated the prediction 50 times?</p><a href="?topic=fold#contribute" data-topic="fold">Suggest a test →</a></div>
-    </section>
-    <section class="project">
-      <div class="lab-mark">03 &nbsp; / &nbsp; Public health</div>
-      <h3>Smoking and vaping</h3>
-      <p>What does a dip and rebound in reported teen vaping tell us?</p>
-      <div class="evidence"><b>What we found</b> A group trend can hide different individual paths. We compared published survey summaries with three hypothetical patterns of use.</div>
-      <div class="project-links"><a href="/research/adolescent-use/">Read the study</a><a href="/research/tables/scenarios/">See scenarios ↗</a></div>
-      <div class="next"><b>Open question</b><p>Could different patterns of use produce the same survey totals?</p><a href="?topic=survey#contribute" data-topic="survey">Suggest a test →</a></div>
-    </section>
-  </div>
-  <p class="separate">The public health and protein studies use independent datasets. They cannot link a person’s smoking or vaping history to a KRAS mutation.</p>
-</section>
-<section class="contribute" id="contribute" aria-labelledby="share-heading">
-  <div class="share-intro">
-    <div class="lab-mark">Contribute to VoGro Labs</div>
-    <h2 id="share-heading">What would <i>you test?</i></h2>
-    <p>A question is enough to start. If you’ve already run an experiment, tell us what happened. Unexpected results and attempts to repeat a study are welcome.</p>
-    <p class="hint">You can ask Harshil Shah for feedback or suggest a collaboration.</p>
-    <p class="hint">Review your draft here, then send it from your email app.</p>
-    <p class="hint">Prefer to write directly?<br><a href="mailto:harshilshah@vogro.org">harshilshah@vogro.org</a></p>
-  </div>
-  <form id="pitch" hidden>
-    <fieldset>
-      <legend>I want to</legend>
-      <div class="types">
-        <label><input type="radio" name="kind" value="idea" checked>Suggest an idea</label>
-        <label><input type="radio" name="kind" value="experiment">Share an experiment</label>
-      </div>
-    </fieldset>
-    <label for="topic">Research topic</label>
-    <select id="topic">
-      <option value="new">A new question</option>
-      <option value="motion">KRAS in motion</option>
-      <option value="fold">SimpleFold2</option>
-      <option value="survey">Smoking and vaping</option>
-    </select>
-    <p id="prompt" class="hint" hidden></p>
-    <label for="question" id="question-label">What are you curious about?</label>
-    <textarea id="question" required maxlength="260" rows="2" placeholder="One or two sentences is enough."></textarea>
-    <label for="test" id="test-label">How could we test it? (optional)</label>
-    <textarea id="test" maxlength="450" rows="3" placeholder="What could we compare or measure?"></textarea>
-    <div id="outcome" hidden>
-      <label for="result">What did you find? (optional)</label>
-      <textarea id="result" rows="2" maxlength="350" placeholder="What changed, stayed the same or surprised you?"></textarea>
+<h1 class="research-title">Research</h1>
+<div class="project-list">
+  <section>
+    <div class="lab-mark">01 / Forecasts</div>
+    <div>
+      <h2><a href="/research/reopenings/">Can we predict when a KRAS pocket will reopen?</a></h2>
+      <p>In four test runs, the revised rule caught 11 more reopenings and raised 13 more false alarms. One run accounted for both increases.</p>
     </div>
-    <label for="link">Public paper, code or data link (optional)</label>
-    <input type="url" id="link" placeholder="https://" pattern="https?://.+" maxlength="300">
-    <p class="hint">Leave out personal health information, details about minors and confidential material. Link only to work you have permission to share. Sending a note does not publish it.</p>
-    <div class="draft-actions"><button class="action" type="submit">Review draft →</button></div>
-    <div id="review" hidden>
-      <label for="draft">Your message to harshilshah@vogro.org</label>
-      <textarea id="draft" readonly rows="8"></textarea>
-      <div class="draft-actions"><a id="compose" class="action" href="mailto:harshilshah@vogro.org">Open email app ↗</a><button type="button" id="copy">Copy message</button></div>
-      <p id="feedback" class="hint" role="status"></p>
+  </section>
+  <section>
+    <div class="lab-mark">02 / Three drugs</div>
+    <div>
+      <h2><a href="/research/three-inhibitors/">How often did each drug come close to Lys16 on KRAS?</a></h2>
+      <p>Within 4 Å of Lys16, we found {% for drug in inhibitors %}{{ drug.name|lower }} in {{ drug.near }} of {{ drug.snapshots }} snapshots{% if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif %}{% endfor %}.</p>
     </div>
-  </form>
-  <noscript><p>Email your question, how you would test it and any findings. Include public links only and leave out personal, sensitive or confidential information.</p></noscript>
-</section>
-<script defer src="/contribute.js"></script>
+  </section>
+  <section>
+    <div class="lab-mark">03 / Structures</div>
+    <div>
+      <h2><a href="/research/structures/#sotorasib-results">Does a close match for the whole protein also match its switches?</a></h2>
+      <p>In {{ changed }} of {{ total }} snapshots of KRAS bound to sotorasib, at least one switch matched a different snapshot more closely.</p>
+    </div>
+  </section>
+  <section>
+    <div class="lab-mark">04 / SimpleFold2</div>
+    <div>
+      <h2><a href="/simplefold2/">How much did predicted KRAS shapes vary?</a></h2>
+      <p>The switches varied less across five SimpleFold2 predictions than across sets of five simulated structures.</p>
+    </div>
+  </section>
+  <section>
+    <div class="lab-mark">05 / Public health</div>
+    <div>
+      <h2><a href="/research/adolescent-use/">What can survey totals tell us about teen vaping?</a></h2>
+      <p>Reported vaping dipped and then rose in one group of Los Angeles students. The totals can’t tell us which students stopped or started.</p>
+    </div>
+  </section>
+</div>

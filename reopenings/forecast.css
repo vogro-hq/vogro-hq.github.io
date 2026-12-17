@@ -1,0 +1,37 @@
+:root{--ink:#101d32;--blue:#2548e2;--quiet:#485972;--line:#cbd3e0;--serif:Baskerville,"Iowan Old Style",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:18px/1.48 "Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid #bb511e;outline-offset:5px}
+main{border-top:1px solid var(--line)}
+main,footer{width:min(825px,89%);margin:auto}
+main{padding:clamp(24px,4vh,50px) 0 24px}
+.kicker,.data{font:12px/1.5 Menlo,monospace;color:var(--quiet);letter-spacing:.06em}
+.kicker{color:var(--blue);text-transform:uppercase}
+h1,h2{font:normal clamp(40px,5.8vw,69px)/1.01 var(--serif);letter-spacing:-.044em;margin:13px 0 18px;text-wrap:balance}
+h1 em{color:var(--blue)}
+p{margin:12px 0 0}
+.lead{font-size:clamp(19px,2vw,23px);line-height:1.4;letter-spacing:-.016em}
+section{border-top:1px solid var(--line);margin-top:28px;padding-top:25px}
+h2{font-size:clamp(29px,3.8vw,39px);margin:0 0 10px;line-height:1.12}
+.data{display:block;letter-spacing:.015em;margin-bottom:6px}
+figure{margin:23px 0 16px;font-variant-numeric:tabular-nums}
+.line{display:grid;grid-template-columns:140px 1fr;align-items:center;gap:16px;margin-top:14px}
+.rule{font-size:16px;line-height:1.25;font-weight:550}
+.rule span{display:block;font-size:14px;color:var(--quiet);font-weight:400;margin-top:2px}
+.track{display:flex;gap:0}
+.track b{height:42px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:550}
+.h{background:var(--blue);color:white}
+.f{background:#f4ded2;color:#773913}
+figcaption{font-size:15px;color:var(--quiet);margin-top:14px}
+details{border-top:1px solid var(--line);font-size:16px;padding:14px 0;color:#263753}
+details:first-of-type{margin-top:25px}
+summary{cursor:pointer;color:var(--blue);font-size:17px;font-weight:500}
+footer{border-top:1px solid var(--line);padding:16px 0 36px;font-size:14px;color:var(--quiet);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:630px){
+body{font-size:16.5px}main{padding-top:22px}h1{margin-bottom:15px}.line{display:block}.rule{margin-bottom:6px;font-size:15px}.rule span{display:inline;margin-left:9px}.track b{font-size:14px;height:36px}
+section{margin-top:21px;padding-top:19px}figure{margin-top:17px}.data,.kicker{font-size:11px}figcaption{font-size:14px}summary{font-size:16px}
+}
+#data li{margin-block:8px}
+#data ul{padding-left:20px}
+#data{scroll-margin-top:20px}

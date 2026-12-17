@@ -1,25 +1,3 @@
-// Use the credited crystal structure if the embedded 3D replay cannot render.
-const replay = document.querySelector('.preview iframe');
-const caption = document.getElementById('focus-caption');
-const regionLabels = [
-  'Switch I, residues 25–40, in cobalt blue.',
-  'Switch II, residues 58–72, in teal.',
-  'Sotorasib, bound to Cys12. Carbon in yellow.'
-];
-replay.addEventListener('regionchange', event => {
-  if (regionLabels[event.detail]) caption.textContent = regionLabels[event.detail];
-});
-function checkReplay() {
-  const warning = replay.contentDocument?.getElementById('error');
-  if (warning && !warning.hidden) {
-    replay.remove();
-    document.querySelector('.readout').hidden = true;
-    document.getElementById('static-view').hidden = false;
-  }
-}
-replay.addEventListener('load', checkReplay);
-checkReplay();
-
 // Aligned frames from the first Full run. Times are in microseconds.
 const sampleTimes = [
   0.78000156, 1.55900312, 2.33800468, 3.11700623, 3.89700779, 4.67600935,

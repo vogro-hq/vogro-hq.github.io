@@ -1,4 +1,4 @@
-"""Validate the public replica tables and derive the homepage's results."""
+"""Validate the public replica tables and derive the structural comparison."""
 
 import csv
 import json
